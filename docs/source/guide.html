@@ -1427,6 +1427,7 @@ npm run dev
 <!--/SNIP-->
   <ul>
     <li><code>npm create vite</code> télécharge l'outil <strong>create-vite</strong> et copie le modèle <code>svelte-ts</code> dans un dossier <code>frontend</code>. Le <code>--</code> transmet la suite de la ligne à create-vite, pas à npm.</li>
+    <li>create-vite pose deux questions. <strong>« Add Vite DevTools? » → No</strong> : c'est un outil encore expérimental (version 0.8), qui ajoute trois dépendances et modifie <code>vite.config.ts</code> ; il ne sert pas pour ce TP, et le guide est écrit sans lui. <strong>« Install with npm and start now? » → No</strong> : vous lancez vous-même <code>npm install</code> puis <code>npm run dev</code>, pour voir ce que fait chaque commande.</li>
     <li>Vite 8 demande Node.js <strong>20.19</strong> ou plus récent : vérifiez avec <code>node -v</code>.</li>
     <li>Ouvrez l'adresse affichée par Vite et cliquez sur le compteur : votre projet Svelte tourne.</li>
   </ul>
