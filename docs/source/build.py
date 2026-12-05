@@ -26,7 +26,7 @@ PARTS = {
     "xmlrpc":  ("TP 1",              "XML-RPC · client React",            "orange"),
     "jsonrpc": ("TP 2",              "JSON-RPC · client Vue",             "blue"),
     "grpc":    ("TP 3 · notre exposé", "gRPC · client Angular",           "green"),
-    "soap":    ("TP 4",              "SOAP · à construire ensemble",      "violet"),
+    "soap":    ("TP 4 · mode guidé", "SOAP · client Svelte, c'est vous qui codez", "violet"),
 }
 
 # Captures : nom dans le site -> fichier source dans le dépôt (converti en JPEG si Pillow est installé)
@@ -335,7 +335,7 @@ def diagram_archi(prefix):
         ("React", ":5173 · TP 1", "orange", "XML-RPC · text/xml", "POST /RPC2 via le proxy Vite", "Apache XML-RPC", ":8081"),
         ("Vue", ":5174 · TP 2", "blue", "JSON-RPC · application/json", "POST /jsonrpc via le proxy Vite", "Spring MVC", ":8082"),
         ("Angular", ":4200 · TP 3", "green", "gRPC-Web · Protobuf", "direct : le serveur autorise CORS", "Armeria gRPC", ":9090"),
-        ("à vous", "TP 4, en mode guidé", "violet", "SOAP · text/xml", "POST /ws, proxy ou filtre CORS", "Spring-WS", ":8083"),
+        ("Svelte", ":5175 · TP 4, à vous", "violet", "SOAP · text/xml", "POST /ws via le proxy Vite", "Spring-WS", ":8083"),
     ]
     b.append(r.text(22, 36, "frontend (navigateur)", "sv-hand sv-blue", 23, "start"))
     b.append(r.text(582, 36, "backend (Spring Boot)", "sv-hand sv-blue", 23, "start"))
@@ -478,8 +478,8 @@ def diagram_trajet_grpc(prefix):
 
 def diagram_trajet_soap(prefix):
     return chain(prefix, 37, [
-        ("Votre page", "à coder", "blue", "construit l'enveloppe"),
-        ("Proxy", "clé /ws", "yellow", "ou un filtre CORS"),
+        ("Page Svelte", "localhost:5175", "blue", "construit l'enveloppe"),
+        ("Proxy Vite", "clé /ws", "yellow", "relaie, même origine"),
         ("Spring-WS", "MessageDispatcher", "gray", "Tomcat · :8083"),
         ("Validation", "personnes.xsd", "orange", "rejette le XML faux"),
         ("Endpoint", "PersonneEndpoint", "green", "@PayloadRoot"),
