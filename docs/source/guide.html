@@ -1,0 +1,1548 @@
+<title>Codelab Web Services UASZ</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Caveat:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+  /* Mise en page : en-tête collant ; accueil façon page de cours (héros, bande d'objectifs, programme) ;
+     étapes façon codelab (barre latérale numérotée + carte de contenu + Retour/Suivant).
+     Style : papier quadrillé, traits « dessinés à la main », ombres décalées, palette Excalidraw. */
+  :root {
+    --paper: #FBFAF6; --dot: rgba(30,30,30,.075); --ink: #1E1E1E; --ink-2: #3F3D44; --muted: #5F5C66;
+    --card: #FFFFFF; --line: #1E1E1E; --soft: #E6E2D8; --shadow: #1E1E1E; --btn-shadow: #1971C2;
+    --blue: #1864AB; --blue-soft: #D0EBFF; --green: #237032; --green-soft: #D3F9D8;
+    --yellow: #FFEC99; --orange: #B8400B; --orange-soft: #FFE8CC; --red: #C92A2A; --red-soft: #FFE3E3;
+    --violet: #5F3DC4; --violet-soft: #E5DBFF; --gray-soft: #EEF0F2; --hatch-gray: #868E96;
+    --yellow-soft: #FFF3BF; --yellow-hatch: #B08900;
+    --code-bg: #FFFFFF; --code-head: #F3F1EA;
+    --t-kw: #C2255C; --t-ann: #6741D9; --t-ty: #1864AB; --t-str: #237032; --t-com: #6C757D; --t-num: #B8400B; --t-key: #1864AB;
+    --r-btn: 12px 5px 12px 6px / 6px 12px 5px; --r-card: 18px 6px 16px 8px / 8px 16px 6px 18px; --r-sm: 10px 4px 10px 5px / 5px 10px 4px;
+    --font-head: "Bricolage Grotesque", "Inter", system-ui, sans-serif;
+    --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+    --font-hand: "Caveat", "Segoe Print", "Comic Sans MS", cursive;
+    --font-mono: "JetBrains Mono", Consolas, "Courier New", monospace;
+    --top: 62px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #151517; --dot: rgba(255,255,255,.06); --ink: #ECEAE4; --ink-2: #D2CEC6; --muted: #A9A5AF;
+      --card: #1F1F23; --line: #D9D6CF; --soft: #34343A; --shadow: #000000; --btn-shadow: #1971C2;
+      --blue: #74C0FC; --blue-soft: #1A2A3B; --green: #8CE99A; --green-soft: #1B2D20;
+      --yellow: #FFE066; --orange: #FFA94D; --orange-soft: #352611; --red: #FFA8A8; --red-soft: #3A1F1F;
+      --violet: #B197FC; --violet-soft: #29233F; --gray-soft: #2A2A30; --hatch-gray: #ADB5BD;
+      --yellow-soft: #3A3215; --yellow-hatch: #FFD43B;
+      --code-bg: #19191C; --code-head: #26262B;
+      --t-kw: #F783AC; --t-ann: #B197FC; --t-ty: #74C0FC; --t-str: #8CE99A; --t-com: #9EA5AD; --t-num: #FFA94D; --t-key: #74C0FC;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper: #151517; --dot: rgba(255,255,255,.06); --ink: #ECEAE4; --ink-2: #D2CEC6; --muted: #A9A5AF;
+    --card: #1F1F23; --line: #D9D6CF; --soft: #34343A; --shadow: #000000; --btn-shadow: #1971C2;
+    --blue: #74C0FC; --blue-soft: #1A2A3B; --green: #8CE99A; --green-soft: #1B2D20;
+    --yellow: #FFE066; --orange: #FFA94D; --orange-soft: #352611; --red: #FFA8A8; --red-soft: #3A1F1F;
+    --violet: #B197FC; --violet-soft: #29233F; --gray-soft: #2A2A30; --hatch-gray: #ADB5BD;
+    --yellow-soft: #3A3215; --yellow-hatch: #FFD43B;
+    --code-bg: #19191C; --code-head: #26262B;
+    --t-kw: #F783AC; --t-ann: #B197FC; --t-ty: #74C0FC; --t-str: #8CE99A; --t-com: #9EA5AD; --t-num: #FFA94D; --t-key: #74C0FC;
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { scroll-padding-top: calc(var(--top) + 20px); }
+  body {
+    margin: 0; color: var(--ink); background-color: var(--paper);
+    background-image: radial-gradient(var(--dot) 1px, transparent 1px); background-size: 22px 22px;
+    font: 400 16px/1.65 var(--font-body);
+  }
+  body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--paper); }
+  a { color: var(--blue); }
+  code { font-family: var(--font-mono); font-size: .9em; background: var(--gray-soft); padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; }
+  kbd { font: 600 .85em var(--font-mono); border: 1.5px solid var(--line); border-bottom-width: 3px; border-radius: 5px; padding: 0 5px; background: var(--card); }
+  .ico { width: 1.05em; height: 1.05em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; vertical-align: -.15em; }
+  .gutter { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  .wrap { max-width: 1180px; margin: 0 auto; }
+  :focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+
+  /* En-tête */
+  .topbar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--paper); border-bottom: 2px solid var(--line); }
+  .topbar-in { display: flex; align-items: center; gap: 14px; height: var(--top); max-width: 1240px; margin: 0 auto; }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font: 600 17px/1 var(--font-body); min-width: 0; }
+  .brand b { font-family: var(--font-head); font-weight: 800; }
+  .logo { display: grid; place-items: center; width: 36px; height: 36px; border: 2px solid var(--line); border-radius: var(--r-btn); background: #6DB33F; color: #fff; box-shadow: 3px 3px 0 var(--shadow); font-size: 18px; flex: none; }
+  .top-progress { flex: 1; max-width: 260px; height: 10px; margin-left: auto; border: 2px solid var(--line); border-radius: 999px; overflow: hidden; background: var(--card); }
+  .top-progress span { display: block; height: 100%; width: 0; background: var(--green); transition: width .3s; }
+  .top-step { font: 600 13px/1 var(--font-body); color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .icon-btn { display: grid; place-items: center; width: 38px; height: 38px; border: 2px solid var(--line); border-radius: var(--r-btn); background: var(--card); color: var(--ink); cursor: pointer; box-shadow: 2px 2px 0 var(--shadow); font-size: 17px; }
+  @media (max-width: 560px) { .top-progress { display: none; } .brand-t { font-size: 15px; } .top-step { margin-left: auto; } }
+
+  /* Boutons, pastilles, cartes */
+  .btn { display: inline-flex; align-items: center; gap: .55rem; font: 700 15px/1 var(--font-body); padding: 13px 18px; border: 2px solid var(--line); border-radius: var(--r-btn); background: var(--ink); color: var(--paper); box-shadow: 4px 4px 0 var(--btn-shadow); text-decoration: none; cursor: pointer; transition: transform .12s, box-shadow .12s; }
+  .btn:hover { transform: translate(-1px,-1px); box-shadow: 5px 5px 0 var(--btn-shadow); }
+  .btn:active { transform: translate(2px,2px); box-shadow: 2px 2px 0 var(--btn-shadow); }
+  .btn.ghost { background: var(--card); color: var(--ink); box-shadow: 4px 4px 0 var(--shadow); }
+  .pill { display: inline-flex; align-items: center; gap: 6px; font: 600 13.5px/1.2 var(--font-body); padding: 7px 13px; border: 2px solid var(--line); border-radius: 999px; background: var(--card); color: var(--ink); }
+  .pill.yellow { background: var(--yellow); color: #1E1E1E; }
+  .card { background: var(--card); border: 2px solid var(--line); border-radius: var(--r-card); box-shadow: 5px 5px 0 var(--shadow); }
+  .hand { font-family: var(--font-hand); font-weight: 700; color: var(--blue); }
+
+  /* Accueil */
+  .hero { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 36px; align-items: start; padding-block: 48px 40px; }
+  .hero .hand { font-size: 27px; margin: 0 0 6px; }
+  .hero h1 { font: 800 clamp(2.1rem, 5vw, 3.35rem)/1.04 var(--font-head); letter-spacing: -.02em; margin: 0 0 18px; text-wrap: balance; }
+  .lede { font-size: 18px; color: var(--ink-2); max-width: 58ch; margin: 0 0 20px; }
+  .pills { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 26px; }
+  .cta { display: flex; flex-wrap: wrap; gap: 14px; }
+  .result { padding: 24px 24px 20px; }
+  .result h2 { font: 800 22px/1.2 var(--font-head); margin: 0 0 6px; }
+  .result p { margin: 0 0 12px; color: var(--ink-2); }
+  .routes { list-style: none; padding: 0; margin: 0 0 14px; display: grid; gap: 9px; }
+  .routes li { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .routes code { background: none; padding: 0; font-size: 14px; }
+  .small { font-size: 14px; color: var(--muted); }
+  .verb { display: inline-block; min-width: 4.6em; text-align: center; font: 700 12px/1 var(--font-mono); padding: 5px 6px; border: 2px solid currentColor; border-radius: 6px; flex: none; }
+  .verb.get { color: var(--blue); background: var(--blue-soft); }
+  .verb.post { color: var(--green); background: var(--green-soft); }
+  .verb.put { color: var(--orange); background: var(--orange-soft); }
+  .verb.del { color: var(--red); background: var(--red-soft); }
+  .band { background: var(--blue-soft); border-block: 2px solid var(--line); padding-block: 46px; }
+  .band h2, .sec-title { font: 800 clamp(1.6rem, 3.4vw, 2.2rem)/1.15 var(--font-head); margin: 0 0 24px; text-wrap: balance; }
+  .center { text-align: center; }
+  .goals { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 18px; }
+  .goal { display: grid; grid-template-columns: 38px minmax(0, 1fr); gap: 14px; align-items: center; padding: 16px 18px; background: var(--card); border: 2px solid var(--line); border-radius: var(--r-card); }
+  .goal .chk { display: grid; place-items: center; width: 36px; height: 36px; border: 2px solid var(--line); border-radius: 50%; background: var(--blue-soft); color: var(--ink); font-size: 18px; }
+  .prog { padding-block: 48px 30px; }
+  .mods { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); gap: 14px; }
+  .mod { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 13px 16px; background: var(--card); border: 2px solid var(--line); border-radius: var(--r-sm); text-decoration: none; color: var(--ink); box-shadow: 3px 3px 0 var(--shadow); transition: transform .12s; }
+  .mod:hover { transform: translate(-1px,-1px); }
+  .mod .num, .side-item .num { display: grid; place-items: center; width: 34px; height: 34px; border: 2px solid var(--line); border-radius: 50%; font: 700 14px/1 var(--font-body); background: var(--paper); font-variant-numeric: tabular-nums; }
+  .mod-t { font-weight: 600; }
+  .mod-d { font: 600 13px/1 var(--font-body); color: var(--muted); white-space: nowrap; }
+  .mod.done .num, .side-item.done .num { background: var(--green-soft); border-color: var(--green); color: var(--green); }
+  .archi { padding-block: 20px 56px; }
+
+  /* Codelab */
+  .course { display: grid; grid-template-columns: 290px minmax(0, 1fr); gap: 30px; max-width: 1240px; margin: 0 auto; padding-block: 28px 40px; }
+  .sidebar { position: sticky; top: calc(var(--top) + 20px + env(safe-area-inset-top, 0px)); align-self: start; max-height: calc(100vh - var(--top) - 40px); overflow-y: auto; padding: 4px 6px 4px 0; display: grid; gap: 4px; scrollbar-width: thin; scrollbar-color: var(--soft) transparent; }
+  .side-item { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 12px; align-items: center; padding: 8px 10px; border: 2px solid transparent; border-radius: var(--r-sm); text-decoration: none; color: var(--ink-2); font-size: 15px; line-height: 1.3; }
+  .side-item:hover { background: var(--card); border-color: var(--soft); }
+  .side-item.active { background: var(--card); border-color: var(--line); box-shadow: 3px 3px 0 var(--shadow); color: var(--ink); font-weight: 650; }
+  .side-item.active .num { background: var(--blue); border-color: var(--line); color: #fff; }
+  .steps-toggle { display: none; align-items: center; gap: 10px; width: 100%; padding: 12px 14px; border: 2px solid var(--line); border-radius: var(--r-sm); background: var(--card); color: var(--ink); font: 600 15px/1.3 var(--font-body); text-align: left; cursor: pointer; box-shadow: 3px 3px 0 var(--shadow); margin-bottom: 16px; }
+  .steps-toggle .st-title { color: var(--muted); font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+  @media (max-width: 920px) {
+    .course { grid-template-columns: minmax(0, 1fr); gap: 0; padding-top: 18px; }
+    .sidebar { position: static; max-height: none; display: none; margin-bottom: 16px; padding: 10px; background: var(--card); border: 2px solid var(--line); border-radius: var(--r-sm); }
+    .sidebar.open { display: grid; }
+    .steps-toggle { display: flex; }
+    .hero { grid-template-columns: minmax(0, 1fr); padding-top: 32px; }
+  }
+  .step { background: var(--card); border: 2px solid var(--line); border-radius: var(--r-card); box-shadow: 6px 6px 0 var(--shadow); padding: clamp(20px, 4vw, 44px); min-width: 0; }
+  .eyebrow { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0; font: 700 23px/1.1 var(--font-hand); color: var(--blue); }
+  .eyebrow .pill { font-family: var(--font-body); }
+  .step h2 { font: 800 clamp(1.75rem, 3.6vw, 2.5rem)/1.1 var(--font-head); letter-spacing: -.015em; margin: 10px 0 18px; text-wrap: balance; }
+  .step h3 { font: 800 1.3rem/1.25 var(--font-head); margin: 34px 0 10px; text-wrap: balance; }
+  .step h4 { font: 700 1.02rem/1.3 var(--font-body); margin: 22px 0 6px; }
+  .step p, .step li { max-width: 74ch; }
+  .step ul, .step ol { padding-left: 1.3rem; }
+  .step li { margin-bottom: 6px; }
+  .step li::marker { color: var(--blue); font-weight: 700; }
+  .stepnav { position: sticky; bottom: calc(env(safe-area-inset-bottom, 0px) + 14px); display: flex; justify-content: space-between; gap: 12px; margin-top: 22px; pointer-events: none; }
+  .stepnav .btn { pointer-events: auto; }
+
+  /* Blocs de code */
+  .code { margin: 18px 0 22px; border: 2px solid var(--line); border-radius: var(--r-sm); background: var(--code-bg); box-shadow: 4px 4px 0 var(--shadow); overflow: hidden; }
+  .code-head { display: flex; align-items: center; gap: 12px; padding: 7px 8px 7px 14px; background: var(--code-head); border-bottom: 2px solid var(--line); }
+  .code-file { flex: 1; min-width: 0; font: 600 12.5px/1.35 var(--font-mono); color: var(--ink-2); overflow-wrap: anywhere; }
+  .code-lang { font: 700 11px/1 var(--font-body); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+  .copy { display: inline-flex; align-items: center; gap: 6px; font: 700 13px/1 var(--font-body); padding: 7px 11px; border: 2px solid var(--line); border-radius: var(--r-btn); background: var(--card); color: var(--ink); cursor: pointer; box-shadow: 2px 2px 0 var(--shadow); flex: none; }
+  .copy.ok { background: var(--green-soft); color: var(--green); border-color: var(--green); }
+  .code pre { margin: 0; padding: 16px 18px; overflow-x: auto; font: 400 13.6px/1.62 var(--font-mono); tab-size: 4; color: var(--ink); }
+  .code pre code { background: none; padding: 0; font-size: inherit; overflow-wrap: normal; }
+  .t-kw { color: var(--t-kw); } .t-ann { color: var(--t-ann); } .t-ty { color: var(--t-ty); } .t-str { color: var(--t-str); }
+  .t-com { color: var(--t-com); font-style: italic; } .t-num { color: var(--t-num); } .t-key { color: var(--t-key); }
+
+  /* Encadrés */
+  .callout { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 10px; padding: 14px 16px; margin: 20px 0; border: 2px dashed var(--green); border-radius: var(--r-sm); background: var(--green-soft); }
+  .callout > .ico { font-size: 22px; color: var(--green); margin-top: 2px; }
+  .callout.warn { border-color: var(--orange); background: var(--orange-soft); }
+  .callout.warn > .ico { color: var(--orange); }
+  .callout.info { border-color: var(--blue); background: var(--blue-soft); }
+  .callout.info > .ico { color: var(--blue); }
+  .callout p { margin: 0 0 6px; } .callout p:last-child { margin-bottom: 0; }
+  .lbl { font: 700 23px/1 var(--font-hand); margin-bottom: 4px !important; }
+  .checkpoint { margin: 28px 0 8px; padding: 16px 20px; background: var(--yellow); color: #1E1E1E; border: 2px solid var(--line); border-radius: var(--r-card); box-shadow: 4px 4px 0 var(--shadow); }
+  .checkpoint .cp-t { display: flex; align-items: center; gap: 8px; font: 800 18px/1.2 var(--font-head); margin: 0 0 6px; }
+  .checkpoint p { margin: 0 0 6px; } .checkpoint p:last-child { margin-bottom: 0; }
+  .checkpoint code { background: rgba(0,0,0,.08); color: #1E1E1E; }
+  .checkpoint ul { margin: 4px 0 0; } .checkpoint li::marker { color: #1E1E1E; }
+
+  /* Tableaux, captures, schémas, onglets */
+  .table-wrap { overflow-x: auto; margin: 16px 0 22px; border: 2px solid var(--line); border-radius: var(--r-sm); background: var(--card); }
+  table { border-collapse: collapse; width: 100%; min-width: 540px; font-size: 15px; }
+  th, td { padding: 10px 14px; text-align: left; vertical-align: top; border-bottom: 1.5px solid var(--soft); }
+  th { font: 700 12px/1.25 var(--font-body); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); background: var(--code-head); border-bottom: 2px solid var(--line); }
+  tr:last-child td { border-bottom: 0; }
+  td code { white-space: nowrap; }
+  .shot { margin: 18px 0 26px; }
+  .shot img { display: block; max-width: 100%; height: auto; border: 2px solid var(--line); border-radius: var(--r-sm); box-shadow: 4px 4px 0 var(--shadow); background: #1e1f22; }
+  .shot figcaption { font: 700 21px/1.25 var(--font-hand); color: var(--blue); margin-top: 10px; }
+  .shots2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 18px; align-items: start; }
+  .diagram { margin: 16px 0 24px; overflow-x: auto; }
+  .diagram svg { display: block; width: 100%; min-width: 660px; height: auto; }
+  .rk { stroke: var(--ink); } .rk-green { stroke: var(--green); } .rk-blue { stroke: var(--blue); } .rk-orange { stroke: var(--orange); }
+  .fill-gray { fill: var(--gray-soft); } .hatch-gray { stroke: var(--hatch-gray); opacity: .5; }
+  .fill-blue { fill: var(--blue-soft); } .hatch-blue { stroke: var(--blue); opacity: .38; }
+  .fill-green { fill: var(--green-soft); } .hatch-green { stroke: var(--green); opacity: .38; }
+  .fill-violet { fill: var(--violet-soft); } .hatch-violet { stroke: var(--violet); opacity: .38; }
+  .fill-orange { fill: var(--orange-soft); } .hatch-orange { stroke: var(--orange); opacity: .38; }
+  .fill-yellow { fill: var(--yellow-soft); } .hatch-yellow { stroke: var(--yellow-hatch); opacity: .45; }
+  .sv-hand { font-family: var(--font-hand); fill: var(--ink); } .sv-ui { font-family: var(--font-body); fill: var(--muted); }
+  .sv-mono { font-family: var(--font-mono); fill: var(--ink-2); }
+  .sv-blue { fill: var(--blue); } .sv-green { fill: var(--green); } .sv-orange { fill: var(--orange); } .sv-violet { fill: var(--violet); }
+  .tabs { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 4px; }
+  .tabs button { font: 700 14.5px/1.2 var(--font-body); padding: 10px 14px; border: 2px solid var(--line); border-radius: var(--r-btn); background: var(--card); color: var(--ink-2); cursor: pointer; }
+  .tabs button[aria-selected="true"] { background: var(--yellow); color: #1E1E1E; box-shadow: 3px 3px 0 var(--shadow); }
+  .tabpanel { border-top: 2px dashed var(--soft); margin-top: 14px; padding-top: 6px; }
+  .steps-list { counter-reset: s; list-style: none; padding-left: 0 !important; }
+  .steps-list > li { counter-increment: s; position: relative; padding-left: 44px; margin-bottom: 14px; }
+  .steps-list > li::before { content: counter(s); position: absolute; left: 0; top: -2px; display: grid; place-items: center; width: 30px; height: 30px; border: 2px solid var(--line); border-radius: 50%; background: var(--card); font: 700 13px/1 var(--font-body); }
+
+  footer { border-top: 2px solid var(--line); margin-top: 20px; }
+  footer .wrap { padding-block: 24px 36px; font-size: 14px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+
+  /* Ajouts du guide Web Services : parties (programme, barre latérale), badges de protocole, schémas, quiz */
+  .part-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 34px 0 14px; }
+  .part-head:first-child { margin-top: 0; }
+  .part-head h3 { font: 800 1.35rem/1.2 var(--font-head); margin: 0; text-wrap: balance; }
+  .pill.tag-blue { background: var(--blue-soft); } .pill.tag-orange { background: var(--orange-soft); }
+  .pill.tag-green { background: var(--green-soft); } .pill.tag-violet { background: var(--violet-soft); }
+  .side-part { display: flex; align-items: center; gap: 9px; margin: 18px 8px 4px; font: 700 22px/1.1 var(--font-hand); color: var(--blue); }
+  .side-part:first-child { margin-top: 2px; }
+  .dot { width: 13px; height: 13px; border: 2px solid var(--line); border-radius: 50%; flex: none; }
+  .dot-blue { background: var(--blue-soft); } .dot-orange { background: var(--orange-soft); }
+  .dot-green { background: var(--green-soft); } .dot-violet { background: var(--violet-soft); }
+  .verb.wide { min-width: 6.6em; }
+  .verb.vio { color: var(--violet); background: var(--violet-soft); }
+  .routes .small { margin-left: auto; white-space: nowrap; }
+  .rk-red { stroke: var(--red); } .sv-red { fill: var(--red); }
+  .goal b { display: block; font-family: var(--font-head); font-weight: 800; }
+  .quiz { display: grid; gap: 12px; margin: 18px 0 8px; }
+  .quiz details { background: var(--card); border: 2px solid var(--line); border-radius: var(--r-sm); box-shadow: 3px 3px 0 var(--shadow); padding: 12px 16px; }
+  .quiz summary { cursor: pointer; font-weight: 650; list-style: none; display: flex; gap: 12px; align-items: center; }
+  .quiz summary::-webkit-details-marker { display: none; }
+  .quiz summary::before { content: "?"; display: grid; place-items: center; flex: none; width: 28px; height: 28px; border: 2px solid var(--line); border-radius: 50%; background: var(--yellow); color: #1E1E1E; font: 800 14px/1 var(--font-body); }
+  .quiz details[open] summary::before { content: "\2713"; background: var(--green-soft); color: var(--green); border-color: var(--green); }
+  .quiz details p { margin: 10px 0 2px 40px; color: var(--ink-2); max-width: 70ch; }
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></symbol>
+  <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M1 12h2M21 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/></symbol>
+  <symbol id="i-plug" viewBox="0 0 24 24"><path d="M9 2v5M15 2v5"/><path d="M6 7h12v4a6 6 0 0 1-12 0V7z"/><path d="M12 17v5"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
+</svg>
+
+<header class="topbar gutter">
+  <div class="topbar-in">
+    <a class="brand" href="#accueil" aria-label="Retour à l'accueil du guide">
+      <span class="logo" style="background:#1971C2"><svg class="ico" aria-hidden="true"><use href="#i-plug"/></svg></span>
+      <span class="brand-t">Codelab <b>Web Services</b></span>
+    </a>
+    <div class="top-progress" aria-hidden="true"><span id="bar"></span></div>
+    <span class="top-step" data-progress><!--NB_ETAPES--> étapes</span>
+    <button class="icon-btn" id="theme" type="button" aria-label="Basculer entre thème clair et sombre"><svg class="ico" aria-hidden="true"><use href="#i-moon"/></svg></button>
+  </div>
+</header>
+
+<main>
+<!-- ===================================================================== ACCUEIL -->
+<section id="accueil" class="view">
+  <div class="wrap gutter">
+    <div class="hero">
+      <div>
+        <p class="hand">Cours et TP guidés · Web Services · UASZ</p>
+        <h1>Branchez un frontend sur quatre services web</h1>
+        <p class="lede">D'abord le cours : ce qui circule entre un frontend et un backend, pourquoi le navigateur bloque parfois, quels fichiers régler. Ensuite les TP pas à pas : XML-RPC avec React, JSON-RPC avec Vue, gRPC avec Angular, puis SOAP, que vous coderez vous-même. Le code affiché est celui du dépôt, testé avec Postman.</p>
+        <div class="pills">
+          <span class="pill yellow"><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg><!--NB_ETAPES--> étapes · environ 3 h 30</span>
+          <span class="pill">Spring Boot 4.1 · Java 21</span>
+          <span class="pill">React · Vue · Angular</span>
+          <span class="pill">Testé avec Postman</span>
+        </div>
+        <div class="cta">
+          <a class="btn" href="#etape-1">Commencer le cours <svg class="ico" aria-hidden="true"><use href="#i-right"/></svg></a>
+          <a class="btn ghost" href="#programme">Voir le programme</a>
+        </div>
+      </div>
+      <aside class="card result">
+        <h2>Les quatre services</h2>
+        <p>Une même ressource <code>Personne</code>, quatre façons de l'exposer :</p>
+        <ul class="routes">
+          <li><span class="verb put wide">XML-RPC</span><code>:8081/RPC2</code><span class="small">client React</span></li>
+          <li><span class="verb get wide">JSON-RPC</span><code>:8082/jsonrpc</code><span class="small">client Vue</span></li>
+          <li><span class="verb post wide">gRPC</span><code>:9090</code><span class="small">client Angular</span></li>
+          <li><span class="verb vio wide">SOAP</span><code>:8083/ws</code><span class="small">à coder ensemble</span></li>
+        </ul>
+        <p class="small">Partout les mêmes méthodes : ajouter, lister, rechercher, modifier, supprimer. Base H2 en mémoire : rien à installer.</p>
+      </aside>
+    </div>
+  </div>
+
+  <div class="band">
+    <div class="wrap gutter">
+      <h2 class="center">À la fin de ce parcours, vous saurez…</h2>
+      <div class="goals">
+        <div class="goal"><span class="chk"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span><span>Expliquer ce qui circule entre un frontend et un backend : méthode, URL, en-têtes, corps.</span></div>
+        <div class="goal"><span class="chk"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span><span>Comprendre l'origine et CORS, et choisir entre une configuration CORS et un proxy.</span></div>
+        <div class="goal"><span class="chk"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span><span>Ranger le code de connexion en couches : composant, store, service, client.</span></div>
+        <div class="goal"><span class="chk"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span><span>Tester un service web avec Postman avant d'écrire la moindre ligne de frontend.</span></div>
+        <div class="goal"><span class="chk"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span><span>Écrire un client XML-RPC, JSON-RPC et gRPC-Web, en sachant ce que fait chaque ligne.</span></div>
+        <div class="goal"><span class="chk"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span><span>Trouver pourquoi une connexion ne marche pas, en cinq vérifications.</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap gutter prog" id="programme">
+    <h2 class="sec-title">Le programme</h2>
+    <!--STEPLIST-->
+  </div>
+  <div class="wrap gutter archi">
+    <h2 class="sec-title">Ce que vous allez relier</h2>
+    <!--DIAGRAM name="archi"-->
+  </div>
+</section>
+
+<!-- ===================================================================== CODELAB -->
+<div id="course" class="course gutter" hidden>
+  <div>
+    <button class="steps-toggle" id="stepsToggle" type="button" aria-expanded="false" aria-controls="sidebar">
+      <svg class="ico" aria-hidden="true"><use href="#i-menu"/></svg><span data-progress></span><span class="st-title" id="stTitle"></span>
+    </button>
+    <nav class="sidebar" id="sidebar" aria-label="Étapes du guide"><!--SIDEBAR--></nav>
+  </div>
+
+  <div class="content">
+
+<!-- ------------------------------------------------------------------ 1 -->
+<section class="step" data-step="1" data-part="cours" data-title="Avant de commencer" data-min="5" hidden>
+  <p class="eyebrow">Étape 1 <span class="pill">5 min</span></p>
+  <h2>Avant de commencer</h2>
+  <p>Ce guide a deux moitiés. <strong>Le cours</strong> (étapes 1 à 9) explique la mécanique : ce qui circule entre un frontend et un backend, pourquoi le navigateur bloque parfois la réponse, et quels fichiers régler. <strong>Les TP</strong> (étapes 10 à 24) appliquent ce cours à chaque service web du semestre, avec le vrai code du dépôt <code>web-services-uasz</code>.</p>
+  <p>L'objectif n'est pas de recopier : c'est de pouvoir réexpliquer chaque connexion à un camarade, sans l'ordinateur.</p>
+
+  <h3>Ce que vous allez relier</h3>
+  <!--DIAGRAM name="archi"-->
+  <div class="table-wrap"><table>
+    <thead><tr><th>TP</th><th>Service web</th><th>Backend</th><th>Client</th><th>Étapes</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>XML-RPC (TP du professeur)</td><td>Spring Boot + Apache XML-RPC, port <code>8081</code></td><td>React, port <code>5173</code></td><td>10 à 13</td></tr>
+      <tr><td>2</td><td>JSON-RPC 2.0 (TP du professeur)</td><td>Spring Boot MVC, port <code>8082</code></td><td>Vue 3, port <code>5174</code></td><td>14 à 17</td></tr>
+      <tr><td>3</td><td>gRPC (notre exposé)</td><td>Spring Boot + Armeria, port <code>9090</code></td><td>Angular 21, port <code>4200</code></td><td>18 à 22</td></tr>
+      <tr><td>4</td><td>SOAP</td><td>Spring Web Services, port <code>8083</code></td><td>à coder ensemble</td><td>23 et 24</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Ce dont vous avez besoin</h3>
+  <ul>
+    <li>Un <strong>JDK 21</strong>. Dans IntelliJ : <strong>File → Project Structure → SDK</strong>.</li>
+    <li><strong>Node.js 20.19</strong> ou plus récent. Vérifiez avec <code>node -v</code> dans un terminal.</li>
+    <li><strong>IntelliJ IDEA</strong> pour les backends, <strong>VS Code</strong> ou IntelliJ pour les frontends.</li>
+    <li><strong>Postman</strong>, version de bureau : la version web ne sait pas faire de gRPC vers <code>localhost</code>.</li>
+    <li>Environ <strong>1 h 15</strong> pour le cours, puis 30 à 45 minutes par TP.</li>
+  </ul>
+
+  <h3>Le dépôt</h3>
+<!--SNIP lang="text" title="web-services-uasz/"-->
+web-services-uasz/
+├── 01-xml-rpc/    backend/ (Spring Boot)    frontend/ (React)     postman/
+├── 02-json-rpc/   backend/ (Spring Boot)    frontend/ (Vue)       postman/
+├── 03-grpc/       proto/   backend/ (Armeria)   frontend/ (Angular)   docs/   expose/
+├── 04-soap/       SOAP/ (le backend fourni)
+└── docs/          ce site : source/guide.html (le texte) et source/build.py (le générateur)
+<!--/SNIP-->
+  <div class="callout warn"><svg class="ico" aria-hidden="true"><use href="#i-alert"/></svg><div>
+    <p class="lbl">Ouvrir le bon dossier dans IntelliJ</p>
+    <p>Ouvrez le dossier qui contient le <code>pom.xml</code>, par exemple <code>01-xml-rpc/backend</code>, et non le dossier parent <code>01-xml-rpc</code>. Sinon IntelliJ ne reconnaît pas le projet Maven : pas de bouton ▶, des imports en rouge, et l'application ne démarre pas. C'était exactement le problème de démarrage des backends XML-RPC et JSON-RPC : le code et le JDK étaient bons, le dossier ouvert ne l'était pas.</p>
+  </div></div>
+
+  <h3>Comment utiliser ce guide</h3>
+  <ul>
+    <li>Au-dessus de chaque bloc de code, <strong>le chemin du fichier dans le dépôt</strong>. Quand il est marqué « extrait », seules les lignes utiles sont montrées. Le bouton <strong>Copier</strong> copie le bloc.</li>
+    <li>Le code des TP est <strong>lu directement dans les projets</strong> au moment de construire le site : c'est celui qui tourne et qui passe les tests Postman.</li>
+    <li>Chaque étape se termine par un <strong>point de contrôle</strong> jaune : ne passez à la suite que lorsqu'il est validé.</li>
+    <li>Pour naviguer : <strong>Retour</strong> et <strong>Suivant</strong> en bas de page, ou les flèches <kbd>←</kbd> et <kbd>→</kbd> du clavier.</li>
+  </ul>
+  <div class="callout info"><svg class="ico" aria-hidden="true"><use href="#i-info"/></svg><div>
+    <p class="lbl">Bloqué ?</p>
+    <p>L'étape 8, « Dépanner en 5 étapes », rassemble les erreurs les plus fréquentes et la façon de les trouver.</p>
+  </div></div>
+</section>
+
+<!-- ------------------------------------------------------------------ 2 -->
+<section class="step" data-step="2" data-part="cours" data-title="Une requête, une réponse" data-min="7" hidden>
+  <p class="eyebrow">Étape 2 <span class="pill">7 min</span></p>
+  <h2>Une requête, une réponse</h2>
+  <p>Un frontend ne « se connecte » pas à un backend comme on branche un câble. Il <strong>envoie des requêtes HTTP</strong> à une adresse et <strong>lit les réponses</strong>. Tout le reste (ports, CORS, proxy, fichiers de configuration) sert à deux choses : que la requête arrive au bon endroit, et que le navigateur accepte de montrer la réponse à votre code.</p>
+  <!--DIAGRAM name="http"-->
+
+  <h3>Les quatre parties d'une requête</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Partie</th><th>Exemple, dans le client Vue</th><th>À quoi elle sert</th></tr></thead>
+    <tbody>
+      <tr><td>Méthode</td><td><span class="verb post">POST</span></td><td>Ce qu'on veut faire. Les services RPC (XML-RPC, JSON-RPC, SOAP, gRPC) utilisent toujours <code>POST</code>.</td></tr>
+      <tr><td>Adresse (URL)</td><td><code>http://localhost:5174/jsonrpc</code></td><td>Où envoyer : protocole, hôte, port, chemin.</td></tr>
+      <tr><td>En-têtes</td><td><code>Content-Type: application/json</code></td><td>Des informations sur la requête, dont le format du corps.</td></tr>
+      <tr><td>Corps</td><td><code>{"jsonrpc":"2.0","method":"Personne.ajouter",…}</code></td><td>La donnée elle-même.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Les trois parties d'une réponse</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Partie</th><th>Exemple</th><th>À quoi elle sert</th></tr></thead>
+    <tbody>
+      <tr><td>Statut</td><td><code>200 OK</code></td><td>Le transport s'est-il bien passé ? 404 : chemin inconnu. 500 : le serveur a planté.</td></tr>
+      <tr><td>En-têtes</td><td><code>Content-Type: application/json</code></td><td>Le format de la réponse, et les autorisations CORS (étape 5).</td></tr>
+      <tr><td>Corps</td><td><code>{"jsonrpc":"2.0","result":1,"id":1}</code></td><td>Le résultat : ici, l'id de la personne créée.</td></tr>
+    </tbody>
+  </table></div>
+
+  <p>Voici l'échange complet, tel qu'il passe sur le réseau :</p>
+<!--SNIP lang="http" title="La requête envoyée par le client Vue"-->
+POST /jsonrpc HTTP/1.1
+Host: localhost:5174
+Content-Type: application/json
+
+{"jsonrpc": "2.0", "method": "Personne.ajouter", "params": {"nom": "DIOP", "prenom": "Amadou", "dateNaissance": "2000-05-15", "adresse": "Ziguinchor", "telephone": "771234567"}, "id": 1}
+<!--/SNIP-->
+<!--SNIP lang="http" title="La réponse du backend"-->
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{"jsonrpc": "2.0", "result": 1, "id": 1}
+<!--/SNIP-->
+  <p>C'est exactement ce que vous remplissez dans Postman : la méthode et l'URL en haut, les en-têtes dans l'onglet <strong>Headers</strong>, le corps dans l'onglet <strong>Body</strong>. <strong>Postman est un client HTTP, comme votre frontend.</strong> La seule différence : votre frontend tourne dans un navigateur, et le navigateur ajoute ses propres règles (étape 5).</p>
+
+  <div class="callout tip"><svg class="ico" aria-hidden="true"><use href="#i-bulb"/></svg><div>
+    <p class="lbl">À retenir</p>
+    <p>XML-RPC, JSON-RPC, SOAP, gRPC : ce sont des façons différentes d'écrire le <strong>corps</strong> (et quelques en-têtes) d'une requête HTTP. Le mécanisme de base ne change jamais. Si vous comprenez une connexion, vous les comprenez toutes.</p>
+  </div></div>
+  <div class="callout info"><svg class="ico" aria-hidden="true"><use href="#i-info"/></svg><div>
+    <p class="lbl">Le voir de vos yeux</p>
+    <p>Dans le navigateur, <kbd>F12</kbd> puis l'onglet <strong>Réseau</strong> (Network). Cliquez sur une requête : <strong>En-têtes</strong> montre la méthode, l'URL et le statut, <strong>Charge utile</strong> le corps envoyé, <strong>Réponse</strong> le corps reçu. C'est votre meilleur outil de diagnostic.</p>
+  </div></div>
+  <div class="checkpoint"><p class="cp-t"><svg class="ico" aria-hidden="true"><use href="#i-flag"/></svg>Point de contrôle</p>
+    <p>Vous savez nommer les quatre parties d'une requête et les trois parties d'une réponse, et vous savez où les retrouver dans l'onglet Réseau.</p>
+  </div>
+</section>
+
+<!-- ------------------------------------------------------------------ 3 -->
+<section class="step" data-step="3" data-part="cours" data-title="Trois choses doivent correspondre" data-min="7" hidden>
+  <p class="eyebrow">Étape 3 <span class="pill">7 min</span></p>
+  <h2>Trois choses doivent correspondre</h2>
+  <p>Entre le frontend et le backend, trois choses doivent être identiques des deux côtés. Si une seule est fausse, rien ne marche. C'est la première chose à vérifier quand vous aidez un camarade.</p>
+
+  <h3>1. L'adresse</h3>
+  <p>L'hôte, le <strong>port</strong> où le backend écoute, et le <strong>chemin</strong>. Dans un projet Spring Boot, le port se lit dans <code>application.properties</code> :</p>
+<!--CODE path="02-json-rpc/backend/src/main/resources/application.properties" lines="1-2" lang="properties"-->
+  <p>Et le chemin, dans le contrôleur :</p>
+<!--CODE path="02-json-rpc/backend/src/main/java/sn/uasz/JSON_RPC/Controller/JsonRpcController.java" lines="16-18" lang="java"-->
+  <p>Le backend JSON-RPC répond donc sur <code>http://localhost:8082/jsonrpc</code>. Un frontend qui appelle <code>/json-rpc</code> ou le port <code>8080</code> recevra une erreur, quel que soit le reste de son code.</p>
+
+  <h3>2. Le format</h3>
+  <p>L'en-tête <code>Content-Type</code> annonce ce qu'il y a dans le corps : <code>application/json</code>, <code>text/xml</code>, <code>application/grpc-web+proto</code>… Le serveur s'en sert pour choisir comment lire le corps. Un mauvais type donne souvent une erreur <code>415 Unsupported Media Type</code>.</p>
+
+  <h3>3. Le contrat</h3>
+  <p>Les noms exacts des méthodes et des champs, et leurs types. <code>Personne.ajouter</code> et non <code>ajouter</code> ; <code>dateNaissance</code> et non <code>dateNaissancee</code> (la coquille du sujet de TP JSON-RPC, étape 15) ; une date au format <code>2000-05-15</code> et non <code>15/05/2000</code>. Selon le service, le contrat est écrit dans la documentation (XML-RPC, JSON-RPC), dans un fichier <code>.proto</code> (gRPC) ou dans un WSDL (SOAP).</p>
+
+  <h3>Vos quatre projets, côte à côte</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Projet</th><th>Le backend écoute</th><th>Chemin</th><th>Content-Type</th><th>Corps</th><th>Client</th></tr></thead>
+    <tbody>
+      <tr><td>XML-RPC</td><td><code>:8081</code></td><td><code>/RPC2</code></td><td><code>text/xml</code></td><td><code>&lt;methodCall&gt;</code></td><td>React <code>:5173</code></td></tr>
+      <tr><td>JSON-RPC</td><td><code>:8082</code></td><td><code>/jsonrpc</code></td><td><code>application/json</code></td><td>enveloppe JSON-RPC</td><td>Vue <code>:5174</code></td></tr>
+      <tr><td>gRPC</td><td><code>:9090</code></td><td><code>/uasz.personne.v1.PersonneService/Lister</code></td><td><code>application/grpc-web+proto</code></td><td>Protobuf binaire</td><td>Angular <code>:4200</code></td></tr>
+      <tr><td>SOAP</td><td><code>:8083</code></td><td><code>/ws</code></td><td><code>text/xml</code></td><td><code>&lt;soapenv:Envelope&gt;</code></td><td>à coder</td></tr>
+    </tbody>
+  </table></div>
+  <div class="callout info"><svg class="ico" aria-hidden="true"><use href="#i-info"/></svg><div>
+    <p class="lbl">Pourquoi /RPC2 ?</p>
+    <p>Le serveur Apache XML-RPC accepte n'importe quel chemin. <code>/RPC2</code> est une convention héritée des premiers serveurs XML-RPC ; le client React l'utilise pour que le proxy (étape 6) sache quelles requêtes relayer.</p>
+  </div></div>
+  <div class="checkpoint"><p class="cp-t"><svg class="ico" aria-hidden="true"><use href="#i-flag"/></svg>Point de contrôle</p>
+    <p>Pour chacun des quatre projets, vous savez dire sur quel port écoute le backend, quel chemin il attend et quel <code>Content-Type</code> il comprend.</p>
+  </div>
+</section>
+
+<!-- ------------------------------------------------------------------ 4 -->
+<section class="step" data-step="4" data-part="cours" data-title="Où vit le code de connexion" data-min="8" hidden>
+  <p class="eyebrow">Étape 4 <span class="pill">8 min</span></p>
+  <h2>Où vit le code de connexion</h2>
+  <p>Dans un projet propre, le bouton « Ajouter » ne contient jamais l'appel réseau. On empile des <strong>couches</strong>, chacune avec un seul rôle. Voici le chemin réel d'un clic dans le client Vue :</p>
+  <!--DIAGRAM name="couches"-->
+  <div class="table-wrap"><table>
+    <thead><tr><th>Couche</th><th>Fichier (client Vue)</th><th>Son rôle</th><th>Ce qu'elle ne fait jamais</th></tr></thead>
+    <tbody>
+      <tr><td>Composant</td><td><code>components/PersonEditor.vue</code></td><td>Affiche le formulaire, capte le clic, appelle le store.</td><td>Connaître l'URL ou le protocole.</td></tr>
+      <tr><td>Store (état)</td><td><code>stores/personnes.ts</code></td><td>Garde la liste des personnes, recharge après un ajout, affiche les notifications.</td><td>Construire une requête.</td></tr>
+      <tr><td>Service</td><td><code>api/personneService.ts</code></td><td>Une fonction par méthode du backend : <code>ajouter(p)</code>, <code>lister()</code>…</td><td>Toucher à l'affichage.</td></tr>
+      <tr><td>Client protocole</td><td><code>api/jsonrpc.ts</code></td><td>Fabrique l'enveloppe, appelle <code>fetch</code>, transforme les erreurs en exceptions.</td><td>Savoir ce qu'est une Personne.</td></tr>
+    </tbody>
+  </table></div>
+  <p>L'avantage : si le backend change d'adresse, on modifie une ligne du client protocole. S'il change de protocole (JSON-RPC devient REST), on réécrit le client et le service, mais pas les composants.</p>
+
+  <h3>Le cœur : une fonction <code>call()</code></h3>
+  <p>Débarrassé de la gestion des erreurs et du journal, le client JSON-RPC tient en quelques lignes :</p>
+<!--SNIP lang="ts" title="api/jsonrpc.ts, version simplifiée pour comprendre"-->
+const URL = '/jsonrpc'   // relative : passe par le proxy (étape 6)
+
+export async function call(method, params) {
+  const corps = { jsonrpc: '2.0', method, params, id: 1 }
+  const res = await fetch(URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(corps),
+  })
+  const json = await res.json()
+  if (json.error) throw new Error(json.error.message)
+  return json.result
+}
+<!--/SNIP-->
+  <ul>
+    <li><code>fetch(URL, {…})</code> envoie la requête : c'est la seule ligne qui touche au réseau.</li>
+    <li><code>headers</code> annonce le format : c'est la règle 2 de l'étape 3.</li>
+    <li><code>await res.json()</code> lit le corps de la réponse et le transforme en objet JavaScript.</li>
+    <li><code>await</code> attend la réponse sans bloquer la page : la fonction est <code>async</code> et renvoie une promesse.</li>
+  </ul>
+  <p>La vraie version, étudiée à l'étape 16, ajoute ce qu'il faut pour un vrai projet : un numéro de requête qui s'incrémente, deux sortes d'erreurs, un journal des appels.</p>
+  <div class="callout tip"><svg class="ico" aria-hidden="true"><use href="#i-bulb"/></svg><div>
+    <p class="lbl">Le même découpage dans les trois clients</p>
+    <p>React : <code>src/api/xmlrpc.ts</code> et <code>src/api/personneService.ts</code>. Vue : <code>src/api/jsonrpc.ts</code>, <code>src/api/personneService.ts</code> et <code>src/stores/personnes.ts</code>. Angular : <code>core/grpc.ts</code> et <code>core/personnes.store.ts</code>. Le framework change, l'architecture reste.</p>
+  </div></div>
+  <div class="checkpoint"><p class="cp-t"><svg class="ico" aria-hidden="true"><use href="#i-flag"/></svg>Point de contrôle</p>
+    <p>Vous savez dire, pour un clic sur « Ajouter », quels fichiers sont traversés et dans quel ordre, et lequel contient l'appel <code>fetch</code>.</p>
+  </div>
+</section>
+
+<!-- ------------------------------------------------------------------ 5 -->
+<section class="step" data-step="5" data-part="cours" data-title="Le mur : origine et CORS" data-min="10" hidden>
+  <p class="eyebrow">Étape 5 <span class="pill">10 min</span></p>
+  <h2>Le mur du navigateur : l'origine et CORS</h2>
+  <p>Voici le problème que tout le monde rencontre : <strong>« ça marche dans Postman, mais pas dans mon frontend »</strong>. La cause est presque toujours la même.</p>
+  <p>Le navigateur applique la <strong>politique de même origine</strong>. Une origine, c'est le trio <strong>protocole + hôte + port</strong>. Une page ne peut lire la réponse d'une autre origine que si le serveur l'y autorise explicitement : c'est <strong>CORS</strong> (Cross-Origin Resource Sharing).</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Page chargée depuis</th><th>Requête vers</th><th>Même origine ?</th><th>Pourquoi</th></tr></thead>
+    <tbody>
+      <tr><td><code>http://localhost:5174</code></td><td><code>http://localhost:5174/jsonrpc</code></td><td>oui</td><td>tout est identique</td></tr>
+      <tr><td><code>http://localhost:5174</code></td><td><code>http://localhost:8082/jsonrpc</code></td><td>non</td><td>le port change</td></tr>
+      <tr><td><code>http://localhost:4200</code></td><td><code>http://127.0.0.1:4200</code></td><td>non</td><td>l'hôte s'écrit autrement</td></tr>
+      <tr><td><code>https://monsite.sn</code></td><td><code>http://monsite.sn</code></td><td>non</td><td>le protocole change</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Ce qui se passe réellement</h3>
+  <!--DIAGRAM name="cors_bloque"-->
+  <ol class="steps-list">
+    <li>Votre code fait un <code>POST</code> en <code>application/json</code> vers une autre origine. Ce n'est pas une requête « simple », donc le navigateur envoie d'abord une <strong>pré-vérification</strong> : une requête <code>OPTIONS</code> qui demande « ai-je le droit ? ».</li>
+    <li>Le serveur doit répondre avec l'en-tête <code>Access-Control-Allow-Origin: http://localhost:5174</code>, et autoriser la méthode et l'en-tête <code>Content-Type</code>.</li>
+    <li>Sans cet en-tête, le navigateur bloque : le vrai <code>POST</code> ne part même pas, et votre JavaScript reçoit seulement <code>TypeError: Failed to fetch</code>.</li>
+  </ol>
+  <p>Ce n'est pas une supposition : nous l'avons mesuré sur vos serveurs. <code>OPTIONS</code> vers le JSON-RPC (<code>:8082</code>) répond 200, mais sans <code>Access-Control-Allow-Origin</code> ; vers le serveur XML-RPC (<code>:8081</code>), il ne répond rien d'exploitable. Dans la console (<kbd>F12</kbd>), on lit :</p>
+<!--SNIP lang="log" title="Console du navigateur"-->
+Access to fetch at 'http://localhost:8082/jsonrpc' from origin 'http://localhost:5174'
+has been blocked by CORS policy: Response to preflight request doesn't pass access
+control check: No 'Access-Control-Allow-Origin' header is present on the requested resource.
+<!--/SNIP-->
+
+  <h3>Requête « simple » ou pré-vérifiée ?</h3>
+  <p>Le navigateur n'envoie pas toujours d'<code>OPTIONS</code>. Un <code>GET</code>, ou un <code>POST</code> dont le <code>Content-Type</code> est <code>text/plain</code> ou un formulaire, part directement : mais sans l'en-tête d'autorisation, votre code ne peut pas lire la réponse. Avec <code>application/json</code>, <code>text/xml</code> ou <code>application/grpc-web+proto</code>, c'est-à-dire pour tous nos services, il y a toujours une pré-vérification.</p>
+
+  <div class="callout info"><svg class="ico" aria-hidden="true"><use href="#i-info"/></svg><div>
+    <p class="lbl">Pourquoi Postman n'a pas ce problème ?</p>
+    <p>CORS est une protection <strong>du navigateur</strong> : elle empêche un site malveillant ouvert dans un onglet de lire vos données sur un autre site, avec vos cookies. Postman, curl ou un programme Java ne sont pas des navigateurs : ils ignorent CORS. Donc « ça marche dans Postman » prouve que le backend fonctionne, pas que le navigateur acceptera.</p>
+  </div></div>
+  <div class="checkpoint"><p class="cp-t"><svg class="ico" aria-hidden="true"><use href="#i-flag"/></svg>Point de contrôle</p>
+    <p>Vous savez expliquer, avec le schéma, pourquoi la même requête réussit dans Postman et échoue dans le navigateur, et ce que vient faire la requête <code>OPTIONS</code>.</p>
+  </div>
+</section>
+
+<!-- ------------------------------------------------------------------ 6 -->
+<section class="step" data-step="6" data-part="cours" data-title="Deux façons de passer : CORS ou proxy" data-min="10" hidden>
+  <p class="eyebrow">Étape 6 <span class="pill">10 min</span></p>
+  <h2>Deux façons de passer le mur</h2>
+  <p>Il n'y a que deux solutions : soit le backend <strong>autorise</strong> l'origine du frontend, soit on fait en sorte que le navigateur <strong>ne voie qu'une seule origine</strong>. Cliquez sur les onglets pour comparer.</p>
+  <div class="tabs" role="tablist" aria-label="Les deux solutions">
+    <button type="button" role="tab" aria-selected="true" aria-controls="tab-cors">A. Le backend autorise (CORS)</button>
+    <button type="button" role="tab" aria-selected="false" aria-controls="tab-proxy">B. Le serveur de dev relaie (proxy)</button>
+  </div>
+  <div class="tabpanel" id="tab-cors" role="tabpanel">
+    <!--DIAGRAM name="cors_serveur"-->
+    <p>On ajoute au backend une configuration qui répond correctement aux <code>OPTIONS</code>. Pour un contrôleur Spring MVC (JSON-RPC, REST) :</p>
+<!--SNIP lang="java" title="src/main/java/.../Config/CorsConfig.java"-->
+@Configuration
+public class CorsConfig implements WebMvcConfigurer {
+
+    @Override
+    public void addCorsMappings(CorsRegistry registry) {
+        registry.addMapping("/**")
+                .allowedOrigins("http://localhost:5174")
+                .allowedMethods("GET", "POST", "OPTIONS")
+                .allowedHeaders("*");
+    }
+}
+<!--/SNIP-->
+    <ul>
+      <li><code>addMapping("/**")</code> : la règle s'applique à toutes les URL du serveur.</li>
+      <li><code>allowedOrigins(…)</code> : les origines qui ont le droit de lire les réponses. Listez vos frontends ; évitez <code>"*"</code> en production.</li>
+      <li><code>allowedMethods</code> et <code>allowedHeaders</code> : ce que la pré-vérification a le droit de demander.</li>
+    </ul>
+    <p>Le frontend appelle alors l'<strong>adresse complète</strong> : <code>fetch('http://localhost:8082/jsonrpc', …)</code>. C'est la solution du serveur gRPC (étape 19) : il autorise toutes les origines pour que les frontends de tous les groupes puissent s'y brancher.</p>
+  </div>
+  <div class="tabpanel" id="tab-proxy" role="tabpanel" hidden>
+    <!--DIAGRAM name="cors_proxy"-->
+    <p>Le navigateur parle à sa propre origine ; le serveur de développement (Vite) transmet la requête au backend. D'un serveur à un autre, CORS ne s'applique pas. Voici la configuration réelle du client Vue :</p>
+<!--CODE path="02-json-rpc/frontend/vite.config.ts" lang="ts"-->
+    <ul>
+      <li><code>proxy: { '/jsonrpc': … }</code> : toute requête dont le chemin commence par <code>/jsonrpc</code> est relayée.</li>
+      <li><code>target</code> : l'adresse réelle du backend. On peut la changer sans toucher au code : <code>JSONRPC_TARGET=http://autre-pc:8082 npm run dev</code>.</li>
+      <li><code>changeOrigin: true</code> : Vite remplace l'en-tête <code>Host</code> par celui du backend, comme si la requête venait de lui.</li>
+    </ul>
+    <p>Le frontend appelle une <strong>adresse relative</strong> : <code>fetch('/jsonrpc', …)</code>. Avec Angular, même idée dans un fichier <code>proxy.conf.json</code>, déclaré dans <code>angular.json</code> :</p>
+<!--SNIP lang="json" title="proxy.conf.json (Angular)"-->
+{
+  "/ws": { "target": "http://localhost:8083", "secure": false, "changeOrigin": true }
+}
+<!--/SNIP-->
+<!--SNIP lang="json" title="angular.json (extrait)"-->
+"serve": {
+  "options": { "proxyConfig": "proxy.conf.json" }
+}
+<!--/SNIP-->
+  </div>
+
+  <h3>Laquelle choisir ?</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th></th><th>A. CORS côté backend</th><th>B. Proxy de développement</th></tr></thead>
+    <tbody>
+      <tr><td>Qui modifie quoi</td><td>le code Java (une classe de configuration)</td><td>la configuration du frontend</td></tr>
+      <tr><td>URL dans le frontend</td><td>complète : <code>http://localhost:8082/…</code></td><td>relative : <code>/jsonrpc</code></td></tr>
+      <tr><td>Plusieurs frontends</td><td>oui, en listant leurs origines</td><td>chaque frontend configure son proxy</td></tr>
+      <tr><td>En production</td><td>on garde, en n'autorisant que le vrai domaine</td><td>le proxy de Vite disparaît : on sert le site et l'API sous le même domaine (Nginx, ou Spring sert le build)</td></tr>
+      <tr><td>Quand la choisir</td><td>backend partagé, public, ou que vous contrôlez</td><td>backend qu'on ne veut ou ne peut pas modifier (celui du professeur)</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="callout warn"><svg class="ico" aria-hidden="true"><use href="#i-alert"/></svg><div>
+    <p class="lbl">Le piège du TP XML-RPC</p>
+    <p>Le projet XML-RPC contient déjà une configuration CORS, et pourtant le navigateur bloquait :</p>
+<!--CODE path="01-xml-rpc/backend/src/main/java/sn/uasz/XML_RPC/Config/CorsConfig.java" lines="15-30" lang="java"-->
+    <p>Raison : un <code>WebMvcConfigurer</code> s'applique au serveur Spring (Tomcat, port 8080), alors que les appels XML-RPC vont au port 8081, servi par un autre programme (le <code>WebServer</code> d'Apache, étape 10). <strong>Une configuration CORS ne protège que le serveur qui la porte.</strong> D'où le choix du proxy pour ce client.</p>
+  </div></div>
+  <div class="checkpoint"><p class="cp-t"><svg class="ico" aria-hidden="true"><use href="#i-flag"/></svg>Point de contrôle</p>
+    <p>Vous savez dire, pour chacun des trois clients déjà faits, quelle solution a été choisie et pourquoi : proxy pour XML-RPC et JSON-RPC (backends du professeur), CORS pour gRPC (notre backend, partagé avec les autres groupes).</p>
+  </div>
+</section>
+
+<!-- ------------------------------------------------------------------ 7 -->
+<section class="step" data-step="7" data-part="cours" data-title="Les fichiers à configurer" data-min="5" hidden>
+  <p class="eyebrow">Étape 7 <span class="pill">5 min</span></p>
+  <h2>Les fichiers à configurer, à chaque fois</h2>
+  <p>D'un projet à l'autre, ce sont toujours les mêmes fichiers qui décident si la connexion marche. Gardez cette liste sous la main quand vous aidez quelqu'un.</p>
+  <h3>Côté backend (Spring Boot)</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Fichier</th><th>Ce qu'on y règle</th></tr></thead>
+    <tbody>
+      <tr><td><code>application.properties</code></td><td><code>server.port</code>, la base de données, le chemin SOAP (<code>spring.webservices.path</code>), le port gRPC (<code>grpc.server.port</code>)</td></tr>
+      <tr><td>Contrôleur ou endpoint</td><td>le chemin (<code>@RequestMapping</code>, <code>@PostMapping</code>) et le format accepté</td></tr>
+      <tr><td><code>CorsConfig.java</code></td><td>les origines autorisées (solution A de l'étape 6)</td></tr>
+      <tr><td><code>pom.xml</code></td><td>les dépendances : web, JPA, H2, xmlrpc, spring-ws, armeria…</td></tr>
+    </tbody>
+  </table></div>
+  <h3>Côté frontend</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Fichier</th><th>Ce qu'on y règle</th></tr></thead>
+    <tbody>
+      <tr><td><code>vite.config.ts</code> ou <code>proxy.conf.json</code></td><td>le port du frontend et le proxy vers le backend (solution B)</td></tr>
+      <tr><td><code>.env</code> ou <code>environment.ts</code></td><td>l'URL de l'API, si elle doit changer selon la machine</td></tr>
+      <tr><td><code>src/api/…</code></td><td>le client protocole et le service (étape 4)</td></tr>
+      <tr><td><code>package.json</code></td><td>les scripts (<code>npm run dev</code>) et les dépendances</td></tr>
+    </tbody>
+  </table></div>
+  <div class="callout tip"><svg class="ico" aria-hidden="true"><use href="#i-bulb"/></svg><div>
+    <p class="lbl">Règle d'or : l'URL du backend est écrite à un seul endroit</p>
+    <p>Jamais copiée dans chaque composant. Dans le client Vue, c'est la seule ligne qui la contient :</p>
+<!--CODE path="02-json-rpc/frontend/src/api/jsonrpc.ts" lines="10-10" lang="ts" title="02-json-rpc/frontend/src/api/jsonrpc.ts, ligne 10"-->
+    <p>Par défaut <code>/jsonrpc</code> (le proxy). Pour viser un autre backend sans toucher au code, on crée un fichier <code>.env.local</code> à la racine du frontend : <code>VITE_JSONRPC_URL=http://localhost:8082/jsonrpc</code>. Vite n'expose au navigateur que les variables qui commencent par <code>VITE_</code>.</p>
+  </div></div>
+  <div class="checkpoint"><p class="cp-t"><svg class="ico" aria-hidden="true"><use href="#i-flag"/></svg>Point de contrôle</p>
+    <p>Dans un des frontends du dépôt, vous retrouvez seul la ligne qui contient l'URL du backend et le fichier qui configure le proxy.</p>
+  </div>
+</section>
+
+<!-- ------------------------------------------------------------------ 8 -->
+<section class="step" data-step="8" data-part="cours" data-title="Dépanner en 5 étapes" data-min="à la demande" hidden>
+  <p class="eyebrow">Étape 8 <span class="pill">à la demande</span></p>
+  <h2>Dépanner en 5 étapes, comme un ingénieur</h2>
+  <p>Quand un camarade vous dit « ça ne marche pas », ne devinez pas : <strong>remontez le trajet de la requête</strong>, du serveur vers le navigateur. Chaque étape élimine une moitié des causes possibles.</p>
+  <ol class="steps-list">
+    <li><strong>Le backend tourne-t-il ?</strong> La console IntelliJ doit afficher <code>Started …Application</code> et le port (<code>Tomcat started on port 8082</code>).</li>
+    <li><strong>Postman répond-il ?</strong> Même URL, même corps. Si Postman échoue, le problème est dans le backend : inutile de toucher au frontend.</li>
+    <li><strong><kbd>F12</kbd> → Réseau : la requête part-elle ?</strong> Vers quelle URL exacte ? Quel statut ? Cliquez dessus : En-têtes, Charge utile (ce qui est envoyé), Réponse (ce qui revient).</li>
+    <li><strong><kbd>F12</kbd> → Console : un message rouge qui parle de CORS ?</strong> Alors c'est le mur de l'étape 5.</li>
+    <li><strong>Les logs du backend</strong> : une exception Java au moment de la requête explique les erreurs 400 et 500.</li>
+  </ol>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Symptôme</th><th>Cause probable</th><th>Que faire</th></tr></thead>
+    <tbody>
+      <tr><td><code>ERR_CONNECTION_REFUSED</code></td><td>backend arrêté, ou mauvais port</td><td>démarrer le backend, comparer avec <code>server.port</code></td></tr>
+      <tr><td>Erreur CORS dans la console</td><td>autre origine, sans autorisation</td><td>configuration CORS ou proxy (étape 6)</td></tr>
+      <tr><td><code>404 Not Found</code></td><td>mauvais chemin, ou proxy mal écrit</td><td>comparer avec <code>@RequestMapping</code> et la clé du proxy</td></tr>
+      <tr><td><code>405 Method Not Allowed</code></td><td><code>GET</code> au lieu de <code>POST</code></td><td>vérifier <code>method</code> dans <code>fetch</code></td></tr>
+      <tr><td><code>415 Unsupported Media Type</code></td><td>mauvais <code>Content-Type</code></td><td>mettre <code>application/json</code> ou <code>text/xml</code></td></tr>
+      <tr><td><code>400 Bad Request</code></td><td>corps mal formé : JSON invalide, XML qui ne respecte pas le XSD</td><td>copier le corps dans Postman pour comparer</td></tr>
+      <tr><td><code>500</code></td><td>exception dans le backend, ou SOAP Fault</td><td>lire la trace dans la console IntelliJ</td></tr>
+      <tr><td><code>Unexpected token '&lt;'</code></td><td>on attendait du JSON, on a reçu du HTML</td><td>la requête n'atteint pas le backend : revoir l'URL ou le proxy</td></tr>
+      <tr><td>Rien ne change après une modification</td><td>serveur pas redémarré</td><td>relancer le backend ; Vite recharge seul le frontend, mais pas <code>vite.config.ts</code></td></tr>
+      <tr><td>Bouton ▶ absent, imports en rouge dans IntelliJ</td><td>mauvais dossier ouvert</td><td>ouvrir le dossier qui contient <code>pom.xml</code> (étape 1)</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- ------------------------------------------------------------------ 9 -->
+<section class="step" data-step="9" data-part="cours" data-title="Bonnes pratiques et quiz" data-min="10" hidden>
+  <p class="eyebrow">Étape 9 <span class="pill">10 min</span></p>
+  <h2>Les bonnes pratiques, puis testez-vous</h2>
+  <div class="goals">
+    <div class="goal"><span class="chk"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span><span><b>Organisation</b>Un dossier <code>api/</code>, une fonction par méthode du backend, l'URL à un seul endroit, des types TypeScript qui reflètent les objets du backend.</span></div>
+    <div class="goal"><span class="chk"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span><span><b>Erreurs</b>Distinguer « serveur injoignable » et « erreur métier » (personne introuvable). Toujours un message clair, jamais une page blanche. Un état de chargement.</span></div>
+    <div class="goal"><span class="chk"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span><span><b>Sécurité</b>Aucun secret dans le frontend : tout le monde peut le lire avec <kbd>F12</kbd>. En production : HTTPS, et CORS limité aux vraies origines.</span></div>
+    <div class="goal"><span class="chk"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span><span><b>Validation</b>Dans le formulaire pour le confort, et toujours dans le backend pour la sécurité : la requête peut venir de Postman, pas de votre formulaire.</span></div>
+    <div class="goal"><span class="chk"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span><span><b>Tester dans l'ordre</b>D'abord Postman (le backend marche), ensuite le navigateur (la connexion marche). On isole les problèmes un par un.</span></div>
+    <div class="goal"><span class="chk"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span><span><b>Le backend des autres</b>Ne pas modifier un backend qu'on ne possède pas : passer par le proxy. C'est ce que nous avons fait avec les TP du professeur.</span></div>
+  </div>
+
+  <h3>Testez-vous</h3>
+  <p>Si vous savez répondre sans regarder, vous savez l'expliquer. Cliquez sur une question pour voir la réponse.</p>
+  <div class="quiz">
+    <details><summary>Pourquoi un appel marche-t-il dans Postman mais pas dans le navigateur ?</summary><p>Parce que CORS est une règle du navigateur ; Postman l'ignore. Il faut que le serveur autorise l'origine du frontend, ou passer par un proxy.</p></details>
+    <details><summary>Qu'est-ce qu'une origine ? <code>localhost:5173</code> et <code>localhost:8081</code> sont-ils la même ?</summary><p>Protocole + hôte + port. Non : le port diffère, ce sont deux origines.</p></details>
+    <details><summary>Qu'est-ce qu'une requête OPTIONS de pré-vérification ?</summary><p>Une question que le navigateur pose au serveur avant un POST non simple (JSON, XML) : « ai-je le droit ? ». Le serveur répond avec les en-têtes <code>Access-Control-Allow-…</code>.</p></details>
+    <details><summary>Avec un proxy Vite, quelle URL écrit-on dans fetch ?</summary><p>Une URL relative, par exemple <code>/jsonrpc</code>. Le navigateur l'envoie à sa propre origine, et Vite la relaie au backend.</p></details>
+    <details><summary>Le proxy de Vite existe-t-il encore en production ?</summary><p>Non, il n'existe qu'avec <code>npm run dev</code>. En production, on sert le site et l'API sous le même domaine (Nginx), ou on garde une configuration CORS limitée au vrai domaine.</p></details>
+    <details><summary>Le frontend reçoit <code>Unexpected token '&lt;'</code>. Que se passe-t-il ?</summary><p>Il attendait du JSON et a reçu du HTML : la requête n'est pas arrivée au backend (mauvais chemin, proxy absent ou mal nommé).</p></details>
+    <details><summary>Pourquoi le CorsConfig du projet XML-RPC ne servait-il à rien ?</summary><p>Il configurait Tomcat (port 8080), alors que les appels XML-RPC vont au serveur Apache sur le port 8081, qui ne gère pas CORS.</p></details>
+  </div>
+  <div class="checkpoint"><p class="cp-t"><svg class="ico" aria-hidden="true"><use href="#i-flag"/></svg>Point de contrôle</p>
+    <p>Vous répondez aux sept questions sans ouvrir les réponses. Le cours est terminé : place aux TP, où vous retrouverez chaque notion dans du vrai code.</p>
+  </div>
+</section>
+
+<!-- ------------------------------------------------------------------ 10 -->
+<section class="step" data-step="10" data-part="xmlrpc" data-title="Le backend XML-RPC" data-min="8" hidden>
+  <p class="eyebrow">Étape 10 <span class="pill">8 min</span> <span class="pill tag-orange">TP 1 · XML-RPC</span></p>
+  <h2>Le backend XML-RPC</h2>
+  <p>C'est le TP du professeur : un service XML-RPC qui gère des personnes, écrit avec Spring Boot et la bibliothèque <strong>Apache XML-RPC 3.1.3</strong>. Avant d'écrire un client, on lit le serveur : c'est lui qui fixe l'adresse, le format et le contrat (étape 3).</p>
+  <!--DIAGRAM name="trajet_xmlrpc"-->
+
+  <h3>Deux serveurs dans une même application</h3>
+  <p>Au démarrage, Spring Boot lance <strong>Tomcat sur le port 8080</strong> (réglé dans <code>application.properties</code>). Mais les appels XML-RPC n'y vont pas : ils vont à un second serveur, le <code>WebServer</code> d'Apache, que le projet démarre lui-même sur le <strong>port 8081</strong> :</p>
+<!--CODE path="01-xml-rpc/backend/src/main/java/sn/uasz/XML_RPC/Config/XmlRpcConfig.java" lines="14-73" lang="java"-->
+  <ul>
+    <li><code>@Bean(initMethod = "start", destroyMethod = "shutdown")</code> : Spring crée le serveur, appelle <code>start()</code> au démarrage de l'application et <code>shutdown()</code> à son arrêt.</li>
+    <li><code>new WebServer(8081)</code> : le serveur HTTP d'Apache, qui ne connaît que XML-RPC. Il accepte n'importe quel chemin et <strong>ne gère pas CORS</strong> (étape 6).</li>
+    <li>Le <code>RequestProcessorFactoryFactory</code> renvoie toujours le bean Spring <code>handler</code>. Sans lui, Apache créerait un nouvel objet <code>PersonneXmlRpcHandler</code> à chaque appel, sans le <code>PersonneService</code> injecté par Spring.</li>
+    <li><code>addHandler("Personne", …)</code> : chaque méthode publique du handler devient une méthode XML-RPC préfixée par <code>Personne.</code> : <code>Personne.ajouter</code>, <code>Personne.lister</code>…</li>
+    <li><code>setEnabledForExtensions(true)</code> : autorise les types non standard d'Apache, comme <code>&lt;ex:i8&gt;</code> pour les <code>Long</code>. Un client strict qui ne connaît pas ces extensions ne saurait pas lire les identifiants.</li>
+  </ul>
+
+  <h3>Le handler : une méthode Java devient une méthode XML-RPC</h3>
+<!--CODE path="01-xml-rpc/backend/src/main/java/sn/uasz/XML_RPC/XML_RPC/PersonneXmlRpcHandler.java" lines="13-63" lang="java"-->
+  <p>Le handler ne fait que traduire : il reçoit des types simples (<code>String</code>, <code>int</code>), appelle le service, et renvoie des types que XML-RPC sait écrire. Une <code>Personne</code> devient une <code>Map</code>, donc une <code>&lt;struct&gt;</code> ; une liste devient un <code>&lt;array&gt;</code>.</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Méthode</th><th>Paramètres, dans l'ordre</th><th>Retour</th></tr></thead>
+    <tbody>
+      <tr><td><code>Personne.ajouter</code></td><td><code>string nom, string prenom, string dateNaissance, string adresse, string telephone</code></td><td><code>i8</code> : l'id créé</td></tr>
+      <tr><td><code>Personne.lister</code></td><td>aucun</td><td><code>array</code> de <code>struct</code></td></tr>
+      <tr><td><code>Personne.rechercher</code></td><td><code>int id</code></td><td><code>struct</code>, vide si l'id est inconnu</td></tr>
+      <tr><td><code>Personne.modifier</code></td><td><code>int id</code>, puis les cinq chaînes d'<code>ajouter</code></td><td><code>boolean</code></td></tr>
+      <tr><td><code>Personne.supprimer</code></td><td><code>int id</code></td><td><code>boolean</code></td></tr>
+    </tbody>
+  </table></div>
+  <div class="callout info"><svg class="ico" aria-hidden="true"><use href="#i-info"/></svg><div>
+    <p class="lbl">Des paramètres positionnels</p>
+    <p>En XML-RPC, les paramètres n'ont pas de nom : seul leur <strong>ordre</strong> compte. Inverser <code>nom</code> et <code>prenom</code> ne provoque aucune erreur, juste une donnée fausse. JSON-RPC, lui, utilisera des paramètres nommés (étape 14).</p>
+  </div></div>
+  <div class="checkpoint"><p class="cp-t"><svg class="ico" aria-hidden="true"><use href="#i-flag"/></svg>Point de contrôle</p>
+    <p>Lancez <code>XmlRpcApplication</code> dans IntelliJ. La console affiche <code>Tomcat started on port 8080</code> puis <code>Serveur XML-RPC démarré sur http://localhost:8081</code>. Vous savez expliquer pourquoi il y a deux ports.</p>
+  </div>
+</section>
+
+<!-- ------------------------------------------------------------------ 11 -->
+<section class="step" data-step="11" data-part="xmlrpc" data-title="Tester XML-RPC avec Postman" data-min="8" hidden>
+  <p class="eyebrow">Étape 11 <span class="pill">8 min</span> <span class="pill tag-orange">TP 1 · XML-RPC</span></p>
+  <h2>Tester XML-RPC avec Postman</h2>
+  <p>On ne branche jamais un frontend sur un backend qu'on n'a pas testé. Postman prouve que le serveur répond ; s'il échoue, inutile de chercher dans le frontend (étape 8).</p>
+  <ol class="steps-list">
+    <li>Dans Postman : <strong>Import</strong>, puis choisissez <code>01-xml-rpc/postman/XML-RPC_Gestion_Personnes.postman_collection.json</code>.</li>
+    <li>La collection définit la variable <code>baseUrl</code> = <code>http://localhost:8081</code>. Toutes les requêtes sont des <code>POST {{baseUrl}}/RPC2</code> avec l'en-tête <code>Content-Type: text/xml</code>.</li>
+    <li>Ouvrez <strong>Ajouter une personne</strong> et cliquez sur <strong>Send</strong>. Le script de test lit l'id renvoyé et le range dans la variable <code>personneId</code>, réutilisée par les requêtes suivantes.</li>
+    <li>Pour tout rejouer d'un coup : clic droit sur la collection, <strong>Run collection</strong>.</li>
+  </ol>
+<!--SNIP lang="xml" title="Corps de la requête : Personne.ajouter"-->
+<?xml version="1.0"?>
+<methodCall>
+    <methodName>Personne.ajouter</methodName>
+    <params>
+        <param><value><string>DIOP</string></value></param>
+        <param><value><string>Amadou</string></value></param>
+        <param><value><string>2000-05-15</string></value></param>
+        <param><value><string>Ziguinchor</string></value></param>
+        <param><value><string>771234567</string></value></param>
+    </params>
+</methodCall>
+<!--/SNIP-->
+<!--SNIP lang="xml" title="Réponse réelle du serveur (remise en forme)"-->
+<?xml version="1.0" encoding="UTF-8"?>
+<methodResponse xmlns:ex="http://ws.apache.org/xmlrpc/namespaces/extensions">
+    <params>
+        <param><value><ex:i8>1</ex:i8></value></param>
+    </params>
+</methodResponse>
+<!--/SNIP-->
+  <p>L'id <code>1</code> revient en <code>&lt;ex:i8&gt;</code>, l'extension d'Apache pour un <code>Long</code>. Et dans une <code>struct</code>, les chaînes reviennent <strong>sans</strong> balise <code>&lt;string&gt;</code> : <code>&lt;value&gt;DIOP&lt;/value&gt;</code>. La spécification l'autorise ; votre client devra le gérer (étape 12).</p>
+<!--SNIP lang="xml" title="Réponse réelle à Personne.rechercher(1) (remise en forme)"-->
+<methodResponse xmlns:ex="http://ws.apache.org/xmlrpc/namespaces/extensions">
+    <params><param><value><struct>
+        <member><name>dateNaissance</name><value>2000-05-15</value></member>
+        <member><name>adresse</name><value>Ziguinchor</value></member>
+        <member><name>telephone</name><value>771234567</value></member>
+        <member><name>id</name><value><ex:i8>1</ex:i8></value></member>
+        <member><name>nom</name><value>DIOP</value></member>
+        <member><name>prenom</name><value>Amadou</value></member>
+    </struct></value></param></params>
+</methodResponse>
+<!--/SNIP-->
+
+  <h3>Les erreurs : un <code>&lt;fault&gt;</code>, avec un statut 200</h3>
+  <p>En XML-RPC, une erreur ne change pas le statut HTTP : le serveur répond <code>200 OK</code> et met un bloc <code>&lt;fault&gt;</code> dans le corps. Le client doit donc lire le corps pour savoir si l'appel a réussi.</p>
+<!--SNIP lang="xml" title="Réponse réelle à Personne.inconnue (remise en forme)"-->
+<methodResponse xmlns:ex="http://ws.apache.org/xmlrpc/namespaces/extensions">
+    <fault><value><struct>
+        <member><name>faultCode</name><value><i4>0</i4></value></member>
+        <member><name>faultString</name><value>No such handler: Personne.inconnue</value></member>
+    </struct></value></fault>
+</methodResponse>
+<!--/SNIP-->
+  <div class="table-wrap"><table>
+    <thead><tr><th>#</th><th>Requête de la collection</th><th>Résultat attendu</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Ajouter une personne</td><td>200, un id en <code>&lt;ex:i8&gt;</code>, mémorisé dans <code>personneId</code></td></tr>
+      <tr><td>2</td><td>Lister les personnes</td><td>200, un <code>&lt;array&gt;</code></td></tr>
+      <tr><td>3</td><td>Rechercher une personne</td><td>200, une <code>&lt;struct&gt;</code> avec le nom DIOP</td></tr>
+      <tr><td>4 et 5</td><td>Modifier, puis vérifier la modification</td><td>200, <code>true</code>, puis l'adresse modifiée</td></tr>
+      <tr><td>6 et 7</td><td>Supprimer, puis rechercher après suppression</td><td>200, <code>true</code>, puis une <code>struct</code> vide</td></tr>
+      <tr><td>8</td><td>Méthode inconnue</td><td>200 + <code>&lt;fault&gt;</code> « No such handler »</td></tr>
+      <tr><td>9</td><td>Date de naissance invalide (<code>15/05/2000</code>)</td><td>200 + <code>&lt;fault&gt;</code> « Text '15/05/2000' could not be parsed »</td></tr>
+      <tr><td>10</td><td>Mauvais nombre de paramètres</td><td>200 + <code>&lt;fault&gt;</code></td></tr>
+    </tbody>
+  </table></div>
+  <div class="checkpoint"><p class="cp-t"><svg class="ico" aria-hidden="true"><use href="#i-flag"/></svg>Point de contrôle</p>
+    <p>Le Collection Runner affiche <strong>10 requêtes et 28 assertions au vert</strong>. Le backend est prouvé : tout problème à venir sera du côté du frontend ou de la connexion.</p>
+  </div>
+</section>
+
+<!-- ------------------------------------------------------------------ 12 -->
+<section class="step" data-step="12" data-part="xmlrpc" data-title="Le client XML-RPC en TypeScript" data-min="12" hidden>
+  <p class="eyebrow">Étape 12 <span class="pill">12 min</span> <span class="pill tag-orange">TP 1 · XML-RPC</span></p>
+  <h2>Le client XML-RPC en TypeScript</h2>
+  <p>Le client React n'utilise aucune bibliothèque XML-RPC : le fichier <code>src/api/xmlrpc.ts</code> est écrit à la main, pour qu'on voie exactement ce qui circule. Il fait trois choses, dans l'ordre : <strong>encoder</strong> les paramètres en XML, <strong>envoyer</strong>, <strong>décoder</strong> la réponse.</p>
+
+  <h3>1. Encoder : des valeurs JavaScript vers du XML</h3>
+<!--CODE path="01-xml-rpc/frontend/src/api/xmlrpc.ts" lines="42-92" lang="ts"-->
+  <ul>
+    <li><code>escapeXml</code> remplace <code>&amp;</code>, <code>&lt;</code>, <code>&gt;</code>… Sans lui, une adresse comme « Rue 10 &amp; 12 » casserait le document XML.</li>
+    <li><code>encodeValue</code> choisit la balise selon le type JavaScript : un entier devient <code>&lt;int&gt;</code>, une chaîne <code>&lt;string&gt;</code>, un tableau <code>&lt;array&gt;</code>, un objet <code>&lt;struct&gt;</code>. Elle s'appelle elle-même pour les valeurs imbriquées : c'est une fonction <strong>récursive</strong>.</li>
+    <li><code>buildMethodCall</code> assemble le document complet, indenté comme dans le sujet du TP.</li>
+  </ul>
+
+  <h3>2. Envoyer</h3>
+<!--CODE path="01-xml-rpc/frontend/src/api/xmlrpc.ts" lines="217-235" lang="ts"-->
+  <p><code>XMLRPC_ENDPOINT</code> vaut <code>/RPC2</code> : une adresse <strong>relative</strong>, donc envoyée à l'origine de la page (<code>localhost:5173</code>), puis relayée par le proxy de Vite (étape 13). Le <code>try/catch</code> autour de <code>fetch</code> attrape le seul cas où <code>fetch</code> échoue vraiment : quand aucune réponse n'arrive (serveur arrêté, ou blocage CORS).</p>
+
+  <h3>3. Décoder : du XML vers des valeurs JavaScript</h3>
+<!--CODE path="01-xml-rpc/frontend/src/api/xmlrpc.ts" lines="100-162" lang="ts"-->
+  <ul>
+    <li><code>DOMParser</code> est fourni par le navigateur : il transforme le texte XML en arbre, qu'on parcourt avec <code>getElementsByTagName</code> et <code>children</code>. C'est plus sûr que des expressions régulières.</li>
+    <li><code>if (!typed) return valueEl.textContent</code> : une <code>&lt;value&gt;</code> sans balise de type est une chaîne. C'est le cas <code>&lt;value&gt;DIOP&lt;/value&gt;</code> vu à l'étape 11.</li>
+    <li><code>typed.localName</code> ignore le préfixe : <code>&lt;ex:i8&gt;</code> donne <code>"i8"</code>, traité comme un entier.</li>
+    <li>Si la réponse contient un <code>&lt;fault&gt;</code>, on <strong>lève une exception</strong> <code>XmlRpcFault</code> : le reste du code n'a pas à tester le corps de chaque réponse.</li>
+  </ul>
+
+  <h3>4. Le service : une fonction par méthode du backend</h3>
+<!--CODE path="01-xml-rpc/frontend/src/api/personneService.ts" lines="1-55" lang="ts"-->
+  <p>C'est la seule couche qui connaît les noms des méthodes (<code>'Personne.ajouter'</code>) et l'ordre des paramètres (<code>positional</code>). Les composants React appellent <code>PersonneService.ajouter(p)</code> et reçoivent un <code>number</code> : ils ne voient jamais de XML.</p>
+  <div class="callout tip"><svg class="ico" aria-hidden="true"><use href="#i-bulb"/></svg><div>
+    <p class="lbl">Deux sortes d'erreurs, deux messages</p>
+    <p><code>XmlRpcFault</code> : le serveur a répondu, mais refuse (date invalide). <code>XmlRpcTransportError</code> : aucune réponse exploitable (serveur arrêté). L'interface affiche un message d'erreur dans le premier cas, et un bandeau « serveur hors ligne » dans le second. C'est la bonne pratique « Erreurs » de l'étape 9.</p>
+  </div></div>
+  <div class="checkpoint"><p class="cp-t"><svg class="ico" aria-hidden="true"><use href="#i-flag"/></svg>Point de contrôle</p>
+    <p>Sans regarder le code, vous savez expliquer comment <code>PersonneService.rechercher(1)</code> devient un document <code>&lt;methodCall&gt;</code>, et comment la réponse redevient un objet <code>Personne</code>.</p>
+  </div>
+</section>
+
+<!-- ------------------------------------------------------------------ 13 -->
+<section class="step" data-step="13" data-part="xmlrpc" data-title="Brancher et lancer le client React" data-min="6" hidden>
+  <p class="eyebrow">Étape 13 <span class="pill">6 min</span> <span class="pill tag-orange">TP 1 · XML-RPC</span></p>
+  <h2>Brancher et lancer le client React</h2>
+  <p>Le backend XML-RPC ne gère pas CORS, et c'est celui du professeur : on ne le modifie pas. On choisit donc la solution B de l'étape 6, le proxy de Vite.</p>
+<!--CODE path="01-xml-rpc/frontend/vite.config.ts" lang="ts"-->
+  <ul>
+    <li><code>port: 5173</code> : l'adresse du frontend, <code>http://localhost:5173</code>.</li>
+    <li><code>'/RPC2'</code> : toute requête dont le chemin commence par <code>/RPC2</code> est relayée vers <code>target</code>, le port 8081.</li>
+    <li><code>process.env.XMLRPC_TARGET ?? …</code> : pour viser le backend d'un camarade sans modifier le fichier.</li>
+    <li>Le bloc <code>preview</code> fait la même chose pour <code>npm run preview</code>, qui sert la version compilée.</li>
+  </ul>
+
+  <h3>Lancer</h3>
+<!--SNIP lang="powershell" title="Terminal 1 : le backend"-->
+cd 01-xml-rpc\backend
+.\mvnw spring-boot:run
+<!--/SNIP-->
+<!--SNIP lang="powershell" title="Terminal 2 : le frontend"-->
+cd 01-xml-rpc\frontend
+npm install
+npm run dev
+<!--/SNIP-->
+  <ol class="steps-list">
+    <li>Ouvrez <code>http://localhost:5173</code>, puis <kbd>F12</kbd> → <strong>Réseau</strong>.</li>
+    <li>Ajoutez une personne. Une requête <code>RPC2</code> apparaît : statut <strong>200</strong>, URL <code>http://localhost:5173/RPC2</code> (le navigateur ne voit jamais le port 8081).</li>
+    <li>Onglet <strong>Charge utile</strong> : votre <code>&lt;methodCall&gt;</code>. Onglet <strong>Réponse</strong> : le <code>&lt;methodResponse&gt;</code> avec l'id.</li>
+    <li>La page <strong>Console</strong> de l'application permet aussi d'envoyer un XML écrit à la main, comme dans Postman.</li>
+  </ol>
+  <div class="callout warn"><svg class="ico" aria-hidden="true"><use href="#i-alert"/></svg><div>
+    <p class="lbl">Après une modification de vite.config.ts</p>
+    <p>Arrêtez <code>npm run dev</code> (<kbd>Ctrl</kbd> + <kbd>C</kbd>) et relancez-le : Vite recharge le code de l'application à chaud, mais pas sa propre configuration.</p>
+  </div></div>
+  <div class="checkpoint"><p class="cp-t"><svg class="ico" aria-hidden="true"><use href="#i-flag"/></svg>Point de contrôle</p>
+    <p>Une personne ajoutée dans le frontend apparaît aussi quand vous relancez <strong>Lister les personnes</strong> dans Postman : le frontend et Postman parlent bien au même serveur.</p>
+  </div>
+</section>
+
+<!-- ------------------------------------------------------------------ 14 -->
+<section class="step" data-step="14" data-part="jsonrpc" data-title="Le backend JSON-RPC" data-min="8" hidden>
+  <p class="eyebrow">Étape 14 <span class="pill">8 min</span> <span class="pill tag-blue">TP 2 · JSON-RPC</span></p>
+  <h2>Le backend JSON-RPC</h2>
+  <p>Second TP du professeur : le même service, cette fois en <strong>JSON-RPC 2.0</strong>. Ici, pas de second serveur : c'est un contrôleur Spring MVC classique, servi par Tomcat sur le port <strong>8082</strong>.</p>
+  <!--DIAGRAM name="trajet_jsonrpc"-->
+
+  <h3>Une seule URL, un aiguillage sur <code>method</code></h3>
+  <p>En REST, chaque action a son URL (<code>GET /personnes</code>, <code>DELETE /personnes/1</code>). En JSON-RPC, toutes les requêtes arrivent sur <strong>la même URL</strong>, <code>POST /jsonrpc</code> ; c'est le champ <code>"method"</code> du corps qui choisit la méthode Java :</p>
+<!--CODE path="02-json-rpc/backend/src/main/java/sn/uasz/JSON_RPC/Controller/JsonRpcController.java" lines="31-114" lang="java"-->
+  <ul>
+    <li><code>@RequestBody JsonNode request</code> : Spring lit le corps comme un arbre JSON brut. Le contrôleur vérifie lui-même l'enveloppe : <code>"jsonrpc": "2.0"</code>, une <code>method</code> texte, un <code>id</code>. Sinon : code <code>-32600</code>.</li>
+    <li>Le <code>switch (method)</code> est l'aiguillage. Une méthode inconnue tombe dans <code>default</code> : code <code>-32601</code>.</li>
+    <li>Une <code>IllegalArgumentException</code> (paramètre manquant, personne introuvable) devient le code <code>-32602</code> ; toute autre exception, <code>-32603</code>.</li>
+    <li>La réponse recopie l'<code>id</code> de la requête : c'est ainsi qu'un client qui envoie plusieurs requêtes sait à laquelle correspond chaque réponse.</li>
+    <li>Toutes les réponses sont envoyées avec <code>ResponseEntity.ok(…)</code> : <strong>statut 200, même en cas d'erreur</strong>. Comme en XML-RPC, l'erreur est dans le corps.</li>
+  </ul>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Code</th><th>Nom</th><th>Exemple de déclenchement, vérifié sur le serveur</th></tr></thead>
+    <tbody>
+      <tr><td><code>-32600</code></td><td>Invalid Request</td><td><code>"jsonrpc": "1.0"</code>, ou <code>method</code> ou <code>id</code> absent</td></tr>
+      <tr><td><code>-32601</code></td><td>Method not found</td><td><code>Personne.inconnue</code></td></tr>
+      <tr><td><code>-32602</code></td><td>Invalid params</td><td>champ manquant (« Paramètre invalide : dateNaissance »), id inconnu (« Personne introuvable »)</td></tr>
+      <tr><td><code>-32603</code></td><td>Internal error</td><td>date <code>15/05/2000</code> au lieu de <code>2000-05-15</code></td></tr>
+      <tr><td>HTTP 400</td><td>(pas de code JSON-RPC)</td><td>corps qui n'est pas du JSON : Spring refuse avant d'atteindre le contrôleur, alors que la spécification prévoit <code>-32700</code></td></tr>
+    </tbody>
+  </table></div>
+  <div class="callout info"><svg class="ico" aria-hidden="true"><use href="#i-info"/></svg><div>
+    <p class="lbl">Des paramètres nommés</p>
+    <p>Ici, <code>params</code> est un objet : <code>{"nom": "DIOP", "prenom": "Amadou", …}</code>. L'ordre n'a plus d'importance, mais l'orthographe de chaque nom, si. C'est l'inverse de XML-RPC (étape 10).</p>
+  </div></div>
+  <div class="checkpoint"><p class="cp-t"><svg class="ico" aria-hidden="true"><use href="#i-flag"/></svg>Point de contrôle</p>
+    <p>Lancez <code>JsonRpcApplication</code> : la console affiche <code>Tomcat started on port 8082</code>. Vous savez dire quel code d'erreur renverra une requête avec une méthode mal orthographiée.</p>
+  </div>
+</section>
+
+<!-- ------------------------------------------------------------------ 15 -->
+<section class="step" data-step="15" data-part="jsonrpc" data-title="Tester JSON-RPC avec Postman" data-min="6" hidden>
+  <p class="eyebrow">Étape 15 <span class="pill">6 min</span> <span class="pill tag-blue">TP 2 · JSON-RPC</span></p>
+  <h2>Tester JSON-RPC avec Postman</h2>
+  <ol class="steps-list">
+    <li><strong>Import</strong> de <code>02-json-rpc/postman/JSON-RPC_Gestion_Personnes.postman_collection.json</code>.</li>
+    <li>Variable <code>baseUrl</code> = <code>http://localhost:8082</code>. Toutes les requêtes sont des <code>POST {{baseUrl}}/jsonrpc</code>, corps <strong>raw</strong>, type <strong>JSON</strong>.</li>
+    <li>Envoyez <strong>Ajouter une personne</strong>, puis lancez toute la collection avec <strong>Run collection</strong>.</li>
+  </ol>
+<!--SNIP lang="json" title="Corps de la requête : Personne.ajouter"-->
+{
+    "jsonrpc": "2.0",
+    "method": "Personne.ajouter",
+    "params": {
+        "nom": "DIOP",
+        "prenom": "Amadou",
+        "dateNaissance": "2000-05-15",
+        "adresse": "Ziguinchor",
+        "telephone": "771234567"
+    },
+    "id": 1
+}
+<!--/SNIP-->
+<!--SNIP lang="json" title="Réponse réelle du serveur"-->
+{"jsonrpc":"2.0","result":1,"id":1}
+<!--/SNIP-->
+<!--SNIP lang="json" title="Réponse réelle à Personne.lister"-->
+{"jsonrpc":"2.0","result":[{"id":1,"nom":"DIOP","prenom":"Amadou","dateNaissance":"2000-05-15","adresse":"Ziguinchor","telephone":"771234567"}],"id":2}
+<!--/SNIP-->
+<!--SNIP lang="json" title="Réponse réelle à Personne.inconnue"-->
+{"jsonrpc":"2.0","error":{"code":-32601,"message":"Method not found"},"id":7}
+<!--/SNIP-->
+  <p>Une réponse contient <strong>soit</strong> <code>result</code>, <strong>soit</strong> <code>error</code>, jamais les deux. Votre client n'a qu'une question à se poser : « y a-t-il un champ <code>error</code> ? ».</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Dossier</th><th>Requêtes</th><th>Résultat attendu</th></tr></thead>
+    <tbody>
+      <tr><td>1. Scénario CRUD</td><td>Ajouter, Lister, Rechercher, Modifier, Vérifier, Supprimer, Rechercher après suppression</td><td>des <code>result</code>, puis <code>-32602</code> « Personne introuvable » pour la dernière</td></tr>
+      <tr><td>2. Codes d'erreur</td><td>version 1.0, méthode inconnue, coquille du sujet, date invalide, JSON invalide</td><td><code>-32600</code>, <code>-32601</code>, <code>-32602</code>, <code>-32603</code>, puis HTTP 400</td></tr>
+    </tbody>
+  </table></div>
+  <div class="callout warn"><svg class="ico" aria-hidden="true"><use href="#i-alert"/></svg><div>
+    <p class="lbl">La coquille du sujet de TP</p>
+    <p>L'exemple <em>Modifier</em> du document de TP écrit <code>dateNaissancee</code>, avec deux « e ». Telle quelle, la requête renvoie <code>{"code":-32602,"message":"Paramètre invalide : dateNaissance"}</code> : le serveur cherche <code>dateNaissance</code> et ne le trouve pas. La collection contient la version corrigée et, dans le dossier « Codes d'erreur », la version d'origine. C'est la règle 3 de l'étape 3 : le contrat, à la lettre près.</p>
+  </div></div>
+  <div class="checkpoint"><p class="cp-t"><svg class="ico" aria-hidden="true"><use href="#i-flag"/></svg>Point de contrôle</p>
+    <p>Le Collection Runner affiche <strong>12 requêtes</strong>, toutes les assertions au vert.</p>
+  </div>
+</section>
+
+<!-- ------------------------------------------------------------------ 16 -->
+<section class="step" data-step="16" data-part="jsonrpc" data-title="Le client Vue" data-min="12" hidden>
+  <p class="eyebrow">Étape 16 <span class="pill">12 min</span> <span class="pill tag-blue">TP 2 · JSON-RPC</span></p>
+  <h2>Le client Vue</h2>
+  <p>Le client Vue suit le découpage de l'étape 4 : un client protocole (<code>api/jsonrpc.ts</code>), un service (<code>api/personneService.ts</code>) et un store (<code>stores/personnes.ts</code>). Comme pour XML-RPC, pas de bibliothèque : <code>fetch</code> suffit.</p>
+
+  <h3>1. Construire l'enveloppe</h3>
+<!--CODE path="02-json-rpc/frontend/src/api/jsonrpc.ts" lines="50-60" lang="ts"-->
+  <p><code>nextId++</code> donne un numéro différent à chaque requête, recopié par le serveur dans sa réponse. <code>call&lt;T&gt;</code> est <strong>générique</strong> : <code>call&lt;number&gt;</code> annonce à TypeScript que le résultat est un nombre.</p>
+
+  <h3>2. Envoyer et trier les réponses</h3>
+<!--CODE path="02-json-rpc/frontend/src/api/jsonrpc.ts" lines="74-112" lang="ts"-->
+  <p>C'est le cœur de la connexion. Suivez les cas un par un :</p>
+  <ul>
+    <li><code>fetch</code> échoue : aucune réponse. <code>TransportError</code> « Serveur JSON-RPC injoignable ».</li>
+    <li>Statut 500 sans enveloppe JSON-RPC : c'est souvent le proxy de Vite qui n'arrive pas à joindre le port 8082. <code>TransportError</code> aussi.</li>
+    <li>Corps qui n'est pas du JSON : <code>TransportError</code>. C'est le fameux <code>Unexpected token '&lt;'</code> de l'étape 8, transformé en message clair.</li>
+    <li>Statut différent de 200 : Spring a refusé la requête avant le contrôleur (le HTTP 400 de l'étape 14).</li>
+    <li>Champ <code>error</code> présent : <code>JsonRpcError</code>, avec le code (<code>-32602</code>…) et le message du serveur.</li>
+    <li>Sinon, on renvoie <code>json.result</code>.</li>
+  </ul>
+
+  <h3>3. Le service</h3>
+<!--CODE path="02-json-rpc/frontend/src/api/personneService.ts" lines="1-40" lang="ts"-->
+  <p>Les paramètres sont passés en objet (<code>{ id, ...asParams(p) }</code>) : ce sont les paramètres nommés de JSON-RPC. Regardez <code>rechercher</code> : une personne introuvable n'est pas un bug, c'est une réponse normale. Le service traduit donc l'erreur <code>-32602</code> « introuvable » en <code>null</code>, plus simple à afficher.</p>
+
+  <h3>4. Le store : là où le composant entre en jeu</h3>
+<!--CODE path="02-json-rpc/frontend/src/stores/personnes.ts" lines="12-53" lang="ts"-->
+  <p>Le store garde la liste dans un <code>ref</code> : quand <code>persons.value</code> change, Vue met à jour l'affichage tout seul. Après un ajout réussi, <code>add</code> recharge la liste (<code>refresh()</code>) et affiche une notification ; en cas d'erreur, un message lisible (« -32602 · Personne introuvable »). Le composant <code>PersonEditor.vue</code> n'a qu'à appeler <code>add(p)</code>.</p>
+  <div class="checkpoint"><p class="cp-t"><svg class="ico" aria-hidden="true"><use href="#i-flag"/></svg>Point de contrôle</p>
+    <p>Vous savez retrouver, pour un clic sur « Ajouter », les quatre fichiers traversés (composant, store, service, client) et dire lequel décide du message affiché quand le serveur est arrêté.</p>
+  </div>
+</section>
+
+<!-- ------------------------------------------------------------------ 17 -->
+<section class="step" data-step="17" data-part="jsonrpc" data-title="Brancher et lancer le client Vue" data-min="5" hidden>
+  <p class="eyebrow">Étape 17 <span class="pill">5 min</span> <span class="pill tag-blue">TP 2 · JSON-RPC</span></p>
+  <h2>Brancher et lancer le client Vue</h2>
+  <p>Même situation qu'avec XML-RPC : le backend du professeur n'a pas de configuration CORS (vérifié : la pré-vérification <code>OPTIONS</code> répond 200, mais sans <code>Access-Control-Allow-Origin</code>). On passe donc par le proxy :</p>
+<!--CODE path="02-json-rpc/frontend/vite.config.ts" lang="ts"-->
+  <p>Comparez avec l'étape 13 : seuls la clé (<code>/jsonrpc</code>), le port du backend (8082) et celui du frontend (5174) changent. Deux frontends peuvent ainsi tourner en même temps sans conflit.</p>
+<!--SNIP lang="powershell" title="Terminal 1 : le backend"-->
+cd 02-json-rpc\backend
+.\mvnw spring-boot:run
+<!--/SNIP-->
+<!--SNIP lang="powershell" title="Terminal 2 : le frontend"-->
+cd 02-json-rpc\frontend
+npm install
+npm run dev
+<!--/SNIP-->
+  <ol class="steps-list">
+    <li>Ouvrez <code>http://localhost:5174</code>, puis <kbd>F12</kbd> → <strong>Réseau</strong>.</li>
+    <li>Chaque action produit une requête <code>jsonrpc</code> : regardez la charge utile (l'enveloppe avec <code>method</code>, <code>params</code>, <code>id</code>) et la réponse.</li>
+    <li>La page <strong>Playground</strong> envoie un JSON écrit à la main, même invalide : essayez <code>"jsonrpc": "1.0"</code> et observez <code>-32600</code>.</li>
+    <li>Arrêtez le backend et rechargez : le client affiche « serveur hors ligne » au lieu d'une page blanche.</li>
+  </ol>
+  <div class="checkpoint"><p class="cp-t"><svg class="ico" aria-hidden="true"><use href="#i-flag"/></svg>Point de contrôle</p>
+    <p>Les cinq opérations marchent depuis le navigateur, et vous savez expliquer à un camarade pourquoi l'URL dans <code>fetch</code> est <code>/jsonrpc</code> et non <code>http://localhost:8082/jsonrpc</code>.</p>
+  </div>
+</section>
+
+<!-- ------------------------------------------------------------------ 18 -->
+<section class="step" data-step="18" data-part="grpc" data-title="Le contrat .proto" data-min="8" hidden>
+  <p class="eyebrow">Étape 18 <span class="pill">8 min</span> <span class="pill tag-green">TP 3 · gRPC</span></p>
+  <h2>Le contrat <code>.proto</code></h2>
+  <p>Avec XML-RPC et JSON-RPC, le contrat était écrit dans un document de TP, et une coquille suffisait à tout casser (étape 15). En gRPC, le contrat est un <strong>fichier</strong>, lu par des outils : <code>03-grpc/proto/personne.proto</code>. Le serveur Java et le client Angular génèrent leur code à partir de ce même fichier, ils ne peuvent donc pas diverger.</p>
+<!--CODE path="03-grpc/proto/personne.proto" lines="9-90" lang="proto"-->
+  <ul>
+    <li><code>service PersonneService</code> : la liste des méthodes, comme une interface Java. Chaque <code>rpc</code> a un message d'entrée et un message de sortie.</li>
+    <li><code>message</code> : une structure de données. <code>string nom = 2;</code> ne veut pas dire « nom vaut 2 » : <code>2</code> est le <strong>numéro du champ</strong>, écrit sur le réseau à la place de son nom. C'est pour cela que Protobuf est si compact. On ne change jamais le numéro d'un champ déjà utilisé.</li>
+    <li><code>repeated</code> : une liste. <code>int64</code> : un entier sur 64 bits ; en JSON, il s'écrit souvent entre guillemets, et en TypeScript il devient un <code>bigint</code>.</li>
+    <li><code>package uasz.personne.v1</code> : l'espace de noms. Il apparaît dans le chemin HTTP de chaque appel : <code>/uasz.personne.v1.PersonneService/Lister</code>.</li>
+  </ul>
+  <h3>Quatre façons d'appeler</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Type</th><th>Dans le .proto</th><th>Méthode du TP</th><th>Dans le navigateur (gRPC-Web)</th></tr></thead>
+    <tbody>
+      <tr><td>Unaire</td><td><code>rpc Lister(ListerRequest) returns (ListerResponse)</code></td><td>les 5 méthodes du CRUD</td><td>oui</td></tr>
+      <tr><td>Streaming serveur</td><td><code>returns (stream EvenementPersonne)</code></td><td><code>Suivre</code> : chaque ajout arrive en direct</td><td>oui</td></tr>
+      <tr><td>Streaming client</td><td><code>rpc Importer(stream AjouterRequest)</code></td><td><code>Importer</code> : un lot, un bilan</td><td>non</td></tr>
+      <tr><td>Bidirectionnel</td><td><code>stream</code> des deux côtés</td><td><code>RechercherEnFlux</code></td><td>non</td></tr>
+    </tbody>
+  </table></div>
+  <h3>Un contrat, deux générateurs</h3>
+  <ul>
+    <li><strong>Côté Java</strong> : le <code>protobuf-maven-plugin</code> du <code>pom.xml</code> génère, à chaque compilation, les classes des messages et la classe de base <code>PersonneServiceGrpc.PersonneServiceImplBase</code>, dans <code>target/generated-sources</code>.</li>
+    <li><strong>Côté Angular</strong> : <code>npm run generate</code> lance <code>buf generate</code>, qui écrit <code>src/app/gen/personne_pb.ts</code> (étape 21).</li>
+  </ul>
+  <div class="callout tip"><svg class="ico" aria-hidden="true"><use href="#i-bulb"/></svg><div>
+    <p class="lbl">Ne jamais modifier le code généré</p>
+    <p>Il serait écrasé à la prochaine génération. Pour ajouter un champ ou une méthode, on modifie le <code>.proto</code>, puis on régénère des deux côtés.</p>
+  </div></div>
+  <div class="checkpoint"><p class="cp-t"><svg class="ico" aria-hidden="true"><use href="#i-flag"/></svg>Point de contrôle</p>
+    <p>Vous savez expliquer à quoi sert le <code>= 2</code> de <code>string nom = 2;</code>, et pourquoi le client et le serveur ne peuvent pas avoir deux versions différentes du contrat.</p>
+  </div>
+</section>
+
+<!-- ------------------------------------------------------------------ 19 -->
+<section class="step" data-step="19" data-part="grpc" data-title="Le serveur Armeria" data-min="10" hidden>
+  <p class="eyebrow">Étape 19 <span class="pill">10 min</span> <span class="pill tag-green">TP 3 · gRPC</span></p>
+  <h2>Le serveur gRPC avec Armeria</h2>
+  <p>C'est notre backend, celui de l'exposé. Un navigateur ne sait pas parler gRPC « natif » : il n'a pas accès aux trames HTTP/2. Il parle <strong>gRPC-Web</strong>. D'habitude, il faut un proxy (Envoy) pour traduire. Ici, le serveur <strong>Armeria</strong> comprend les deux sur le même port : pas de proxy à installer.</p>
+  <!--DIAGRAM name="grpc3"-->
+  <!--DIAGRAM name="trajet_grpc"-->
+<!--CODE path="03-grpc/backend/src/main/java/sn/uasz/grpc/Config/GrpcServerConfig.java" lines="27-71" lang="java"-->
+  <ul>
+    <li><code>addService(personneService)</code> : notre implémentation du contrat. <code>ProtoReflectionService</code> : la <strong>réflexion</strong>, qui permet à Postman de découvrir les méthodes sans le fichier <code>.proto</code>.</li>
+    <li><code>supportedSerializationFormats(GrpcSerializationFormats.values())</code> : accepte gRPC (Protobuf et JSON) et gRPC-Web (binaire et texte).</li>
+    <li><code>useBlockingTaskExecutor(true)</code> : JPA bloque le thread pendant la requête SQL ; on l'exécute donc à part, pour ne pas geler les threads réseau.</li>
+    <li><code>CorsService.builderForAnyOrigin()</code> : c'est la <strong>solution A de l'étape 6</strong>. Le serveur répond aux <code>OPTIONS</code> pour toutes les origines, autorise les en-têtes de gRPC-Web, et <strong>expose</strong> <code>grpc-status</code> et <code>grpc-message</code> : sans <code>exposeHeaders</code>, le navigateur cacherait ces en-têtes au code, qui ne verrait jamais les erreurs.</li>
+    <li><code>requestTimeout(Duration.ZERO)</code> : pas de délai maximal, car le flux <code>Suivre()</code> peut rester ouvert des heures.</li>
+    <li><code>serviceUnder("/docs", …)</code> : une page de test intégrée, <code>http://localhost:9090/docs</code>.</li>
+  </ul>
+  <p>Pourquoi CORS ici, et un proxy pour les TP du professeur ? Parce que ce backend est le nôtre, et que les frontends des autres groupes doivent pouvoir s'y brancher directement.</p>
+<!--CODE path="03-grpc/backend/src/main/resources/application.properties" lang="properties"-->
+  <p><code>web-application-type=none</code> : Spring ne démarre pas Tomcat, c'est Armeria qui écoute. <code>app.donnees-demo=true</code> crée trois personnes au démarrage, pour avoir quelque chose à lister.</p>
+
+  <h3>Une méthode du service</h3>
+<!--CODE path="03-grpc/backend/src/main/java/sn/uasz/grpc/Grpc/PersonneGrpcService.java" lines="51-76" lang="java"-->
+<!--CODE path="03-grpc/backend/src/main/java/sn/uasz/grpc/Grpc/PersonneGrpcService.java" lines="204-225" lang="java"-->
+  <p>On redéfinit les méthodes de la classe générée. Chacune reçoit le message de requête et un <code>StreamObserver</code> pour répondre : <code>onNext(réponse)</code> puis <code>onCompleted()</code>, ou <code>onError(statut)</code>. En gRPC, une erreur n'est pas un objet dans le corps : l'appel se termine avec un <strong>statut</strong>.</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Cas</th><th>Statut gRPC</th><th>Message</th></tr></thead>
+    <tbody>
+      <tr><td><code>Rechercher</code> avec <code>{"id": 9999}</code></td><td><code>NOT_FOUND</code> (5)</td><td>Aucune personne avec l'id 9999</td></tr>
+      <tr><td><code>Ajouter</code> avec une date <code>15/05/2000</code></td><td><code>INVALID_ARGUMENT</code> (3)</td><td>date_naissance invalide : « 15/05/2000 » (format attendu : yyyy-MM-dd)</td></tr>
+      <tr><td><code>Ajouter</code> sans <code>nom</code></td><td><code>INVALID_ARGUMENT</code> (3)</td><td>Champ obligatoire manquant : nom</td></tr>
+      <tr><td><code>Supprimer</code> avec <code>{"id": 0}</code></td><td><code>INVALID_ARGUMENT</code> (3)</td><td>L'id doit être un entier positif</td></tr>
+      <tr><td>Serveur arrêté</td><td><code>UNAVAILABLE</code> (14)</td><td>(côté client)</td></tr>
+    </tbody>
+  </table></div>
+  <div class="checkpoint"><p class="cp-t"><svg class="ico" aria-hidden="true"><use href="#i-flag"/></svg>Point de contrôle</p>
+    <p>Lancez <code>GrpcApplication</code> : la console affiche <code>Serveur gRPC démarré : grpc://localhost:9090</code>. La page <code>http://localhost:9090/docs</code> liste les 8 méthodes du service.</p>
+  </div>
+</section>
+
+<!-- ------------------------------------------------------------------ 20 -->
+<section class="step" data-step="20" data-part="grpc" data-title="Tester gRPC avec Postman" data-min="8" hidden>
+  <p class="eyebrow">Étape 20 <span class="pill">8 min</span> <span class="pill tag-green">TP 3 · gRPC</span></p>
+  <h2>Tester gRPC avec Postman</h2>
+  <p>Postman sait parler gRPC natif. C'est un autre type de requête que les précédentes :</p>
+  <ol class="steps-list">
+    <li><strong>New → gRPC</strong> (et non HTTP).</li>
+    <li>URL : <code>localhost:9090</code>, <strong>sans</strong> <code>http://</code>, cadenas TLS désactivé.</li>
+    <li>Onglet <em>Service definition</em> : <strong>Using server reflection</strong>. Ou bien <strong>Import .proto file</strong> → <code>03-grpc/proto/personne.proto</code>.</li>
+    <li>Choisissez la méthode <code>uasz.personne.v1.PersonneService / Ajouter</code>, collez le message dans l'onglet <strong>Message</strong>, puis <strong>Invoke</strong>.</li>
+  </ol>
+<!--SNIP lang="json" title="Message : Ajouter"-->
+{
+  "nom": "DIOP",
+  "prenom": "Amadou",
+  "date_naissance": "2000-05-15",
+  "adresse": "Ziguinchor",
+  "telephone": "771234567"
+}
+<!--/SNIP-->
+  <p>Réponse : la <code>Personne</code> créée, avec son <code>id</code>. Le message est écrit en JSON pour vous, mais Postman l'envoie en <strong>Protobuf binaire</strong>. Les noms de champs peuvent s'écrire <code>date_naissance</code> (comme dans le <code>.proto</code>) ou <code>dateNaissance</code>.</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Méthode</th><th>Message</th><th>Réponse</th></tr></thead>
+    <tbody>
+      <tr><td><code>Lister</code></td><td><code>{}</code></td><td><code>{ "personnes": [ … ], "total": 4 }</code></td></tr>
+      <tr><td><code>Rechercher</code></td><td><code>{ "id": 1 }</code></td><td>la personne, ou <code>NOT_FOUND</code></td></tr>
+      <tr><td><code>Modifier</code></td><td>l'id et les cinq champs</td><td>la personne modifiée</td></tr>
+      <tr><td><code>Supprimer</code></td><td><code>{ "id": 1 }</code></td><td><code>{ "supprime": true }</code></td></tr>
+    </tbody>
+  </table></div>
+  <h3>Le streaming, la vraie différence de gRPC</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Méthode</th><th>Comment la tester dans Postman</th></tr></thead>
+    <tbody>
+      <tr><td><code>Suivre</code></td><td>Message <code>{}</code> puis <strong>Invoke</strong> : l'appel reste ouvert, et le premier message (<code>ABONNEMENT</code>) confirme l'abonnement. Dans un second onglet, faites <code>Ajouter</code> : l'événement arrive en direct dans le premier.</td></tr>
+      <tr><td><code>Importer</code></td><td><strong>Invoke</strong>, envoyez plusieurs messages avec <strong>Send</strong>, puis <strong>End streaming</strong> : le serveur répond un bilan <code>{ ajoutees, rejetees, ids, erreurs }</code>.</td></tr>
+      <tr><td><code>RechercherEnFlux</code></td><td><strong>Invoke</strong>, puis envoyez <code>{ "id": 1 }</code>, <code>{ "id": 9999 }</code>… : chaque message reçoit aussitôt sa réponse.</td></tr>
+    </tbody>
+  </table></div>
+  <div class="callout info"><svg class="ico" aria-hidden="true"><use href="#i-info"/></svg><div>
+    <p class="lbl">Le sujet complet du TP</p>
+    <p>Les mêmes consignes, à distribuer aux autres groupes, sont dans <code>03-grpc/docs/TP_gRPC.md</code>.</p>
+  </div></div>
+  <div class="checkpoint"><p class="cp-t"><svg class="ico" aria-hidden="true"><use href="#i-flag"/></svg>Point de contrôle</p>
+    <p>Les cinq méthodes du CRUD répondent, <code>Rechercher</code> avec <code>{"id": 9999}</code> se termine par <code>NOT_FOUND</code>, et un ajout fait dans un onglet apparaît dans l'onglet où <code>Suivre</code> est ouvert.</p>
+  </div>
+</section>
+
+<!-- ------------------------------------------------------------------ 21 -->
+<section class="step" data-step="21" data-part="grpc" data-title="Le client Angular" data-min="12" hidden>
+  <p class="eyebrow">Étape 21 <span class="pill">12 min</span> <span class="pill tag-green">TP 3 · gRPC</span></p>
+  <h2>Le client Angular</h2>
+  <p>Contrairement aux deux premiers clients, on n'écrit pas le protocole à la main : Protobuf est un format binaire, et le code est <strong>généré</strong> à partir du contrat. On utilise <strong>Connect-ES</strong>, la bibliothèque de Buf pour parler gRPC-Web depuis TypeScript.</p>
+
+  <h3>1. Générer le code à partir du .proto</h3>
+<!--CODE path="03-grpc/frontend/buf.gen.yaml" lang="yaml"-->
+<!--SNIP lang="powershell" title="Terminal, dans 03-grpc/frontend"-->
+npm run generate
+<!--/SNIP-->
+  <p><code>buf</code> lit <code>../proto/personne.proto</code> et écrit <code>src/app/gen/personne_pb.ts</code> : les types (<code>Personne</code>, <code>AjouterRequest</code>…) et la description du service. À relancer chaque fois que le <code>.proto</code> change.</p>
+
+  <h3>2. Le transport et le client</h3>
+<!--CODE path="03-grpc/frontend/src/app/core/grpc.ts" lines="1-25" lang="ts"-->
+<!--CODE path="03-grpc/frontend/src/app/core/grpc.ts" lines="114-120" lang="ts"-->
+  <ul>
+    <li><code>createGrpcWebTransport({ baseUrl })</code> : toutes les requêtes partiront en gRPC-Web vers <code>http://localhost:9090</code>.</li>
+    <li>L'URL est <strong>complète</strong>, pas relative : pas de proxy, puisque le serveur autorise CORS (étape 19). Elle peut être changée depuis l'interface pour se brancher sur le serveur d'un autre groupe.</li>
+    <li><code>interceptors: [journal]</code> : un intercepteur est appelé autour de chaque requête. Le nôtre mesure la durée et garde la trace de chaque appel pour la page « Laboratoire ».</li>
+    <li><code>createClient(PersonneService, transport)</code> : un objet avec une méthode par <code>rpc</code> du contrat, entièrement typé.</li>
+  </ul>
+
+  <h3>3. Appeler une méthode</h3>
+<!--CODE path="03-grpc/frontend/src/app/core/personnes.store.ts" lines="71-117" lang="ts"-->
+  <p><code>client.ajouter(…)</code> ressemble à un appel de fonction locale : c'est toute l'idée du RPC. TypeScript vérifie à la compilation que le message a les bons champs. L'erreur arrive comme une <code>ConnectError</code> avec un <code>code</code> : <code>rechercher</code> traduit <code>Code.NotFound</code> en <code>null</code>, exactement comme le client Vue le faisait avec <code>-32602</code>.</p>
+
+  <h3>4. Le streaming dans le navigateur</h3>
+<!--CODE path="03-grpc/frontend/src/app/core/personnes.store.ts" lines="119-143" lang="ts"-->
+  <p><code>for await (const ev of flux)</code> lit les événements au fur et à mesure qu'ils arrivent. Si le flux est coupé (serveur redémarré), le store se reconnecte avec un délai qui double à chaque essai, jusqu'à 15 secondes.</p>
+
+  <!--IMG src="captures/grpc-annuaire.jpg" alt="L'annuaire Angular : liste des personnes en cartes" caption="L'annuaire : la liste vient de Lister(), puis le flux Suivre() la tient à jour en direct."-->
+  <div class="shots2">
+    <!--IMG src="captures/grpc-dialogue.jpg" alt="Formulaire d'ajout d'une personne" caption="Le formulaire d'ajout : un appel Ajouter()."-->
+    <!--IMG src="captures/grpc-not-found.jpg" alt="Recherche d'un id inconnu" caption="Un id inconnu : le statut NOT_FOUND, affiché tel quel."-->
+  </div>
+  <!--IMG src="captures/grpc-laboratoire.jpg" alt="Le laboratoire : message JSON et octets Protobuf" caption="Le laboratoire : le même message en JSON et en octets Protobuf, avec l'en-tête de trame gRPC."-->
+  <div class="checkpoint"><p class="cp-t"><svg class="ico" aria-hidden="true"><use href="#i-flag"/></svg>Point de contrôle</p>
+    <p>Vous savez expliquer pourquoi ce client utilise une URL complète (<code>http://localhost:9090</code>) alors que les clients React et Vue utilisent une URL relative.</p>
+  </div>
+</section>
+
+<!-- ------------------------------------------------------------------ 22 -->
+<section class="step" data-step="22" data-part="grpc" data-title="Lancer le TP gRPC" data-min="5" hidden>
+  <p class="eyebrow">Étape 22 <span class="pill">5 min</span> <span class="pill tag-green">TP 3 · gRPC</span></p>
+  <h2>Lancer le TP gRPC</h2>
+<!--SNIP lang="powershell" title="Terminal 1 : le backend"-->
+cd 03-grpc\backend
+.\mvnw spring-boot:run
+<!--/SNIP-->
+<!--SNIP lang="powershell" title="Terminal 2 : le frontend"-->
+cd 03-grpc\frontend
+npm install
+npm run generate
+npm start
+<!--/SNIP-->
+  <ol class="steps-list">
+    <li>Ouvrez <code>http://localhost:4200</code> : les trois personnes de démonstration s'affichent.</li>
+    <li><kbd>F12</kbd> → <strong>Réseau</strong> : une requête <code>OPTIONS</code> (la pré-vérification, réussie), puis un <code>POST</code> vers <code>http://localhost:9090/uasz.personne.v1.PersonneService/Lister</code>, de type <code>application/grpc-web+proto</code>. La réponse est binaire : c'est normal.</li>
+    <li>Ajoutez une personne depuis Postman : elle apparaît dans la page sans recharger, grâce au flux <code>Suivre</code>.</li>
+  </ol>
+  <div class="callout warn"><svg class="ico" aria-hidden="true"><use href="#i-alert"/></svg><div>
+    <p class="lbl">Angular 21, pas 22</p>
+    <p>Angular 22 exige Node.js 22. Le projet utilise Angular 21, qui fonctionne avec Node.js 20.19. Si <code>npm start</code> se plaint de la version de Node, vérifiez <code>node -v</code>.</p>
+  </div></div>
+  <div class="checkpoint"><p class="cp-t"><svg class="ico" aria-hidden="true"><use href="#i-flag"/></svg>Point de contrôle</p>
+    <p>Dans l'onglet Réseau, vous retrouvez la requête <code>OPTIONS</code> et la réponse du serveur qui contient <code>Access-Control-Allow-Origin</code> : c'est la solution A de l'étape 6, vue en vrai.</p>
+  </div>
+</section>
+
+<!-- ------------------------------------------------------------------ 23 -->
+<section class="step" data-step="23" data-part="soap" data-title="Le backend SOAP fourni" data-min="10" hidden>
+  <p class="eyebrow">Étape 23 <span class="pill">10 min</span> <span class="pill tag-violet">TP 4 · SOAP</span></p>
+  <h2>Le backend SOAP fourni</h2>
+  <p>Le backend est dans <code>04-soap/SOAP</code>, écrit avec <strong>Spring Web Services</strong>. Avant de coder le frontend, appliquons la méthode du cours : lire l'adresse, le format et le contrat, puis tester avec Postman.</p>
+  <!--DIAGRAM name="trajet_soap"-->
+
+  <h3>L'adresse</h3>
+<!--CODE path="04-soap/SOAP/src/main/resources/application.properties" lines="1-4" lang="properties"-->
+  <p>Port 8083, chemin <code>/ws</code> : tous les appels sont des <code>POST http://localhost:8083/ws</code>. Comme en JSON-RPC, une seule URL ; c'est l'élément racine du corps qui choisit l'opération.</p>
+
+  <h3>Le contrat : un XSD, publié en WSDL</h3>
+<!--CODE path="04-soap/SOAP/src/main/resources/personnes.xsd" lines="25-39" lang="xml"-->
+  <p>Le XSD décrit chaque message : <code>ajouterPersonneRequest</code> contient cinq éléments, dans cet ordre, et <code>dateNaissance</code> est une <code>xs:date</code> (<code>2000-05-15</code>). <code>elementFormDefault="qualified"</code> impose que chaque élément porte l'espace de noms <code>http://uasz.sn/personnes</code>.</p>
+<!--CODE path="04-soap/SOAP/src/main/java/sn/uasz/SOAP/Config/WebServiceConfig.java" lines="15-47" lang="java"-->
+  <ul>
+    <li><code>DefaultWsdl11Definition</code> fabrique le WSDL à partir du XSD : <code>http://localhost:8083/ws/personnes.wsdl</code>. C'est le contrat que des outils (SoapUI, générateurs de clients) savent lire.</li>
+    <li><code>PayloadValidatingInterceptor</code> valide chaque requête contre le XSD <strong>avant</strong> l'endpoint. Une date mal écrite est refusée sans que votre code Java ne s'exécute.</li>
+  </ul>
+<!--CODE path="04-soap/SOAP/src/main/java/sn/uasz/SOAP/Endpoint/PersonneEndpoint.java" lines="26-58" lang="java"-->
+  <p><code>@PayloadRoot(namespace = NS, localPart = "ajouterPersonneRequest")</code> : c'est l'aiguillage. Spring-WS regarde le premier élément du <code>&lt;soapenv:Body&gt;</code> et appelle la méthode correspondante. Une personne introuvable lève <code>PersonneIntrouvableException</code>, transformée en <strong>SOAP Fault</strong>.</p>
+
+  <h3>Tester avec Postman</h3>
+  <p>Nouvelle requête HTTP : <code>POST http://localhost:8083/ws</code>, en-tête <code>Content-Type: text/xml; charset=utf-8</code>, corps <strong>raw</strong> :</p>
+<!--SNIP lang="xml" title="Corps de la requête : ajouterPersonneRequest"-->
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/"
+                  xmlns:per="http://uasz.sn/personnes">
+   <soapenv:Header/>
+   <soapenv:Body>
+      <per:ajouterPersonneRequest>
+         <per:nom>DIOP</per:nom>
+         <per:prenom>Amadou</per:prenom>
+         <per:dateNaissance>2000-05-15</per:dateNaissance>
+         <per:adresse>Ziguinchor</per:adresse>
+         <per:telephone>771234567</per:telephone>
+      </per:ajouterPersonneRequest>
+   </soapenv:Body>
+</soapenv:Envelope>
+<!--/SNIP-->
+<!--SNIP lang="xml" title="Réponse réelle du serveur (200, remise en forme)"-->
+<SOAP-ENV:Envelope xmlns:SOAP-ENV="http://schemas.xmlsoap.org/soap/envelope/">
+    <SOAP-ENV:Header/>
+    <SOAP-ENV:Body>
+        <ns2:ajouterPersonneResponse xmlns:ns2="http://uasz.sn/personnes">
+            <ns2:id>1</ns2:id>
+        </ns2:ajouterPersonneResponse>
+    </SOAP-ENV:Body>
+</SOAP-ENV:Envelope>
+<!--/SNIP-->
+  <p>Le serveur n'emploie pas les mêmes préfixes que vous (<code>SOAP-ENV</code>, <code>ns2</code>) : un préfixe n'est qu'un alias, seul l'espace de noms compte. Votre client devra donc chercher les éléments par <strong>espace de noms + nom local</strong>, jamais par préfixe.</p>
+<!--SNIP lang="xml" title="Réponse réelle à rechercherPersonneRequest avec l'id 999 (statut 500)"-->
+<SOAP-ENV:Envelope xmlns:SOAP-ENV="http://schemas.xmlsoap.org/soap/envelope/">
+    <SOAP-ENV:Header/>
+    <SOAP-ENV:Body>
+        <SOAP-ENV:Fault>
+            <faultcode>SOAP-ENV:Client</faultcode>
+            <faultstring xml:lang="en">Personne introuvable : 999</faultstring>
+        </SOAP-ENV:Fault>
+    </SOAP-ENV:Body>
+</SOAP-ENV:Envelope>
+<!--/SNIP-->
+  <div class="table-wrap"><table>
+    <thead><tr><th>Service</th><th>Statut HTTP d'une erreur</th><th>Où est l'erreur</th></tr></thead>
+    <tbody>
+      <tr><td>XML-RPC</td><td>200</td><td><code>&lt;fault&gt;</code> dans le corps</td></tr>
+      <tr><td>JSON-RPC</td><td>200</td><td>champ <code>error</code> dans le corps</td></tr>
+      <tr><td>gRPC</td><td>200</td><td>statut <code>grpc-status</code> en fin de réponse</td></tr>
+      <tr><td>SOAP</td><td><strong>500</strong></td><td><code>&lt;SOAP-ENV:Fault&gt;</code> dans le corps</td></tr>
+    </tbody>
+  </table></div>
+  <p>Une date <code>15/05/2000</code> donne aussi un 500, avec <code>faultstring</code> « Validation error » et le détail de la règle XSD violée : c'est l'intercepteur de validation qui a parlé.</p>
+  <div class="checkpoint"><p class="cp-t"><svg class="ico" aria-hidden="true"><use href="#i-flag"/></svg>Point de contrôle</p>
+    <p>Le backend démarre (<code>Tomcat started on port 8083</code>), le WSDL s'affiche dans le navigateur, et Postman réussit <code>ajouterPersonneRequest</code> puis <code>listerPersonnesRequest</code>.</p>
+  </div>
+</section>
+
+<!-- ------------------------------------------------------------------ 24 -->
+<section class="step" data-step="24" data-part="soap" data-title="Préparer le frontend SOAP" data-min="mode guidé" hidden>
+  <p class="eyebrow">Étape 24 <span class="pill">mode guidé</span> <span class="pill yellow">c'est vous qui codez</span></p>
+  <h2>Préparer le frontend SOAP</h2>
+  <p>Pour ce TP, les rôles s'inversent : vous écrivez le code, le guide vous accompagne. Tout ce qu'il faut savoir est déjà dans le cours ; cette étape vous aide à <strong>prendre les décisions avant d'écrire la première ligne</strong>, comme un ingénieur.</p>
+
+  <h3>Les décisions à prendre</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Question</th><th>Ce que l'on sait</th><th>Où relire</th></tr></thead>
+    <tbody>
+      <tr><td>Quel framework ?</td><td>React, Vue et Angular sont déjà pris : un quatrième, par exemple <strong>Svelte</strong> avec Vite.</td><td>la consigne : un client dans une technologie différente</td></tr>
+      <tr><td>CORS ou proxy ?</td><td>Le backend n'a aucune configuration CORS : la pré-vérification <code>OPTIONS /ws</code> répond <strong>405</strong>. Un <code>WebMvcConfigurer</code> ne suffirait pas : Spring-WS passe par un autre servlet. Il faudrait un filtre CORS, ou le proxy.</td><td>étapes 5 et 6</td></tr>
+      <tr><td>Quelle URL dans <code>fetch</code> ?</td><td>Dépend du choix précédent.</td><td>étape 7</td></tr>
+      <tr><td>Comment lire la réponse ?</td><td>C'est du XML avec espaces de noms : <code>DOMParser</code>, puis <code>getElementsByTagNameNS('http://uasz.sn/personnes', 'id')</code>.</td><td>étape 12</td></tr>
+      <tr><td>Comment reconnaître une erreur ?</td><td>Statut 500 et un élément <code>Fault</code> : il faut lire le corps même quand le statut n'est pas 200.</td><td>étape 23</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Les fichiers que vous allez créer</h3>
+<!--SNIP lang="text" title="04-soap/frontend/ (proposition)"-->
+04-soap/frontend/
+├── vite.config.ts              le port du frontend et, si vous le choisissez, le proxy /ws
+└── src/
+    ├── api/
+    │   ├── soap.ts             enveloppe(), appeler(), lecture du Fault
+    │   └── personneService.ts  ajouter, lister, rechercher, modifier, supprimer
+    ├── types.ts                l'interface Personne
+    └── ...                     les composants de l'interface
+<!--/SNIP-->
+
+  <h3>Le déroulé de la séance</h3>
+  <ol class="steps-list">
+    <li>Créer le projet avec Vite et le lancer à vide.</li>
+    <li>Configurer la connexion (proxy ou CORS) et la vérifier avec un seul appel <code>listerPersonnesRequest</code>, affiché dans la console.</li>
+    <li>Écrire <code>soap.ts</code> : construire l'enveloppe, l'envoyer, transformer un <code>Fault</code> en exception.</li>
+    <li>Écrire <code>personneService.ts</code> : une fonction par opération, qui renvoie des objets <code>Personne</code>.</li>
+    <li>Construire l'interface : liste, formulaire, recherche, suppression, messages d'erreur.</li>
+    <li>Vérifier les cinq opérations et deux cas d'erreur, en comparant avec Postman.</li>
+  </ol>
+  <div class="callout tip"><svg class="ico" aria-hidden="true"><use href="#i-bulb"/></svg><div>
+    <p class="lbl">Avant de commencer, répondez par écrit</p>
+    <p>Quelle URL mettrez-vous dans <code>fetch</code>, et pourquoi ? Quel <code>Content-Type</code> ? Comment saurez-vous qu'une réponse est un <code>Fault</code> ? Si vous savez répondre aux trois, vous êtes prêt.</p>
+  </div></div>
+  <div class="checkpoint"><p class="cp-t"><svg class="ico" aria-hidden="true"><use href="#i-flag"/></svg>Point de contrôle</p>
+    <p>Le backend SOAP tourne, Postman répond à <code>listerPersonnesRequest</code>, et vous avez choisi votre framework et votre stratégie CORS. Vous êtes prêt pour la séance guidée.</p>
+  </div>
+</section>
+
+    <nav class="stepnav" aria-label="Navigation entre les étapes">
+      <a class="btn ghost" id="prev" href="#accueil"><svg class="ico" aria-hidden="true"><use href="#i-left"/></svg>Retour</a>
+      <a class="btn" id="next" href="#etape-2"><span id="nextLabel">Suivant</span><svg class="ico" aria-hidden="true"><use href="#i-right"/></svg></a>
+    </nav>
+  </div>
+</div>
+</main>
+
+<footer class="gutter">
+  <div class="wrap">
+    <span>Préparé par Medoune Massaly · Master 1 Génie Logiciel · UASZ · Exposé gRPC avec Alioune Diouf</span>
+    <span>Code tiré du dépôt <a href="https://github.com/Massaly2609/web-services-uasz">web-services-uasz</a> · requêtes vérifiées sur les serveurs</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var steps = Array.prototype.slice.call(document.querySelectorAll('.step'));
+  var N = steps.length;
+  var home = document.getElementById('accueil');
+  var course = document.getElementById('course');
+  var prev = document.getElementById('prev');
+  var next = document.getElementById('next');
+  var nextLabel = document.getElementById('nextLabel');
+  var sidebar = document.getElementById('sidebar');
+  var toggle = document.getElementById('stepsToggle');
+  var stTitle = document.getElementById('stTitle');
+  var bar = document.getElementById('bar');
+  var KEY = 'codelab-ws-uasz-faites';
+  var current = 0;
+  var done = {};
+  try { done = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { done = {}; }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (e) {} }
+
+  function marks() {
+    var count = 0;
+    document.querySelectorAll('.side-item, .mod').forEach(function (a) {
+      var k = +a.getAttribute('data-n');
+      var ok = !!done[k];
+      a.classList.toggle('done', ok);
+      var num = a.querySelector('.num');
+      if (num) num.textContent = ok ? '\u2713' : String(k);
+    });
+    for (var i = 1; i <= N; i++) if (done[i]) count++;
+    bar.style.width = Math.round(100 * count / N) + '%';
+  }
+
+  function render() {
+    var m = /^#etape-(\d+)$/.exec(location.hash);
+    var n = m ? Math.min(Math.max(parseInt(m[1], 10), 1), N) : 0;
+    if (!n) {
+      current = 0;
+      home.hidden = false; course.hidden = true;
+      document.querySelectorAll('[data-progress]').forEach(function (el) { el.textContent = N + ' étapes'; });
+      marks();
+      return;
+    }
+    current = n;
+    home.hidden = true; course.hidden = false;
+    steps.forEach(function (s, i) { s.hidden = (i + 1) !== n; });
+    document.querySelectorAll('.side-item').forEach(function (a) {
+      var on = +a.getAttribute('data-n') === n;
+      a.classList.toggle('active', on);
+      if (on) a.setAttribute('aria-current', 'step'); else a.removeAttribute('aria-current');
+    });
+    document.querySelectorAll('[data-progress]').forEach(function (el) { el.textContent = 'Étape ' + n + ' sur ' + N; });
+    stTitle.textContent = steps[n - 1].getAttribute('data-title');
+    prev.href = n > 1 ? '#etape-' + (n - 1) : '#accueil';
+    next.href = n < N ? '#etape-' + (n + 1) : '#accueil';
+    nextLabel.textContent = n < N ? 'Suivant' : 'Terminer';
+    sidebar.classList.remove('open');
+    toggle.setAttribute('aria-expanded', 'false');
+    marks();
+    window.scrollTo(0, 0);
+  }
+
+  next.addEventListener('click', function () { if (current) { done[current] = true; save(); } });
+  toggle.addEventListener('click', function () {
+    var open = sidebar.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  document.addEventListener('keydown', function (e) {
+    if (!current || e.altKey || e.ctrlKey || e.metaKey) return;
+    var t = e.target.tagName;
+    if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT') return;
+    if (e.key === 'ArrowRight') next.click();
+    if (e.key === 'ArrowLeft') prev.click();
+  });
+
+  // Copier le code
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest('.copy');
+    if (!btn) return;
+    var code = btn.closest('.code').querySelector('code');
+    var label = btn.querySelector('span');
+    function fini(txt) {
+      label.textContent = txt; btn.classList.add('ok');
+      setTimeout(function () { label.textContent = 'Copier'; btn.classList.remove('ok'); }, 2000);
+    }
+    function selectionner() {
+      var r = document.createRange(); r.selectNodeContents(code);
+      var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+      fini('Ctrl+C');
+    }
+    try {
+      navigator.clipboard.writeText(code.textContent).then(function () { fini('Copié !'); }, selectionner);
+    } catch (err) { selectionner(); }
+  });
+
+  // Onglets
+  document.querySelectorAll('.tabs').forEach(function (tabs) {
+    var btns = Array.prototype.slice.call(tabs.querySelectorAll('[role="tab"]'));
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        btns.forEach(function (o) {
+          var on = o === b;
+          o.setAttribute('aria-selected', on ? 'true' : 'false');
+          document.getElementById(o.getAttribute('aria-controls')).hidden = !on;
+        });
+      });
+    });
+  });
+
+  // Thème clair / sombre
+  var themeBtn = document.getElementById('theme');
+  var root = document.documentElement;
+  function sombre() {
+    var t = root.getAttribute('data-theme');
+    return t ? t === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+  }
+  function icone() { themeBtn.querySelector('use').setAttribute('href', sombre() ? '#i-sun' : '#i-moon'); }
+  try { var pref = localStorage.getItem('codelab-theme'); if (pref) root.setAttribute('data-theme', pref); } catch (e) {}
+  themeBtn.addEventListener('click', function () {
+    var t = sombre() ? 'light' : 'dark';
+    root.setAttribute('data-theme', t);
+    try { localStorage.setItem('codelab-theme', t); } catch (e) {}
+    icone();
+  });
+  icone();
+
+  window.addEventListener('hashchange', render);
+  render();
+})();
+</script>

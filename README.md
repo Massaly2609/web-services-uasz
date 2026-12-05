@@ -16,6 +16,9 @@ pour comparer les approches.
 Les autres exposés du calendrier (SOAP, REST, GraphQL, WebSocket, WebHook, Apache Kafka, RabbitMQ)
 seront ajoutés au fil des présentations des groupes, avec la même structure.
 
+**Site guide :** [massaly2609.github.io/web-services-uasz](https://massaly2609.github.io/web-services-uasz/).
+Il contient le cours « Connecter un frontend à un backend » (requêtes HTTP, CORS, proxy, fichiers à configurer, dépannage), puis chaque TP pas à pas, avec le code du dépôt.
+
 ## Structure
 
 ```
@@ -37,7 +40,7 @@ web-services-uasz/
 │   ├── docs/        # énoncé du TP pour les autres groupes
 │   ├── expose/      # diaporama de l'exposé (LaTeX Beamer, PDF)
 │   └── README.md
-├── docs/            # consignes des exposés
+├── docs/            # site guide (GitHub Pages) : index.html généré, source/ ; consignes des exposés
 └── .github/workflows/ci.yml   # build des backends et des frontends à chaque push
 ```
 
