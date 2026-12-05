@@ -6,6 +6,8 @@ Diaporama **LaTeX Beamer** (16:9) de l'exposé gRPC — Medoune MASSALY & Alioun
 | --- | --- |
 | [`expose-grpc.pdf`](expose-grpc.pdf) | **À projeter** : 39 diapos, dont 9 animées étape par étape (108 pages au total) |
 | [`expose-grpc-handout.pdf`](expose-grpc-handout.pdf) | Version polycopié : une page par diapo, état final des animations (à imprimer ou à envoyer) |
+| [`expose-grpc.pptx`](expose-grpc.pptx) | **Version PowerPoint courte** : 15 diapos, l'exposé en 20 min puis le TP, et les [références](#références) cliquables. Notes de l'orateur sous chaque diapo |
+| `powerpoint/` | Générateur du PowerPoint (`npm install` puis `npm run build`) : style du client Angular, polices Segoe UI et Consolas |
 | `expose-grpc.tex` | Source des diapos |
 | `beamerthemegrpc.sty` | Thème (couleurs du client Angular, police IBM Plex, schémas TikZ) |
 | `figures/` | Captures réelles du client Angular |
@@ -52,3 +54,42 @@ le navigateur, pour montrer le flux `Suivre()` en direct.
 Toutes les tailles viennent de mesures réelles sur nos serveurs (`rechercher(1)`, corps HTTP) :
 XML-RPC 149 / 561 octets, JSON-RPC 73 / 149, gRPC 7 / 56 ; la personne *DIOP Amadou* fait
 51 octets en Protobuf contre 117 en JSON.
+
+## Références
+
+Liens vérifiés le 5 décembre 2026. **(FR)** = en français, sinon en anglais.
+
+### Comprendre : la documentation officielle
+
+- [Introduction à gRPC](https://grpc.io/docs/what-is-grpc/introduction/) : grpc.io, le point de départ
+- [Concepts de base : les 4 types d'appels, les délais, l'annulation](https://grpc.io/docs/what-is-grpc/core-concepts/) : grpc.io
+- [Le langage proto3](https://protobuf.dev/programming-guides/proto3/) : protobuf.dev, guide du langage de définition (IDL)
+- [L'encodage binaire de Protobuf](https://protobuf.dev/programming-guides/encoding/) : protobuf.dev, pour comprendre le « `08 01` » de l'exposé
+- [gRPC sur HTTP/2, la spécification](https://github.com/grpc/grpc/blob/master/doc/PROTOCOL-HTTP2.md) : en-têtes, trames DATA, trailers `grpc-status`
+- [Le protocole gRPC-Web](https://github.com/grpc/grpc/blob/master/doc/PROTOCOL-WEB.md) : ce qui change pour le navigateur
+- [HTTP/2, RFC 9113](https://www.rfc-editor.org/rfc/rfc9113) : la norme du transport (2022, remplace la RFC 7540 de 2015)
+- [Comparer les services gRPC avec les API HTTP](https://learn.microsoft.com/fr-fr/aspnet/core/grpc/comparison) **(FR)** : Microsoft Learn, gRPC face à REST
+- [Annonce de gRPC par Google (2015)](https://developers.googleblog.com/en/introducing-grpc-a-new-open-source-http2-rpc-framework/) : l'historique
+- [gRPC à la CNCF](https://www.cncf.io/projects/grpc/) : le projet open source et sa fondation
+
+### Pratiquer : les outils de notre TP
+
+- [Armeria, serveur gRPC](https://armeria.dev/docs/server-grpc) : le serveur de notre backend (gRPC, gRPC-Web, réflexion)
+- [Connect-ES pour le web](https://connectrpc.com/docs/web/getting-started) : la bibliothèque de notre client Angular
+- [Postman, client gRPC](https://learning.postman.com/docs/sending-requests/grpc/grpc-client-overview/) : appeler un service gRPC sans écrire de code
+- [Codelab Google « Premiers pas avec gRPC-Java »](https://codelabs.developers.google.com/grpc/getting-started-grpc-java?hl=fr) **(FR)** : écrire son premier service pas à pas
+- [Démarrage rapide Java](https://grpc.io/docs/languages/java/quickstart/) : grpc.io
+- [Les codes de statut gRPC](https://grpc.io/docs/guides/status-codes/) : `NOT_FOUND (5)`, `INVALID_ARGUMENT (3)`…
+- [Authentification et TLS](https://grpc.io/docs/guides/auth/) : grpc.io, pour la partie sécurité
+- Kasun Indrasiri et Danesh Kuruppu, *gRPC: Up and Running*, O'Reilly, 2020 : le livre de référence
+
+### Regarder : des vidéos sur YouTube
+
+| Vidéo | Chaîne | Durée | Langue |
+| --- | --- | --- | --- |
+| [What is RPC? gRPC Introduction.](https://youtu.be/gnchfOojMk4) | ByteByteGo | 6 min | EN · **à voir en premier** |
+| [What is gRPC? (Remote Procedure Calls)](https://youtu.be/hVrwuMnCtok) | IBM Technology | 7 min | EN |
+| [gRPC Crash Course - Modes, Examples, Pros & Cons and more](https://youtu.be/Yw4rkaTc0f8) | Hussein Nasser | 1 h 20 | EN |
+| [The complete gRPC course [Golang, Java, Protobuf]](https://www.youtube.com/playlist?list=PLy_6D98if3UJd5hxWNfAqKMr15HZqFnqf) | TECH SCHOOL | série | EN |
+| [Communication inter-langages avec protobuf et gRPC](https://youtu.be/PQiPmZN_Xfs) | Human Talks | 9 min | **FR** |
+| [#68 La spécification gRPC](https://youtu.be/HIP7oip8agc) | Dev Apps | 1 h 08 | **FR** |
