@@ -274,9 +274,9 @@
       <div>
         <p class="hand">Cours et TP guidés · Web Services · UASZ</p>
         <h1>Branchez un frontend sur quatre services web</h1>
-        <p class="lede">D'abord le cours : ce qui circule entre un frontend et un backend, pourquoi le navigateur bloque parfois, quels fichiers régler. Ensuite les TP pas à pas : XML-RPC avec React, JSON-RPC avec Vue, gRPC avec Angular, puis SOAP avec Svelte, que vous coderez vous-même en mode guidé. Le code affiché est celui du dépôt, testé avec Postman.</p>
+        <p class="lede">D'abord le cours : ce qui circule entre un frontend et un backend, pourquoi le navigateur bloque parfois, quels fichiers régler. Ensuite les TP pas à pas : XML-RPC avec React, JSON-RPC avec Vue, gRPC avec Angular, puis SOAP avec Svelte, construit fichier par fichier avec tout le code expliqué. Le code affiché est celui du dépôt, testé avec Postman.</p>
         <div class="pills">
-          <span class="pill yellow"><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg><!--NB_ETAPES--> étapes · environ 3 h 30</span>
+          <span class="pill yellow"><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg><!--NB_ETAPES--> étapes · environ <!--DUREE--></span>
           <span class="pill">Spring Boot 4.1 · Java 21</span>
           <span class="pill">React · Vue · Angular</span>
           <span class="pill">Testé avec Postman</span>
@@ -293,7 +293,7 @@
           <li><span class="verb put wide">XML-RPC</span><code>:8081/RPC2</code><span class="small">client React</span></li>
           <li><span class="verb get wide">JSON-RPC</span><code>:8082/jsonrpc</code><span class="small">client Vue</span></li>
           <li><span class="verb post wide">gRPC</span><code>:9090</code><span class="small">client Angular</span></li>
-          <li><span class="verb vio wide">SOAP</span><code>:8083/ws</code><span class="small">Svelte, mode guidé</span></li>
+          <li><span class="verb vio wide">SOAP</span><code>:8083/ws</code><span class="small">Svelte, pas à pas</span></li>
         </ul>
         <p class="small">Partout les mêmes méthodes : ajouter, lister, rechercher, modifier, supprimer. Base H2 en mémoire : rien à installer.</p>
       </aside>
@@ -369,7 +369,7 @@ web-services-uasz/
 ├── 01-xml-rpc/    backend/ (Spring Boot)    frontend/ (React)     postman/
 ├── 02-json-rpc/   backend/ (Spring Boot)    frontend/ (Vue)       postman/
 ├── 03-grpc/       proto/   backend/ (Armeria)   frontend/ (Angular)   docs/   expose/
-├── 04-soap/       SOAP/ (le backend fourni)   frontend/ (Svelte, à coder)   postman/
+├── 04-soap/       SOAP/ (le backend fourni)   frontend/ (Svelte, étapes 24 à 29)   postman/
 └── docs/          ce site : source/guide.html (le texte) et source/build.py (le générateur)
 <!--/SNIP-->
   <div class="callout warn"><svg class="ico" aria-hidden="true"><use href="#i-alert"/></svg><div>
@@ -473,7 +473,7 @@ Content-Type: application/json
       <tr><td>XML-RPC</td><td><code>:8081</code></td><td><code>/RPC2</code></td><td><code>text/xml</code></td><td><code>&lt;methodCall&gt;</code></td><td>React <code>:5173</code></td></tr>
       <tr><td>JSON-RPC</td><td><code>:8082</code></td><td><code>/jsonrpc</code></td><td><code>application/json</code></td><td>enveloppe JSON-RPC</td><td>Vue <code>:5174</code></td></tr>
       <tr><td>gRPC</td><td><code>:9090</code></td><td><code>/uasz.personne.v1.PersonneService/Lister</code></td><td><code>application/grpc-web+proto</code></td><td>Protobuf binaire</td><td>Angular <code>:4200</code></td></tr>
-      <tr><td>SOAP</td><td><code>:8083</code></td><td><code>/ws</code></td><td><code>text/xml</code></td><td><code>&lt;soapenv:Envelope&gt;</code></td><td>Svelte <code>:5175</code> (à coder)</td></tr>
+      <tr><td>SOAP</td><td><code>:8083</code></td><td><code>/ws</code></td><td><code>text/xml</code></td><td><code>&lt;soapenv:Envelope&gt;</code></td><td>Svelte <code>:5175</code></td></tr>
     </tbody>
   </table></div>
   <div class="callout info"><svg class="ico" aria-hidden="true"><use href="#i-info"/></svg><div>
@@ -914,6 +914,50 @@ public class CorsConfig implements WebMvcConfigurer {
     <li>Le bloc <code>preview</code> fait la même chose pour <code>npm run preview</code>, qui sert la version compilée.</li>
   </ul>
 
+  <h3>Installer le frontend : les commandes, expliquées</h3>
+  <p>Deux situations. <strong>Vous avez cloné le dépôt</strong> : le projet existe, une seule commande suffit, <code>npm install</code> (voir « Lancer », plus bas). <strong>Vous voulez savoir comment il a été créé</strong>, ou le refaire dans votre propre dépôt : voici toutes les commandes, dans l'ordre.</p>
+<!--SNIP lang="powershell" title="Terminal, dans 01-xml-rpc : recréer le client React depuis zéro"-->
+node -v
+npm create vite@latest frontend -- --template react-ts
+cd frontend
+npm install
+npm install lucide-react @fontsource-variable/inter @fontsource-variable/fraunces @fontsource-variable/jetbrains-mono
+<!--/SNIP-->
+  <ul>
+    <li><code>node -v</code> : Vite 8 demande Node.js <strong>20.19</strong> ou plus récent.</li>
+    <li><code>npm create vite@latest frontend -- --template react-ts</code> : télécharge l'outil <strong>create-vite</strong>, qui crée le dossier <code>frontend</code> à partir du modèle React + TypeScript. Le <code>--</code> transmet la suite de la ligne à create-vite, et non à npm.</li>
+    <li><code>npm install</code>, <strong>sans</strong> nom de paquet : installe ce que <code>package.json</code> liste déjà (React, Vite, TypeScript) dans <code>node_modules/</code>, et écrit <code>package-lock.json</code>, qui fige les versions exactes.</li>
+    <li><code>npm install</code> <strong>avec</strong> des noms : télécharge ces paquets <strong>et</strong> les ajoute à <code>package.json</code>. C'est ainsi qu'un camarade, avec un simple <code>npm install</code>, obtiendra exactement les mêmes.</li>
+  </ul>
+  <p>create-vite pose trois questions :</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Question</th><th>Réponse</th><th>Pourquoi</th></tr></thead>
+    <tbody>
+      <tr><td><code>Which linter to use?</code></td><td><strong>Oxlint</strong> (le choix proposé)</td><td>un linter signale les erreurs de style et les oublis. Le client du dépôt n'en utilise pas : ce choix est sans effet sur le TP.</td></tr>
+      <tr><td><code>Add Vite DevTools?</code></td><td><strong>No</strong></td><td>un outil encore expérimental, inutile ici</td></tr>
+      <tr><td><code>Install with npm and start now?</code></td><td><strong>No</strong></td><td>on lance soi-même <code>npm install</code>, pour voir ce que fait chaque commande</td></tr>
+    </tbody>
+  </table></div>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Paquet</th><th>Rôle</th><th>Où il sert</th></tr></thead>
+    <tbody>
+      <tr><td><code>react</code>, <code>react-dom</code></td><td>React, et son affichage dans la page</td><td>installés par le modèle</td></tr>
+      <tr><td><code>lucide-react</code></td><td>les icônes Lucide, sous forme de composants React</td><td><code>components/</code>, <code>pages/</code></td></tr>
+      <tr><td><code>@fontsource-variable/inter</code>, <code>…/fraunces</code>, <code>…/jetbrains-mono</code></td><td>les polices, servies par l'application elle-même (pas d'appel à Google Fonts)</td><td>importées dans <code>src/main.tsx</code></td></tr>
+      <tr><td><code>vite</code>, <code>@vitejs/plugin-react</code>, <code>typescript</code>, <code>@types/react</code>…</td><td>les outils de développement (<code>devDependencies</code>)</td><td>installés par le modèle</td></tr>
+    </tbody>
+  </table></div>
+  <p>Aucune bibliothèque XML-RPC : <code>src/api/xmlrpc.ts</code> est écrit à la main (étape 12). Il reste à remplacer <code>vite.config.ts</code> par celui ci-dessus, puis à copier <code>index.html</code> et le dossier <code>src/</code> du dépôt. Les scripts disponibles :</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Commande</th><th>Ce qu'elle fait</th></tr></thead>
+    <tbody>
+      <tr><td><code>npm run dev</code></td><td>le serveur de développement, sur <code>http://localhost:5173</code>, avec le proxy</td></tr>
+      <tr><td><code>npm run typecheck</code></td><td>vérifie les types (<code>tsc --noEmit</code>), sans rien produire</td></tr>
+      <tr><td><code>npm run build</code></td><td>vérifie les types, puis compile la version de production dans <code>dist/</code></td></tr>
+      <tr><td><code>npm run preview</code></td><td>sert <code>dist/</code> sur <code>http://localhost:4173</code>, avec le même proxy</td></tr>
+    </tbody>
+  </table></div>
+
   <h3>Lancer</h3>
 <!--SNIP lang="powershell" title="Terminal 1 : le backend"-->
 cd 01-xml-rpc\backend
@@ -924,6 +968,7 @@ cd 01-xml-rpc\frontend
 npm install
 npm run dev
 <!--/SNIP-->
+  <p><code>npm install</code> n'est nécessaire qu'une fois après le clone (et après un changement de <code>package.json</code>) : il télécharge les dépendances listées dans <code>package.json</code>, aux versions figées par <code>package-lock.json</code>.</p>
   <ol class="steps-list">
     <li>Ouvrez <code>http://localhost:5173</code>, puis <kbd>F12</kbd> → <strong>Réseau</strong>.</li>
     <li>Ajoutez une personne. Une requête <code>RPC2</code> apparaît : statut <strong>200</strong>, URL <code>http://localhost:5173/RPC2</code> (le navigateur ne voit jamais le port 8081).</li>
@@ -1065,6 +1110,34 @@ npm run dev
   <p>Même situation qu'avec XML-RPC : le backend du professeur n'a pas de configuration CORS (vérifié : la pré-vérification <code>OPTIONS</code> répond 200, mais sans <code>Access-Control-Allow-Origin</code>). On passe donc par le proxy :</p>
 <!--CODE path="02-json-rpc/frontend/vite.config.ts" lang="ts"-->
   <p>Comparez avec l'étape 13 : seuls la clé (<code>/jsonrpc</code>), le port du backend (8082) et celui du frontend (5174) changent. Deux frontends peuvent ainsi tourner en même temps sans conflit.</p>
+  <h3>Installer le frontend : les commandes, expliquées</h3>
+  <p>Comme pour React : après un clone, <code>npm install</code> suffit (ci-dessous). Pour savoir comment le projet a été créé, ou le refaire, voici toutes les commandes :</p>
+<!--SNIP lang="powershell" title="Terminal, dans 02-json-rpc : recréer le client Vue depuis zéro"-->
+node -v
+npm create vite@latest frontend -- --template vue-ts
+cd frontend
+npm install
+npm install @lucide/vue @fontsource-variable/inter @fontsource-variable/space-grotesk @fontsource-variable/jetbrains-mono
+<!--/SNIP-->
+  <ul>
+    <li><code>node -v</code> : Vite 8 demande Node.js <strong>20.19</strong> ou plus récent.</li>
+    <li><code>npm create vite@latest frontend -- --template vue-ts</code> : télécharge l'outil <strong>create-vite</strong>, qui crée le dossier <code>frontend</code> à partir du modèle Vue 3 + TypeScript. Le <code>--</code> transmet la suite de la ligne à create-vite, et non à npm.</li>
+    <li><code>npm install</code>, <strong>sans</strong> nom de paquet : installe ce que <code>package.json</code> liste déjà (Vue, Vite, TypeScript, vue-tsc) dans <code>node_modules/</code>, et écrit <code>package-lock.json</code>, qui fige les versions exactes.</li>
+    <li><code>npm install</code> <strong>avec</strong> des noms : télécharge ces paquets <strong>et</strong> les ajoute à <code>package.json</code>. C'est ainsi qu'un camarade, avec un simple <code>npm install</code>, obtiendra exactement les mêmes.</li>
+  </ul>
+  <p>create-vite pose deux questions : <code>Add Vite DevTools?</code> → <strong>No</strong> (outil expérimental, inutile ici) et <code>Install with npm and start now?</code> → <strong>No</strong> (on lance soi-même <code>npm install</code>).</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Paquet</th><th>Rôle</th><th>Où il sert</th></tr></thead>
+    <tbody>
+      <tr><td><code>vue</code></td><td>Vue 3</td><td>installé par le modèle</td></tr>
+      <tr><td><code>@lucide/vue</code></td><td>les icônes Lucide, sous forme de composants Vue</td><td><code>components/</code>, <code>views/</code></td></tr>
+      <tr><td><code>@fontsource-variable/inter</code>, <code>…/space-grotesk</code>, <code>…/jetbrains-mono</code></td><td>les polices, servies par l'application elle-même</td><td>importées dans <code>src/main.ts</code></td></tr>
+      <tr><td><code>vite</code>, <code>@vitejs/plugin-vue</code>, <code>typescript</code>, <code>vue-tsc</code></td><td>les outils de développement ; <code>vue-tsc</code> vérifie les types des fichiers <code>.vue</code></td><td>installés par le modèle</td></tr>
+    </tbody>
+  </table></div>
+  <p>Ni Vue Router ni Pinia : les « stores » de l'étape 16 sont de simples modules TypeScript qui exportent des <code>ref</code>. Il reste à remplacer <code>vite.config.ts</code> par celui ci-dessus, puis à copier <code>index.html</code> et le dossier <code>src/</code> du dépôt. Scripts : <code>npm run dev</code> (port 5174), <code>npm run typecheck</code> (<code>vue-tsc --noEmit</code>), <code>npm run build</code>, <code>npm run preview</code> (port 4174).</p>
+
+  <h3>Lancer</h3>
 <!--SNIP lang="powershell" title="Terminal 1 : le backend"-->
 cd 02-json-rpc\backend
 .\mvnw spring-boot:run
@@ -1074,6 +1147,7 @@ cd 02-json-rpc\frontend
 npm install
 npm run dev
 <!--/SNIP-->
+  <p><code>npm install</code> n'est nécessaire qu'une fois après le clone (et après un changement de <code>package.json</code>) : il télécharge les dépendances listées dans <code>package.json</code>, aux versions figées par <code>package-lock.json</code>.</p>
   <ol class="steps-list">
     <li>Ouvrez <code>http://localhost:5174</code>, puis <kbd>F12</kbd> → <strong>Réseau</strong>.</li>
     <li>Chaque action produit une requête <code>jsonrpc</code> : regardez la charge utile (l'enveloppe avec <code>method</code>, <code>params</code>, <code>id</code>) et la réponse.</li>
@@ -1254,6 +1328,47 @@ npm run generate
 <section class="step" data-step="22" data-part="grpc" data-title="Lancer le TP gRPC" data-min="5" hidden>
   <p class="eyebrow">Étape 22 <span class="pill">5 min</span> <span class="pill tag-green">TP 3 · gRPC</span></p>
   <h2>Lancer le TP gRPC</h2>
+  <h3>Installer le frontend : les commandes, expliquées</h3>
+  <p>Après un clone, les commandes de « Lancer » (ci-dessous) suffisent. Pour savoir comment le projet a été créé, ou le refaire, voici toutes les commandes. Angular a son propre outil de création, l'<strong>Angular CLI</strong> (<code>ng</code>), au lieu de create-vite.</p>
+<!--SNIP lang="powershell" title="Terminal, dans 03-grpc : recréer le client Angular depuis zéro"-->
+node -v
+npx @angular/cli@21 new frontend --style=css --ssr=false --zoneless --skip-tests --skip-git --ai-config=none
+cd frontend
+npm install @connectrpc/connect @connectrpc/connect-web @bufbuild/protobuf @fontsource/ibm-plex-sans @fontsource/ibm-plex-mono
+npm install --save-dev @bufbuild/buf @bufbuild/protoc-gen-es
+npm pkg set 'scripts.generate=buf generate'
+<!--/SNIP-->
+  <ul>
+    <li><code>npx @angular/cli@21</code> : lance la version 21 de l'Angular CLI sans l'installer sur la machine. On fixe la version 21, car Angular 22 exige Node.js 22. <code>new frontend</code> crée le projet dans le dossier <code>frontend</code>, puis lance lui-même <code>npm install</code>.</li>
+    <li>Toutes les options sont données sur la ligne : <code>ng new</code> ne pose donc pas de question sur le projet. Seule question possible, la toute première fois que l'Angular CLI est utilisé sur la machine : partager des statistiques d'usage avec Google. Répondez <strong>No</strong>.</li>
+    <li><code>npm install --save-dev</code> : ces deux paquets ne servent qu'au développement (générer du code), pas dans l'application livrée. Ils vont dans <code>devDependencies</code>.</li>
+    <li><code>npm pkg set 'scripts.generate=buf generate'</code> : ajoute à <code>package.json</code> le script <code>generate</code>, que l'on lance avec <code>npm run generate</code>. On peut aussi l'écrire à la main dans la section <code>"scripts"</code>.</li>
+  </ul>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Option de <code>ng new</code></th><th>Ce qu'elle choisit</th></tr></thead>
+    <tbody>
+      <tr><td><code>--style=css</code></td><td>des feuilles de style CSS simples (pas de SCSS)</td></tr>
+      <tr><td><code>--ssr=false</code></td><td>pas de rendu côté serveur : l'application est une page servie par <code>ng serve</code></td></tr>
+      <tr><td><code>--zoneless</code></td><td>sans <code>zone.js</code> : Angular met l'affichage à jour grâce aux <em>signals</em> (c'est le choix par défaut d'Angular 21)</td></tr>
+      <tr><td><code>--skip-tests</code></td><td>pas de fichiers de test <code>.spec.ts</code></td></tr>
+      <tr><td><code>--skip-git</code></td><td>pas de nouveau dépôt git : le dossier est déjà dans <code>web-services-uasz</code></td></tr>
+      <tr><td><code>--ai-config=none</code></td><td>pas de fichiers de configuration pour les assistants de code</td></tr>
+    </tbody>
+  </table></div>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Paquet</th><th>Rôle</th><th>Où il sert</th></tr></thead>
+    <tbody>
+      <tr><td><code>@connectrpc/connect</code></td><td>le client RPC : <code>createClient</code>, <code>ConnectError</code>, <code>Code</code></td><td><code>core/grpc.ts</code>, <code>core/personnes.store.ts</code></td></tr>
+      <tr><td><code>@connectrpc/connect-web</code></td><td>le transport gRPC-Web pour le navigateur : <code>createGrpcWebTransport</code></td><td><code>core/grpc.ts</code></td></tr>
+      <tr><td><code>@bufbuild/protobuf</code></td><td>l'encodage Protobuf, utilisé par le code généré (<code>create</code>, <code>toBinary</code>…)</td><td><code>gen/personne_pb.ts</code>, <code>core/</code>, <code>pages/labo.ts</code></td></tr>
+      <tr><td><code>@fontsource/ibm-plex-sans</code>, <code>…/ibm-plex-mono</code></td><td>les polices, servies par l'application elle-même</td><td>importées dans <code>src/styles.css</code></td></tr>
+      <tr><td><code>@bufbuild/buf</code> (dev)</td><td>l'outil <code>buf</code>, qui lit <code>buf.gen.yaml</code> et le <code>.proto</code></td><td><code>npm run generate</code></td></tr>
+      <tr><td><code>@bufbuild/protoc-gen-es</code> (dev)</td><td>le plugin qui écrit le TypeScript à partir du <code>.proto</code></td><td><code>npm run generate</code></td></tr>
+    </tbody>
+  </table></div>
+  <p>Il reste à copier <code>buf.gen.yaml</code> et le dossier <code>src/</code> du dépôt, puis à lancer <code>npm run generate</code> (étape 21) et <code>npm start</code>.</p>
+
+  <h3>Lancer</h3>
 <!--SNIP lang="powershell" title="Terminal 1 : le backend"-->
 cd 03-grpc\backend
 .\mvnw spring-boot:run
@@ -1264,6 +1379,7 @@ npm install
 npm run generate
 npm start
 <!--/SNIP-->
+  <p><code>npm install</code> n'est nécessaire qu'une fois après le clone (et après un changement de <code>package.json</code>) : il télécharge les dépendances listées dans <code>package.json</code>, aux versions figées par <code>package-lock.json</code>.</p>
   <ol class="steps-list">
     <li>Ouvrez <code>http://localhost:4200</code> : les trois personnes de démonstration s'affichent.</li>
     <li><kbd>F12</kbd> → <strong>Réseau</strong> : une requête <code>OPTIONS</code> (la pré-vérification, réussie), puis un <code>POST</code> vers <code>http://localhost:9090/uasz.personne.v1.PersonneService/Lister</code>, de type <code>application/grpc-web+proto</code>. La réponse est binaire : c'est normal.</li>
@@ -1283,10 +1399,14 @@ npm start
   <p class="eyebrow">Étape 23 <span class="pill">25 min</span> <span class="pill tag-violet">TP 4 · SOAP</span></p>
   <h2>Le backend SOAP fourni</h2>
   <p>Le backend est dans <code>04-soap/SOAP</code>, écrit avec <strong>Spring Web Services</strong>. Avant de coder le frontend, appliquons la méthode du cours : lire l'adresse, le format et le contrat, puis tester avec Postman. <strong>Un client ne se code bien que si l'on a d'abord compris, à la main, ce qu'il doit envoyer et recevoir.</strong></p>
+  <div class="callout info"><svg class="ico" aria-hidden="true"><use href="#i-info"/></svg><div>
+    <p class="lbl">Comment suivre ce TP (étapes 23 à 30)</p>
+    <p>Tout le code est donné, fichier par fichier, et il a été testé tel quel contre ce backend. Pour chaque fichier : <strong>1.</strong> créez-le à l'emplacement écrit en haut du bloc de code ; <strong>2.</strong> cliquez sur <strong>Copier</strong>, collez, enregistrez ; <strong>3.</strong> lisez l'explication qui suit, c'est elle qui vous permettra de présenter le TP ; <strong>4.</strong> faites la vérification avant de passer à la suite. Les questions « Testez-vous » sont là pour vérifier que vous savez réexpliquer ce que vous avez copié.</p>
+  </div></div>
   <!--DIAGRAM name="trajet_soap"-->
 
   <h3>Lancer le backend</h3>
-  <p>Dans IntelliJ, ouvrez le dossier <code>04-soap/SOAP</code> (celui qui contient <code>pom.xml</code>), puis lancez <code>SoapApplication</code> avec le bouton ▶. Ce dossier n'a pas encore de <code>mvnw</code> : en terminal, il faut un Maven installé (<code>mvn spring-boot:run</code>). On ajoutera le wrapper à l'étape 30. La base H2 est en mémoire : elle est <strong>vide</strong> au démarrage.</p>
+  <p>Dans IntelliJ, ouvrez le dossier <code>04-soap/SOAP</code> (celui qui contient <code>pom.xml</code>), puis lancez <code>SoapApplication</code> avec le bouton ▶. Ce dossier n'a pas encore de <code>mvnw</code> : en terminal, il faut un Maven installé (<code>mvn spring-boot:run</code>). On ajoutera le wrapper à l'étape 30. La base H2 est en mémoire : elle est <strong>vide</strong> à chaque démarrage.</p>
 
   <h3>L'adresse</h3>
 <!--CODE path="04-soap/SOAP/src/main/resources/application.properties" lines="1-4" lang="properties"-->
@@ -1303,9 +1423,19 @@ npm start
 <!--CODE path="04-soap/SOAP/src/main/java/sn/uasz/SOAP/Endpoint/PersonneEndpoint.java" lines="26-58" lang="java"-->
   <p><code>@PayloadRoot(namespace = NS, localPart = "ajouterPersonneRequest")</code> : c'est l'aiguillage. Spring-WS regarde le premier élément du <code>&lt;soapenv:Body&gt;</code> et appelle la méthode correspondante. Une personne introuvable lève <code>PersonneIntrouvableException</code>, transformée en <strong>SOAP Fault</strong>.</p>
 
-  <h3>Tester avec Postman</h3>
-  <p>Nouvelle requête HTTP : <code>POST http://localhost:8083/ws</code>, en-tête <code>Content-Type: text/xml; charset=utf-8</code>, corps <strong>raw</strong> → <strong>XML</strong> :</p>
-<!--SNIP lang="xml" title="Corps de la requête : ajouterPersonneRequest"-->
+  <h3>Tester avec Postman : la collection toute prête</h3>
+  <p>La collection du TP contient les douze requêtes de ce TP, avec des tests automatiques. Elle a été rejouée sur ce backend : 12 requêtes, 31 tests réussis.</p>
+  <p><a class="btn" href="postman/SOAP_Gestion_Personnes.postman_collection.json" download>Télécharger la collection Postman</a></p>
+  <ol class="steps-list">
+    <li>Dans Postman : <strong>Import</strong>, puis glissez le fichier téléchargé. Ou bien <strong>Import → Link</strong> et collez l'adresse <code>https://massaly2609.github.io/web-services-uasz/postman/SOAP_Gestion_Personnes.postman_collection.json</code>.</li>
+    <li>La collection apparaît avec deux dossiers : <strong>1. Scénario CRUD</strong> et <strong>2. Erreurs</strong>. Ouvrez « Ajouter une personne » et cliquez sur <strong>Send</strong>.</li>
+    <li>Puis lancez toute la collection : clic droit → <strong>Run collection</strong> → <strong>Run</strong>. Tout doit être vert.</li>
+    <li>Gardez le fichier : à l'étape 30, vous le rangerez dans <code>04-soap/postman/</code>.</li>
+  </ol>
+
+  <h3>Les cinq enveloppes, à lire de près</h3>
+  <p>Chaque requête est un <code>POST http://localhost:8083/ws</code>, en-tête <code>Content-Type: text/xml; charset=utf-8</code>, corps <strong>raw</strong> → <strong>XML</strong>. Voici l'ajout, et la réponse réelle du serveur :</p>
+<!--SNIP lang="xml" title="Requête : ajouterPersonneRequest"-->
 <soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/"
                   xmlns:p="http://uasz.sn/personnes">
    <soapenv:Header/>
@@ -1330,18 +1460,81 @@ npm start
     </SOAP-ENV:Body>
 </SOAP-ENV:Envelope>
 <!--/SNIP-->
-  <p>Le serveur n'emploie pas les mêmes préfixes que vous (<code>SOAP-ENV</code>, <code>ns2</code>) : un préfixe n'est qu'un alias, seul l'espace de noms compte. Votre client devra donc chercher les éléments par <strong>espace de noms + nom local</strong>, jamais par préfixe. L'en-tête <code>SOAPAction</code> n'est pas exigé par ce serveur.</p>
+  <ul>
+    <li><code>soapenv:Envelope</code> : l'enveloppe, toujours la même. Elle déclare deux espaces de noms : <code>soapenv</code> pour SOAP lui-même, <code>p</code> pour nos éléments (<code>http://uasz.sn/personnes</code>, celui du XSD).</li>
+    <li><code>soapenv:Header</code> : les métadonnées (authentification, transaction…). Vide ici, et facultatif.</li>
+    <li><code>soapenv:Body</code> : le message. Son premier élément, <code>p:ajouterPersonneRequest</code>, désigne l'opération ; ses enfants sont les paramètres, dans l'ordre du XSD.</li>
+    <li>Le serveur répond avec d'autres préfixes (<code>SOAP-ENV</code>, <code>ns2</code>). Un préfixe n'est qu'un alias : seul l'espace de noms compte. Le client devra donc chercher les éléments par <strong>espace de noms + nom local</strong>, jamais par préfixe. L'en-tête <code>SOAPAction</code> n'est pas exigé par ce serveur.</li>
+  </ul>
+  <p>Les quatre autres opérations ne changent que le contenu du <code>Body</code> :</p>
+  <div class="tabs" role="tablist" aria-label="Les quatre autres enveloppes">
+    <button type="button" role="tab" aria-selected="true" aria-controls="tab-soap-lister">Lister</button>
+    <button type="button" role="tab" aria-selected="false" aria-controls="tab-soap-rechercher">Rechercher</button>
+    <button type="button" role="tab" aria-selected="false" aria-controls="tab-soap-modifier">Modifier</button>
+    <button type="button" role="tab" aria-selected="false" aria-controls="tab-soap-supprimer">Supprimer</button>
+  </div>
+  <div class="tabpanel" id="tab-soap-lister" role="tabpanel">
+<!--SNIP lang="xml" title="Requête : listerPersonnesRequest"-->
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/"
+                  xmlns:p="http://uasz.sn/personnes">
+   <soapenv:Header/>
+   <soapenv:Body>
+      <p:listerPersonnesRequest/>
+   </soapenv:Body>
+</soapenv:Envelope>
+<!--/SNIP-->
+    <p>Dans le XSD, son type est vide (<code>&lt;xs:complexType/&gt;</code>) : l'élément n'a pas d'enfant, on l'écrit <code>&lt;p:listerPersonnesRequest/&gt;</code>. La réponse <code>listerPersonnesResponse</code> contient zéro, un ou plusieurs <code>&lt;ns2:personne&gt;</code>, chacun avec ses six éléments (<code>id</code> compris).</p>
+  </div>
+  <div class="tabpanel" id="tab-soap-rechercher" role="tabpanel" hidden>
+<!--SNIP lang="xml" title="Requête : rechercherPersonneRequest"-->
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/"
+                  xmlns:p="http://uasz.sn/personnes">
+   <soapenv:Header/>
+   <soapenv:Body>
+      <p:rechercherPersonneRequest>
+         <p:id>1</p:id>
+      </p:rechercherPersonneRequest>
+   </soapenv:Body>
+</soapenv:Envelope>
+<!--/SNIP-->
+    <p>La réponse contient une seule <code>&lt;ns2:personne&gt;</code>. Remplacez <code>1</code> par <code>9999</code> : statut <strong>500</strong> et un <code>Fault</code> « Personne introuvable : 9999 ». Dans la collection, l'id n'est pas écrit en dur : c'est <code>{{personneId}}</code>, une variable remplie par la requête d'ajout.</p>
+  </div>
+  <div class="tabpanel" id="tab-soap-modifier" role="tabpanel" hidden>
+<!--SNIP lang="xml" title="Requête : modifierPersonneRequest"-->
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/"
+                  xmlns:p="http://uasz.sn/personnes">
+   <soapenv:Header/>
+   <soapenv:Body>
+      <p:modifierPersonneRequest>
+         <p:id>1</p:id>
+         <p:nom>DIOP</p:nom>
+         <p:prenom>Amadou Lamine</p:prenom>
+         <p:dateNaissance>2000-05-15</p:dateNaissance>
+         <p:adresse>Dakar</p:adresse>
+         <p:telephone>781112233</p:telephone>
+      </p:modifierPersonneRequest>
+   </soapenv:Body>
+</soapenv:Envelope>
+<!--/SNIP-->
+    <p>L'<code>id</code> d'abord, puis les cinq champs dans l'ordre du XSD. Tous les champs sont obligatoires, même ceux qui ne changent pas. La réponse : <code>&lt;ns2:succes&gt;true&lt;/ns2:succes&gt;</code>.</p>
+  </div>
+  <div class="tabpanel" id="tab-soap-supprimer" role="tabpanel" hidden>
+<!--SNIP lang="xml" title="Requête : supprimerPersonneRequest"-->
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/"
+                  xmlns:p="http://uasz.sn/personnes">
+   <soapenv:Header/>
+   <soapenv:Body>
+      <p:supprimerPersonneRequest>
+         <p:id>1</p:id>
+      </p:supprimerPersonneRequest>
+   </soapenv:Body>
+</soapenv:Envelope>
+<!--/SNIP-->
+    <p>La réponse : <code>&lt;ns2:succes&gt;true&lt;/ns2:succes&gt;</code>. Rejouez la même requête : la personne n'existe plus, le serveur répond par un <code>Fault</code> (500).</p>
+  </div>
 
-  <h3>À vous : écrivez vos propres enveloppes</h3>
-  <p>Ne copiez plus : en lisant le XSD, écrivez vous-même dans Postman le corps de ces requêtes. Ce sont exactement les textes que votre client fabriquera.</p>
-  <ol class="steps-list">
-    <li><code>listerPersonnesRequest</code> : dans le XSD, son type est vide (<code>&lt;xs:complexType/&gt;</code>). Que met-on dans le <code>Body</code> ?</li>
-    <li><code>rechercherPersonneRequest</code> avec l'id renvoyé par l'ajout, puis avec <code>9999</code>.</li>
-    <li><code>modifierPersonneRequest</code>, puis <code>supprimerPersonneRequest</code>. Relisez l'ordre des éléments dans le XSD.</li>
-  </ol>
-
-  <h3>Provoquez les cinq sortes d'erreurs</h3>
-  <p>Votre client devra toutes les reconnaître. Voici ce que le serveur a réellement répondu :</p>
+  <h3>Les cinq sortes d'erreurs</h3>
+  <p>Le dossier <strong>2. Erreurs</strong> de la collection les provoque toutes. Votre client devra toutes les reconnaître. Voici ce que le serveur a réellement répondu :</p>
   <div class="table-wrap"><table>
     <thead><tr><th>Ce que vous envoyez</th><th>Statut</th><th>Corps de la réponse</th><th>Qui a refusé</th></tr></thead>
     <tbody>
@@ -1349,9 +1542,21 @@ npm start
       <tr><td>la date <code>15/05/2000</code>, ou un nom fait d'espaces</td><td><strong>500</strong></td><td>un <code>Fault</code> « Validation error », avec le détail de la règle (<code>cvc-…</code>)</td><td>l'intercepteur de validation (XSD)</td></tr>
       <tr><td><code>prenom</code> écrit avant <code>nom</code></td><td><strong>500</strong></td><td>« Validation error » : <code>One of '{…}nom' is expected</code></td><td>le XSD : <code>xs:sequence</code> impose l'ordre</td></tr>
       <tr><td>un espace de noms modifié (<code>http://uasz.sn/autre</code>)</td><td><strong>404</strong></td><td>vide</td><td>Spring-WS : aucun <code>@PayloadRoot</code> ne correspond</td></tr>
-      <tr><td>un <code>&amp;</code> seul dans une valeur (<code>1 &amp; 2</code>)</td><td><strong>400</strong></td><td>vide</td><td>l'analyseur XML : ce n'est plus du XML valide</td></tr>
+      <tr><td>un <code>&amp;</code> seul dans une valeur (<code>Ndiaye &amp; Fils</code>)</td><td><strong>400</strong></td><td>vide</td><td>l'analyseur XML : ce n'est plus du XML valide</td></tr>
     </tbody>
   </table></div>
+<!--SNIP lang="xml" title="Le Fault « Personne introuvable », tel que le serveur l'envoie (500)"-->
+<SOAP-ENV:Envelope xmlns:SOAP-ENV="http://schemas.xmlsoap.org/soap/envelope/">
+    <SOAP-ENV:Header/>
+    <SOAP-ENV:Body>
+        <SOAP-ENV:Fault>
+            <faultcode>SOAP-ENV:Client</faultcode>
+            <faultstring xml:lang="en">Personne introuvable : 9999</faultstring>
+        </SOAP-ENV:Fault>
+    </SOAP-ENV:Body>
+</SOAP-ENV:Envelope>
+<!--/SNIP-->
+  <p>Notez deux détails dont le client aura besoin : <code>faultcode</code> et <code>faultstring</code> n'ont <strong>pas de préfixe</strong> (en SOAP 1.1, ils n'appartiennent à aucun espace de noms), et <code>faultstring</code> porte un attribut <code>xml:lang</code>.</p>
   <div class="table-wrap"><table>
     <thead><tr><th>Service</th><th>Statut HTTP d'une erreur métier</th><th>Où est l'erreur</th></tr></thead>
     <tbody>
@@ -1363,7 +1568,7 @@ npm start
   </table></div>
 
   <h3>Testez-vous</h3>
-  <p>Répondez par écrit avant d'ouvrir les réponses : ce sont les idées sur lesquelles reposera votre code.</p>
+  <p>Répondez avant d'ouvrir les réponses : ce sont les idées sur lesquelles repose le code des étapes suivantes.</p>
   <div class="quiz">
     <details><summary>Toutes les opérations vont sur <code>/ws</code>. Qu'est-ce qui décide quelle méthode Java est appelée ?</summary><p>Le premier élément du <code>Body</code> : son espace de noms et son nom local. <code>@PayloadRoot(namespace, localPart)</code> fait l'aiguillage, comme <code>method</code> en JSON-RPC ou <code>methodName</code> en XML-RPC.</p></details>
     <details><summary>Un <code>Fault</code> arrive avec le statut 500. Que perdrait un client qui écrit <code>if (!reponse.ok) throw new Error('HTTP ' + reponse.status)</code> ?</summary><p>Le message utile : « Personne introuvable : 9999 », ou le détail de la règle XSD violée. Ils sont dans le corps. Il faut donc lire le corps d'abord, puis décider.</p></details>
@@ -1371,162 +1576,626 @@ npm start
     <details><summary>Pourquoi un mauvais espace de noms donne-t-il un 404, et pas un <code>Fault</code> ?</summary><p>Spring-WS ne trouve aucun endpoint pour ce couple (espace de noms, nom) : la requête ne correspond à aucune opération, comme une URL inconnue en REST. La validation XSD n'a même pas lieu, car elle se fait juste avant l'endpoint choisi.</p></details>
   </div>
   <div class="checkpoint"><p class="cp-t"><svg class="ico" aria-hidden="true"><use href="#i-flag"/></svg>Point de contrôle</p>
-    <p>Le backend démarre (<code>Tomcat started on port 8083</code>), le WSDL s'affiche dans le navigateur, vos cinq enveloppes fonctionnent dans Postman, et vous avez vu les cinq sortes d'erreurs de vos propres yeux.</p>
+    <p>Le backend démarre (<code>Tomcat started on port 8083</code>), le WSDL s'affiche dans le navigateur, et la collection passe : 12 requêtes, tous les tests au vert. Vous avez lu les cinq enveloppes et le <code>Fault</code>.</p>
   </div>
 </section>
 
 <!-- ------------------------------------------------------------------ 24 -->
 <section class="step" data-step="24" data-part="soap" data-title="Créer le projet Svelte et le proxy" data-min="30" hidden>
-  <p class="eyebrow">Étape 24 <span class="pill">30 min</span> <span class="pill yellow">c'est vous qui codez</span> <span class="pill tag-violet">TP 4 · SOAP</span></p>
+  <p class="eyebrow">Étape 24 <span class="pill">30 min</span> <span class="pill yellow">code complet</span> <span class="pill tag-violet">TP 4 · SOAP</span></p>
   <h2>Créer le projet Svelte et brancher le proxy</h2>
-  <p>Pour ce TP, les rôles s'inversent : <strong>vous écrivez le code, le guide vous accompagne</strong>. Chaque étape donne la mécanique, la forme des fonctions à écrire et une vérification. Le code, c'est vous.</p>
-  <div class="callout info"><svg class="ico" aria-hidden="true"><use href="#i-info"/></svg><div>
-    <p class="lbl">Comment travailler à chaque étape</p>
-    <p>1. Lisez l'étape en entier. 2. Codez. 3. Faites la vérification proposée. 4. Seulement si vous bloquez, ouvrez les indices, <strong>un par un</strong>. Un indice lu trop tôt, c'est une notion que vous ne saurez pas réexpliquer.</p>
-  </div></div>
+  <p>Dans cette étape : créer le projet, comprendre ce que l'outil a généré, écrire le proxy, poser le style de l'application, puis vérifier que le navigateur atteint le backend. Tout cela <strong>avant</strong> d'écrire la moindre ligne de SOAP : si quelque chose casse plus tard, vous saurez que ce n'est pas le branchement.</p>
 
   <h3>Les décisions, déjà prises</h3>
   <div class="table-wrap"><table>
     <thead><tr><th>Question</th><th>Décision</th><th>Pourquoi</th></tr></thead>
     <tbody>
       <tr><td>Quel framework ?</td><td><strong>Svelte 5 + TypeScript</strong>, avec Vite</td><td>React, Vue et Angular sont déjà pris. Svelte est le plus proche du HTML : l'attention reste sur la mécanique SOAP.</td></tr>
+      <tr><td>Une bibliothèque SOAP ?</td><td><strong>Non</strong> : <code>fetch</code> et <code>DOMParser</code></td><td>Les deux sont fournis par le navigateur. On voit tout ce qui circule, comme pour XML-RPC et JSON-RPC.</td></tr>
       <tr><td>CORS ou proxy ?</td><td><strong>le proxy de Vite</strong></td><td>Le backend n'a aucune configuration CORS : la pré-vérification <code>OPTIONS /ws</code> répond <strong>405</strong>. Et ce n'est pas notre backend : on ne le modifie pas (étape 6).</td></tr>
       <tr><td>URL dans <code>fetch</code></td><td><code>'/ws'</code>, relative</td><td>le navigateur parle à sa propre origine ; Vite relaie vers <code>:8083</code></td></tr>
-      <tr><td>Port du frontend</td><td><code>5175</code></td><td>5173 = React, 5174 = Vue, 4200 = Angular</td></tr>
-      <tr><td>Lire la réponse</td><td><code>DOMParser</code> + <code>getElementsByTagNameNS</code></td><td>du XML avec espaces de noms (étape 23)</td></tr>
-      <tr><td>Reconnaître une erreur</td><td>lire le corps <strong>même si</strong> le statut n'est pas 200</td><td>le <code>Fault</code> arrive avec un 500</td></tr>
+      <tr><td>Port du frontend</td><td><code>5175</code></td><td>5173 = React, 5174 = Vue, 4200 = Angular : les quatre clients peuvent tourner en même temps</td></tr>
     </tbody>
   </table></div>
 
-  <h3>Les fichiers que vous allez créer, d'ici l'étape 29</h3>
+  <h3>Les fichiers du client, à la fin du TP</h3>
 <!--SNIP lang="text" title="04-soap/frontend/"-->
 04-soap/frontend/
-├── index.html                        (généré) la page, avec <div id="app">
+├── index.html                        étape 24 : la page, avec <div id="app">
 ├── vite.config.ts                    étape 24 : port 5175 et proxy /ws
+├── package.json                      (généré) les dépendances et les scripts npm
 └── src/
     ├── main.ts                       (généré) monte App dans la page
-    ├── App.svelte                    étapes 27 à 29 : l'état de la page
+    ├── app.css                       étape 24 : le style de toute l'application
+    ├── App.svelte                    étapes 24, 27, 28, 29 : l'état de la page
     ├── types.ts                      étape 26 : Personne, NouvellePersonne
     ├── api/
     │   ├── soap.ts                   étape 25 : enveloppe, envoi, Fault
     │   └── personneService.ts        étape 26 : une fonction par opération
     └── lib/
-        ├── ListePersonnes.svelte     étape 27
-        ├── FormulairePersonne.svelte étape 28
-        └── Inspecteur.svelte         étape 29
+        ├── ListePersonnes.svelte     étape 27 : la liste
+        ├── FormulairePersonne.svelte étape 28 : ajouter et modifier
+        └── Inspecteur.svelte         étape 29 : les enveloppes échangées
 <!--/SNIP-->
   <p>C'est l'organisation des trois autres clients : un dossier <code>api/</code> qui parle au backend, et des composants qui ne voient que des objets <code>Personne</code> (étape 4 du cours).</p>
 
   <h3>1. Créer le projet</h3>
+  <p>Vérifiez d'abord Node.js : Vite 8 demande la version <strong>20.19</strong> ou plus récente.</p>
 <!--SNIP lang="powershell" title="Terminal, dans web-services-uasz"-->
+node -v
 cd 04-soap
 npm create vite@latest frontend -- --template svelte-ts
 cd frontend
 npm install
-npm run dev
 <!--/SNIP-->
   <ul>
-    <li><code>npm create vite</code> télécharge l'outil <strong>create-vite</strong> et copie le modèle <code>svelte-ts</code> dans un dossier <code>frontend</code>. Le <code>--</code> transmet la suite de la ligne à create-vite, pas à npm.</li>
-    <li>create-vite pose deux questions. <strong>« Add Vite DevTools? » → No</strong> : c'est un outil encore expérimental (version 0.8), qui ajoute trois dépendances et modifie <code>vite.config.ts</code> ; il ne sert pas pour ce TP, et le guide est écrit sans lui. <strong>« Install with npm and start now? » → No</strong> : vous lancez vous-même <code>npm install</code> puis <code>npm run dev</code>, pour voir ce que fait chaque commande.</li>
-    <li>Vite 8 demande Node.js <strong>20.19</strong> ou plus récent : vérifiez avec <code>node -v</code>.</li>
-    <li>Ouvrez l'adresse affichée par Vite et cliquez sur le compteur : votre projet Svelte tourne.</li>
+    <li><code>npm create vite@latest</code> télécharge l'outil <strong>create-vite</strong> et lui demande de créer le dossier <code>frontend</code> à partir du modèle <code>svelte-ts</code> (Svelte + TypeScript). Le <code>--</code> transmet la suite de la ligne à create-vite, et non à npm.</li>
+    <li><code>npm install</code> lit <code>package.json</code>, télécharge les dépendances dans <code>node_modules/</code> (Svelte, Vite, TypeScript, svelte-check) et écrit <code>package-lock.json</code>, qui fige les versions exactes. <strong>Aucune autre dépendance n'est nécessaire</strong> : SOAP se fait avec <code>fetch</code> et <code>DOMParser</code>, fournis par le navigateur.</li>
   </ul>
+  <p>create-vite pose deux questions :</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Question</th><th>Réponse</th><th>Pourquoi</th></tr></thead>
+    <tbody>
+      <tr><td><code>Add Vite DevTools?</code></td><td><strong>No</strong></td><td>un outil encore expérimental, qui ajoute trois dépendances et modifie <code>vite.config.ts</code>. Le guide est écrit sans lui.</td></tr>
+      <tr><td><code>Install with npm and start now?</code></td><td><strong>No</strong></td><td>vous lancez vous-même <code>npm install</code>, pour voir ce que fait chaque commande. On démarrera le serveur une fois le proxy écrit.</td></tr>
+    </tbody>
+  </table></div>
+  <div class="callout tip"><svg class="ico" aria-hidden="true"><use href="#i-bulb"/></svg><div>
+    <p class="lbl">Vous avez déjà créé le projet ?</p>
+    <p>Gardez-le et continuez à la partie 2. Les fichiers donnés ci-dessous remplacent entièrement ceux que vous avez déjà modifiés (<code>vite.config.ts</code>, <code>App.svelte</code>…).</p>
+  </div></div>
 
-  <h3>2. Comprendre le démarrage de la page</h3>
+  <h3>2. Ce que create-vite a généré</h3>
   <p>Lisez ces fichiers dans l'ordre où le navigateur les découvre :</p>
-  <ol class="steps-list">
-    <li><code>index.html</code> : une <code>&lt;div id="app"&gt;</code> vide, et <code>&lt;script type="module" src="/src/main.ts"&gt;</code>.</li>
-    <li><code>src/main.ts</code> : <code>mount(App, { target: document.getElementById('app')! })</code>. Svelte affiche le composant <code>App</code> dans la div (Svelte 5 a remplacé <code>new App()</code> par <code>mount</code>).</li>
-    <li><code>src/App.svelte</code> : un composant, c'est un <code>&lt;script&gt;</code> (la logique), du HTML, et un <code>&lt;style&gt;</code> qui ne s'applique qu'à ce composant.</li>
-    <li><code>src/lib/Counter.svelte</code> : <code>let count = $state(0)</code> est une <strong>rune</strong>. La variable devient réactive : quand elle change, l'affichage suit. Et <code>onclick={increment}</code> s'écrit sans deux-points en Svelte 5.</li>
-    <li><code>vite.config.ts</code> : branche le plugin Svelte, qui compile les fichiers <code>.svelte</code>.</li>
-  </ol>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Fichier</th><th>Rôle</th><th>Dans ce TP</th></tr></thead>
+    <tbody>
+      <tr><td><code>index.html</code></td><td>la page : une <code>&lt;div id="app"&gt;</code> vide et le script <code>/src/main.ts</code></td><td>remplacé (titre, langue)</td></tr>
+      <tr><td><code>src/main.ts</code></td><td>affiche le composant <code>App</code> dans la div</td><td>gardé tel quel</td></tr>
+      <tr><td><code>src/App.svelte</code></td><td>le composant racine</td><td>remplacé, puis complété aux étapes 27 à 29</td></tr>
+      <tr><td><code>src/lib/Counter.svelte</code>, <code>src/assets/</code></td><td>l'exemple du compteur et ses images</td><td>supprimés</td></tr>
+      <tr><td><code>src/app.css</code></td><td>le style global</td><td>remplacé</td></tr>
+      <tr><td><code>vite.config.ts</code></td><td>la configuration du serveur de développement</td><td>remplacé (port, proxy)</td></tr>
+      <tr><td><code>svelte.config.js</code>, <code>tsconfig*.json</code></td><td>la configuration de Svelte et de TypeScript</td><td>gardés tels quels</td></tr>
+      <tr><td><code>package.json</code></td><td>les dépendances et les scripts : <code>npm run dev</code>, <code>build</code>, <code>check</code></td><td>gardé tel quel</td></tr>
+    </tbody>
+  </table></div>
+  <p>Le seul fichier généré que l'on garde et qu'il faut comprendre :</p>
+<!--SNIP lang="ts" title="src/main.ts (généré, ne pas modifier)"-->
+import { mount } from 'svelte'
+import './app.css'
+import App from './App.svelte'
+
+const app = mount(App, {
+  target: document.getElementById('app')!,
+})
+
+export default app
+<!--/SNIP-->
+  <ul>
+    <li><code>import './app.css'</code> : le style global est chargé une fois, ici, pour toute l'application.</li>
+    <li><code>mount(App, { target })</code> : Svelte affiche le composant <code>App</code> dans la <code>&lt;div id="app"&gt;</code> de <code>index.html</code>. (Svelte 5 a remplacé l'ancien <code>new App()</code> par <code>mount</code>.)</li>
+    <li>Le <code>!</code> après <code>getElementById('app')</code> dit à TypeScript : « cet élément existe, je le garantis ».</li>
+  </ul>
   <div class="callout tip"><svg class="ico" aria-hidden="true"><use href="#i-bulb"/></svg><div>
     <p class="lbl">Idée clé : le navigateur ne voit jamais un fichier .svelte</p>
     <p>Vite le compile en JavaScript à la volée. En production, <code>npm run build</code> produit du HTML, du CSS et du JS ordinaires dans <code>dist/</code>. Pour les runes, faites les leçons <a href="https://svelte.dev/tutorial/svelte/welcome-to-svelte">Welcome</a> et <a href="https://svelte.dev/tutorial/svelte/state">State</a> du tutoriel officiel (10 minutes).</p>
   </div></div>
+  <p>Un fichier <code>.svelte</code> contient trois parties : un <code>&lt;script lang="ts"&gt;</code> (la logique, en TypeScript), du HTML enrichi, et éventuellement un <code>&lt;style&gt;</code>. Voici tout le Svelte 5 dont ce TP a besoin :</p>
   <div class="table-wrap"><table>
-    <thead><tr><th>Svelte 5</th><th>Rôle</th><th>Vous en aurez besoin</th></tr></thead>
+    <thead><tr><th>Svelte 5</th><th>Rôle</th><th>Où vous le verrez</th></tr></thead>
     <tbody>
-      <tr><td><code>let x = $state(valeur)</code></td><td>une variable réactive</td><td>la liste, le chargement, l'erreur (étape 27)</td></tr>
+      <tr><td><code>let x = $state(valeur)</code></td><td>une variable réactive : quand elle change, l'affichage suit</td><td>la liste, le chargement, l'erreur (étape 27)</td></tr>
       <tr><td><code>const n = $derived(expression)</code></td><td>une valeur calculée, toujours à jour</td><td>le nombre de personnes</td></tr>
       <tr><td><code>let { a, b } = $props()</code></td><td>les paramètres reçus par un composant</td><td>les composants de <code>lib/</code></td></tr>
       <tr><td><code>$effect(() =&gt; { … })</code></td><td>du code relancé quand ce qu'il lit change</td><td>remplir le formulaire (étape 28)</td></tr>
-      <tr><td><code>{#if}</code>, <code>{#each liste as p (p.id)}</code></td><td>afficher selon une condition, répéter</td><td>la liste</td></tr>
-      <tr><td><code>bind:value={…}</code>, <code>onclick={…}</code>, <code>onsubmit={…}</code></td><td>relier un champ, réagir à un événement</td><td>le formulaire</td></tr>
+      <tr><td><code>{expression}</code></td><td>afficher une valeur dans le HTML</td><td>partout</td></tr>
+      <tr><td><code>{#if}…{:else}…{/if}</code>, <code>{#each liste as p (p.id)}…{/each}</code></td><td>afficher selon une condition, répéter</td><td>la liste</td></tr>
+      <tr><td><code>bind:value={…}</code>, <code>onclick={…}</code>, <code>onsubmit={…}</code></td><td>relier un champ à une variable, réagir à un événement</td><td>le formulaire</td></tr>
     </tbody>
   </table></div>
 
-  <h3>3. Écrire le proxy</h3>
-  <p>Vous avez le modèle : la configuration du client Vue, que vous connaissez depuis l'étape 6.</p>
-<!--CODE path="02-json-rpc/frontend/vite.config.ts" lang="ts" title="Le modèle : 02-json-rpc/frontend/vite.config.ts"-->
-  <p>Écrivez votre <code>vite.config.ts</code> en gardant le plugin <code>svelte()</code> du fichier généré, et en changeant trois choses :</p>
+  <h3>3. <code>vite.config.ts</code> : le proxy</h3>
+  <p>Remplacez tout le contenu du fichier :</p>
+<!--SNIP lang="ts" title="vite.config.ts"-->
+import { svelte } from '@sveltejs/vite-plugin-svelte'
+import { defineConfig } from 'vite'
+
+// Le backend SOAP (Spring-WS, port 8083) n'a aucune configuration CORS :
+// la pré-vérification OPTIONS /ws répond 405, donc le navigateur bloque
+// tout appel direct depuis localhost:5175.
+// Solution : le proxy de Vite. Le navigateur appelle /ws sur sa propre
+// origine (localhost:5175), et c'est Vite qui relaie vers le port 8083.
+// Pour viser un autre backend sans modifier ce fichier :
+//   $env:SOAP_TARGET = "http://192.168.1.20:8083"; npm run dev
+const target = process.env.SOAP_TARGET ?? 'http://localhost:8083'
+
+export default defineConfig({
+  plugins: [svelte()],
+  server: {
+    port: 5175,
+    strictPort: true, // port pris : Vite s'arrête au lieu de passer sur 5176
+    proxy: { '/ws': { target, changeOrigin: true } },
+  },
+  preview: {
+    port: 4175,
+    proxy: { '/ws': { target, changeOrigin: true } },
+  },
+})
+<!--/SNIP-->
+  <ul>
+    <li>Le commentaire en tête explique <strong>pourquoi</strong> ce proxy existe. C'est la première chose qu'un camarade lira : gardez-le.</li>
+    <li><code>const target = process.env.SOAP_TARGET ?? 'http://localhost:8083'</code> : l'adresse du backend. <code>??</code> veut dire « sinon » : si la variable d'environnement <code>SOAP_TARGET</code> n'existe pas, on prend le port 8083. Elle sert à viser le backend d'un camarade sans modifier le fichier.</li>
+    <li><code>plugins: [svelte()]</code> : le plugin qui compile les fichiers <code>.svelte</code>. Il était déjà dans le fichier généré.</li>
+    <li><code>port: 5175</code> et <code>strictPort: true</code> : le frontend sera sur <code>http://localhost:5175</code>. Si ce port est déjà pris, Vite s'arrête avec un message, au lieu de passer en silence sur 5176.</li>
+    <li><code>proxy: { '/ws': { target, changeOrigin: true } }</code> : toute requête dont le chemin commence par <code>/ws</code> est relayée vers <code>target</code>. <code>changeOrigin</code> remplace l'en-tête <code>Host</code> par celui du backend, comme si la requête venait de Vite.</li>
+    <li><code>preview</code> : la même chose pour <code>npm run preview</code>, qui sert la version compilée (<code>dist/</code>) sur le port 4175.</li>
+  </ul>
   <div class="table-wrap"><table>
-    <thead><tr><th></th><th>JSON-RPC (Vue)</th><th>SOAP (votre client)</th></tr></thead>
+    <thead><tr><th></th><th>JSON-RPC (Vue, étape 17)</th><th>SOAP (ce client)</th></tr></thead>
     <tbody>
       <tr><td>Port du frontend</td><td><code>5174</code></td><td><code>5175</code></td></tr>
       <tr><td>Chemin relayé</td><td><code>/jsonrpc</code></td><td><code>/ws</code></td></tr>
       <tr><td>Cible</td><td><code>http://localhost:8082</code></td><td><code>http://localhost:8083</code></td></tr>
     </tbody>
   </table></div>
+
+  <h3>4. <code>index.html</code> : la page</h3>
+<!--SNIP lang="html" title="index.html"-->
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Annuaire SOAP · Svelte</title>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
+<!--/SNIP-->
+  <p>Deux changements par rapport au fichier généré : <code>lang="fr"</code> (le navigateur et les lecteurs d'écran savent que la page est en français) et un vrai <code>&lt;title&gt;</code>, celui de l'onglet. La <code>&lt;div id="app"&gt;</code> est l'endroit où <code>main.ts</code> affiche l'application ; <code>type="module"</code> permet les <code>import</code> dans le navigateur.</p>
+
+  <h3>5. <code>src/app.css</code> : le style de toute l'application</h3>
+  <p>Remplacez tout le contenu du fichier généré. C'est du CSS classique : rien de spécifique à SOAP ni à Svelte.</p>
+<!--SNIP lang="css" title="src/app.css"-->
+/* app.css : le style de toute l'application.
+   Importé une seule fois, dans main.ts ; il s'applique donc à tous les composants. */
+
+:root {
+  --fond: #f6f5fb;
+  --carte: #ffffff;
+  --texte: #1f1d2b;
+  --discret: #6b6880;
+  --bord: #e4e1ef;
+  --accent: #6d28d9;
+  --accent-clair: #ede9fe;
+  --vert: #047857;
+  --vert-clair: #d1fae5;
+  --rouge: #b91c1c;
+  --rouge-clair: #fee2e2;
+  --mono: ui-monospace, 'Cascadia Code', Consolas, monospace;
+
+  font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
+  color: var(--texte);
+  background: var(--fond);
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+#app {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 32px 20px 64px;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  line-height: 1.2;
+}
+h1 {
+  font-size: 2rem;
+}
+h2 {
+  font-size: 1.1rem;
+  margin-bottom: 14px;
+}
+h3 {
+  font-size: 0.8rem;
+  color: var(--discret);
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+code {
+  font-family: var(--mono);
+  font-size: 0.9em;
+  background: var(--accent-clair);
+  color: var(--accent);
+  padding: 1px 6px;
+  border-radius: 6px;
+}
+
+/* ---------- En-tête */
+.entete {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.surtitre {
+  margin: 0 0 4px;
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.discret {
+  color: var(--discret);
+  font-size: 0.9rem;
+}
+.compteur {
+  background: var(--accent);
+  color: white;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* ---------- La grille de cartes */
+.grille {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+.carte {
+  background: var(--carte);
+  border: 1px solid var(--bord);
+  border-radius: 14px;
+  padding: 20px;
+  min-width: 0;
+}
+.large {
+  grid-column: 1 / -1;
+}
+.titre-ligne {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.titre-ligne h2 {
+  margin: 0;
+}
+.vide {
+  color: var(--discret);
+  text-align: center;
+  padding: 18px 0;
+  margin: 0;
+}
+
+/* ---------- Boutons et champs */
+button {
+  font: inherit;
+  font-weight: 600;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: white;
+  padding: 8px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+button:hover {
+  filter: brightness(1.12);
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+button.secondaire {
+  background: white;
+  color: var(--accent);
+}
+button.danger {
+  background: white;
+  color: var(--rouge);
+  border-color: var(--rouge);
+}
+input {
+  font: inherit;
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--bord);
+  border-radius: 8px;
+  background: white;
+  color: var(--texte);
+}
+input:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+/* ---------- Formulaire et recherche */
+.formulaire {
+  display: grid;
+  gap: 10px;
+}
+.formulaire label {
+  display: grid;
+  gap: 4px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--discret);
+}
+.boutons {
+  display: flex;
+  gap: 8px;
+  margin-top: 6px;
+}
+.recherche {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.trouvee {
+  display: grid;
+  gap: 6px;
+  justify-items: start;
+  padding: 12px;
+  border-radius: 10px;
+  background: var(--accent-clair);
+}
+
+/* ---------- La liste des personnes */
+.liste {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+.personne {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 14px;
+  border: 1px solid var(--bord);
+  border-radius: 10px;
+}
+.personne .id {
+  font-family: var(--mono);
+  color: var(--accent);
+  font-weight: 700;
+  min-width: 3ch;
+}
+.personne .infos {
+  flex: 1;
+  display: grid;
+  gap: 2px;
+}
+.personne .infos span {
+  color: var(--discret);
+  font-size: 0.9rem;
+}
+.personne .actions {
+  display: flex;
+  gap: 6px;
+}
+
+/* ---------- Messages : erreur (rouge) et succès (vert) */
+.alerte {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+}
+.alerte ul {
+  margin: 8px 0 0;
+  padding-left: 18px;
+}
+.alerte code {
+  background: white;
+  color: inherit;
+}
+.alerte.erreur {
+  background: var(--rouge-clair);
+  color: var(--rouge);
+  border: 1px solid #fecaca;
+}
+.alerte.succes {
+  background: var(--vert-clair);
+  color: var(--vert);
+  border: 1px solid #a7f3d0;
+}
+
+/* ---------- Inspecteur */
+.badge {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+.badge.ok {
+  background: var(--vert-clair);
+  color: var(--vert);
+}
+.badge.ko {
+  background: var(--rouge-clair);
+  color: var(--rouge);
+}
+.echange {
+  border: 1px solid var(--bord);
+  border-radius: 10px;
+  margin-bottom: 10px;
+}
+.echange summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  cursor: pointer;
+}
+.deux-colonnes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  padding: 0 14px 14px;
+}
+.deux-colonnes > div {
+  min-width: 0; /* sinon un long <pre> élargirait la colonne */
+}
+pre {
+  margin: 0;
+  padding: 12px;
+  background: #1e1b2e;
+  color: #e9e5ff;
+  border-radius: 8px;
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  line-height: 1.5;
+  overflow-x: auto;
+}
+
+/* ---------- Petits écrans : une seule colonne */
+@media (max-width: 760px) {
+  .grille,
+  .deux-colonnes {
+    grid-template-columns: 1fr;
+  }
+  .entete {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+<!--/SNIP-->
   <ul>
-    <li>Ajoutez <code>strictPort: true</code> : si le port 5175 est déjà pris, Vite s'arrête au lieu de passer en silence sur 5176.</li>
-    <li>Écrivez en tête du fichier un commentaire qui explique, avec vos mots, <strong>pourquoi</strong> ce proxy existe. C'est ce qu'il y a dans les autres TP.</li>
-    <li>La documentation de l'option : <a href="https://vite.dev/config/server-options#server-proxy">server.proxy</a>. Après la modification, relancez <code>npm run dev</code> si Vite ne redémarre pas de lui-même.</li>
+    <li><code>:root { --accent: #6d28d9; … }</code> : des <strong>variables CSS</strong>. Les couleurs sont définies une fois, puis utilisées partout avec <code>var(--accent)</code>. Changez <code>--accent</code> et toute l'application change de couleur.</li>
+    <li>Les classes (<code>.carte</code>, <code>.grille</code>, <code>.alerte</code>, <code>.badge</code>, <code>.personne</code>…) seront utilisées par les composants des étapes 27 à 29. Comme <code>app.css</code> est importé dans <code>main.ts</code>, elles sont disponibles dans tous les composants.</li>
+    <li><code>@media (max-width: 760px)</code> : sur un petit écran, les cartes passent sur une seule colonne.</li>
   </ul>
 
-  <h3>4. Vérifier, sans écrire de client</h3>
+  <h3>6. Faire le ménage, puis un premier <code>App.svelte</code></h3>
+<!--SNIP lang="powershell" title="Terminal, dans 04-soap/frontend"-->
+Remove-Item src\lib\Counter.svelte
+Remove-Item -Recurse src\assets
+<!--/SNIP-->
+  <p>Puis remplacez tout le contenu de <code>App.svelte</code> :</p>
+<!--SNIP lang="svelte" title="src/App.svelte (version de l'étape 24)"-->
+<script lang="ts">
+  // Pour l'instant, un simple titre : on vérifie que le projet et le style marchent.
+  const titre = 'Annuaire SOAP'
+</script>
+
+<header class="entete">
+  <div>
+    <p class="surtitre">TP 4 · SOAP · Spring-WS</p>
+    <h1>{titre}</h1>
+    <p class="discret">Le projet Svelte tourne. Prochaine étape : parler SOAP.</p>
+  </div>
+</header>
+<!--/SNIP-->
+  <ul>
+    <li><code>&lt;script lang="ts"&gt;</code> : le <code>lang="ts"</code> permet d'écrire du TypeScript dans le composant. Le modèle généré l'avait oublié.</li>
+    <li><code>{titre}</code> : les accolades affichent la valeur d'une variable du script dans le HTML.</li>
+    <li><code>class="entete"</code>, <code>class="surtitre"</code> : des classes définies dans <code>app.css</code>.</li>
+  </ul>
+
+  <h3>7. Lancer et vérifier, sans écrire de client</h3>
+<!--SNIP lang="powershell" title="Terminal, dans 04-soap/frontend (le backend tourne dans IntelliJ)"-->
+npm run dev
+<!--/SNIP-->
   <ol class="steps-list">
-    <li>Ouvrez <code>http://localhost:5175/ws/personnes.wsdl</code> : le WSDL s'affiche, alors que vous êtes sur le port de Vite.</li>
-    <li>Ouvrez la console (<kbd>F12</kbd>) sur <code>localhost:5175</code> et écrivez vous-même un <code>fetch</code> en <code>POST</code> vers <code>'/ws'</code>, avec l'en-tête <code>Content-Type</code> et votre enveloppe <code>listerPersonnesRequest</code> de l'étape 23. Affichez <code>await reponse.text()</code>.</li>
-    <li>Refaites exactement le même appel vers <code>'http://localhost:8083/ws'</code>, et comparez avec le message ci-dessous.</li>
-    <li>Arrêtez le backend dans IntelliJ et rechargez le WSDL : regardez ce que Vite écrit dans son terminal. Relancez le backend.</li>
+    <li>Ouvrez <code>http://localhost:5175</code> : le titre « Annuaire SOAP » s'affiche, avec le style violet.</li>
+    <li>Ouvrez <code>http://localhost:5175/ws/personnes.wsdl</code> : le WSDL s'affiche, alors que vous êtes sur le port de Vite. Le proxy marche.</li>
+    <li>Sur <code>localhost:5175</code>, ouvrez la console (<kbd>F12</kbd> → <strong>Console</strong>) et collez ce code. La première fois, Chrome refuse le collage : tapez la phrase qu'il demande (<code>allow pasting</code>), puis recollez.</li>
+  </ol>
+<!--SNIP lang="ts" title="Console du navigateur, sur localhost:5175 : un appel SOAP à la main"-->
+const r = await fetch('/ws', {
+  method: 'POST',
+  headers: { 'Content-Type': 'text/xml; charset=utf-8' },
+  body: `<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:p="http://uasz.sn/personnes">
+           <soapenv:Body><p:listerPersonnesRequest/></soapenv:Body>
+         </soapenv:Envelope>`,
+})
+r.status          // 200
+await r.text()    // '<SOAP-ENV:Envelope …><ns2:listerPersonnesResponse …/>…'
+<!--/SNIP-->
+  <ol class="steps-list" style="counter-reset: s 3">
+    <li>Refaites le même appel en remplaçant <code>'/ws'</code> par <code>'http://localhost:8083/ws'</code>. Le navigateur le bloque, avec le message ci-dessous : c'est le mur CORS de l'étape 5.</li>
+    <li>Arrêtez le backend dans IntelliJ et rechargez le WSDL : Vite écrit <code>http proxy error: /ws…</code> (<code>ECONNREFUSED</code>) dans son terminal, et le navigateur reçoit un <strong>502 Bad Gateway</strong>. Relancez le backend.</li>
   </ol>
 <!--SNIP lang="log" title="Console du navigateur : l'appel direct, bloqué"-->
 Access to fetch at 'http://localhost:8083/ws' from origin 'http://localhost:5175' has been blocked
 by CORS policy: Response to preflight request doesn't pass access control check:
 No 'Access-Control-Allow-Origin' header is present on the requested resource.
 <!--/SNIP-->
-  <div class="quiz">
-    <details><summary>Indice : la forme du fetch de la console</summary><p><code>await fetch('/ws', { method: 'POST', headers: { 'Content-Type': 'text/xml; charset=utf-8' }, body: `…votre enveloppe…` })</code>. Les accents graves (<code>`…`</code>) permettent d'écrire une chaîne sur plusieurs lignes.</p></details>
-  </div>
-
-  <h3>5. Faire le ménage</h3>
-  <ul>
-    <li>Remplacez le contenu de <code>App.svelte</code> par un simple titre « Annuaire SOAP », et ajoutez <code>lang="ts"</code> à sa balise <code>&lt;script&gt;</code> (le modèle l'a oublié).</li>
-    <li>Supprimez <code>src/lib/Counter.svelte</code> et les images de <code>src/assets/</code> que vous n'utilisez plus.</li>
-    <li>Dans <code>index.html</code> : <code>&lt;html lang="fr"&gt;</code> et un vrai <code>&lt;title&gt;</code>.</li>
-  </ul>
+  <div class="callout warn"><svg class="ico" aria-hidden="true"><use href="#i-alert"/></svg><div>
+    <p class="lbl">Après une modification de vite.config.ts</p>
+    <p>Si le proxy ne répond pas, arrêtez <code>npm run dev</code> (<kbd>Ctrl</kbd> + <kbd>C</kbd>) et relancez-le : Vite recharge le code de l'application à chaud, mais pas toujours sa propre configuration.</p>
+  </div></div>
 
   <h3>Testez-vous</h3>
   <div class="quiz">
-    <details><summary>Quand vous ouvrez <code>localhost:5175/ws/personnes.wsdl</code>, qui répond : Vite ou Spring ?</summary><p>Les deux : Vite reçoit la requête, voit que le chemin commence par <code>/ws</code> et la relaie à Spring sur le port 8083, puis renvoie la réponse au navigateur. Preuve : backend arrêté, Vite écrit <code>http proxy error: /ws…</code> (<code>ECONNREFUSED</code>) et le navigateur reçoit un <strong>502 Bad Gateway</strong>.</p></details>
+    <details><summary>Quand vous ouvrez <code>localhost:5175/ws/personnes.wsdl</code>, qui répond : Vite ou Spring ?</summary><p>Les deux : Vite reçoit la requête, voit que le chemin commence par <code>/ws</code> et la relaie à Spring sur le port 8083, puis renvoie la réponse au navigateur. Preuve : backend arrêté, Vite écrit <code>http proxy error</code> et le navigateur reçoit un 502.</p></details>
     <details><summary>Les deux <code>fetch</code> arrivent au même serveur Java. Pourquoi l'un passe et l'autre est bloqué ?</summary><p>CORS est appliqué par le <strong>navigateur</strong>, selon l'origine. <code>'/ws'</code> reste sur l'origine <code>localhost:5175</code> : pas de CORS. <code>http://localhost:8083</code> est une autre origine : le navigateur demande la permission (<code>OPTIONS</code>), le serveur répond 405, l'appel est bloqué.</p></details>
     <details><summary>Le proxy n'existe que pendant <code>npm run dev</code>. Et en production ?</summary><p>On sert le site et l'API sous le même domaine (Nginx, ou Spring qui sert le dossier <code>dist/</code>), ou bien on ajoute au backend un filtre CORS limité au vrai domaine (étape 6).</p></details>
   </div>
   <div class="checkpoint"><p class="cp-t"><svg class="ico" aria-hidden="true"><use href="#i-flag"/></svg>Point de contrôle</p>
-    <p><code>http://localhost:5175</code> affiche « Annuaire SOAP ». Le WSDL s'ouvre sur le port 5175. Dans la console, votre <code>fetch('/ws', …)</code> renvoie une enveloppe <code>listerPersonnesResponse</code>, et l'appel direct vers <code>:8083</code> est bloqué par CORS.</p>
+    <p><code>http://localhost:5175</code> affiche « Annuaire SOAP ». Le WSDL s'ouvre sur le port 5175. Dans la console, le <code>fetch('/ws', …)</code> répond 200 avec une enveloppe <code>listerPersonnesResponse</code>, et l'appel direct vers <code>:8083</code> est bloqué par CORS.</p>
   </div>
 </section>
 
 <!-- ------------------------------------------------------------------ 25 -->
-<section class="step" data-step="25" data-part="soap" data-title="soap.ts : parler SOAP" data-min="45" hidden>
-  <p class="eyebrow">Étape 25 <span class="pill">45 min</span> <span class="pill yellow">c'est vous qui codez</span> <span class="pill tag-violet">TP 4 · SOAP</span></p>
+<section class="step" data-step="25" data-part="soap" data-title="soap.ts : parler SOAP" data-min="40" hidden>
+  <p class="eyebrow">Étape 25 <span class="pill">40 min</span> <span class="pill yellow">code complet</span> <span class="pill tag-violet">TP 4 · SOAP</span></p>
   <h2><code>soap.ts</code> : le seul fichier qui parle SOAP</h2>
-  <p>Ce fichier est l'équivalent de <code>xmlrpc.ts</code> (React) et de <code>jsonrpc.ts</code> (Vue). Il fait trois choses : <strong>emballer</strong> un contenu dans une enveloppe, l'<strong>envoyer</strong>, puis <strong>interpréter</strong> la réponse. Le reste de l'application ne verra jamais une balise XML. Ce fichier n'importe rien de Svelte : il marcherait tel quel avec React ou Vue.</p>
+  <p>Ce fichier est l'équivalent de <code>xmlrpc.ts</code> (React) et de <code>jsonrpc.ts</code> (Vue). Il fait trois choses : <strong>emballer</strong> un contenu dans une enveloppe, l'<strong>envoyer</strong>, puis <strong>interpréter</strong> la réponse. Le reste de l'application ne verra jamais une enveloppe. Il n'importe rien de Svelte : il marcherait tel quel avec React ou Vue.</p>
+<!--SNIP lang="powershell" title="Terminal, dans 04-soap/frontend : créer le dossier api"-->
+mkdir src\api
+<!--/SNIP-->
+<!--SNIP lang="ts" title="src/api/soap.ts"-->
+// soap.ts : le SEUL fichier de l'application qui connaît SOAP.
+// Il fait trois choses : emballer un contenu dans une enveloppe,
+// l'envoyer avec fetch, puis interpréter la réponse.
+// Il n'importe rien de Svelte : il marcherait tel quel avec React ou Vue.
 
-  <h3>Le contrat du fichier</h3>
-  <p>Voici la forme à respecter. Les corps des fonctions sont à vous : tant qu'ils sont vides, TypeScript signale qu'une valeur manque, c'est normal.</p>
-<!--SNIP lang="ts" title="src/api/soap.ts : le squelette à compléter"-->
-// Les deux espaces de noms : celui de SOAP 1.1, et celui du XSD du backend
-export const SOAP_NS = 'http://schemas.xmlsoap.org/soap/envelope/'
-export const PERS_NS = 'http://uasz.sn/personnes'
-const URL_SOAP = '/ws' // le proxy de Vite (étape 24) : la seule ligne qui contient l'URL
+// Les deux espaces de noms (namespaces) utilisés dans les messages
+export const SOAP_NS = 'http://schemas.xmlsoap.org/soap/envelope/' // celui de SOAP 1.1
+export const PERS_NS = 'http://uasz.sn/personnes' // celui de personnes.xsd
+
+// Adresse RELATIVE : le navigateur l'envoie à sa propre origine (localhost:5175),
+// puis le proxy de Vite la relaie au port 8083 (voir vite.config.ts).
+// C'est la seule ligne de l'application qui contient l'adresse du service.
+const URL_SOAP = '/ws'
+
+// ------------------------------------------------------------ 1. Les erreurs
 
 /** Une erreur venue du service : message lisible, détails éventuels, statut HTTP. */
 export class ErreurSoap extends Error {
-  details: string[]
-  statut: number | null
+  details: string[] // les règles XSD non respectées (« Validation error »), sinon vide
+  statut: number | null // le statut HTTP ; null si aucune réponse n'est arrivée
+
   constructor(message: string, details: string[] = [], statut: number | null = null) {
     super(message)
     this.name = 'ErreurSoap'
@@ -1535,92 +2204,242 @@ export class ErreurSoap extends Error {
   }
 }
 
-/** Remplace les caractères spéciaux du XML, pour qu'un texte saisi ne casse pas l'enveloppe. */
+// ------------------------------------------------------------ 2. Les abonnés (pour l'inspecteur)
+
+/** Un aller-retour avec le serveur, tel qu'il s'est réellement passé. */
+export interface Echange {
+  requete: string // l'enveloppe envoyée
+  reponse: string // le texte reçu ('' si rien n'est revenu)
+  statut: number | null // null : la requête n'est jamais arrivée
+  duree: number // en millisecondes
+}
+
+const abonnes: ((e: Echange) => void)[] = []
+
+/** S'abonner aux échanges, comme avec addEventListener. Renvoie la fonction qui désabonne. */
+export function surEchange(abonne: (e: Echange) => void): () => void {
+  abonnes.push(abonne)
+  return () => {
+    const i = abonnes.indexOf(abonne)
+    if (i >= 0) abonnes.splice(i, 1)
+  }
+}
+
+function prevenir(e: Echange) {
+  for (const abonne of abonnes) abonne(e)
+}
+
+// ------------------------------------------------------------ 3. Emballer
+
+/** Remplace les caractères spéciaux du XML : un texte saisi ne doit jamais casser l'enveloppe. */
 export function echapper(texte: string): string {
-  // À vous
+  return texte
+    .replaceAll('&', '&amp;') // en premier ! sinon on ré-échapperait les & ajoutés ensuite
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
 }
 
-/** Entoure le contenu du Body, écrit avec le préfixe p:, d'une enveloppe SOAP 1.1. */
+/** Entoure le contenu du Body (écrit avec le préfixe p:) d'une enveloppe SOAP 1.1. */
 export function enveloppe(contenu: string): string {
-  // À vous
+  return (
+    `<soapenv:Envelope xmlns:soapenv="${SOAP_NS}" xmlns:p="${PERS_NS}">` +
+    `<soapenv:Header/>` +
+    `<soapenv:Body>${contenu}</soapenv:Body>` +
+    `</soapenv:Envelope>`
+  )
 }
 
-/** Envoie l'enveloppe ; renvoie le premier élément du Body (…Response), ou lance une ErreurSoap. */
+// ------------------------------------------------------------ 4. Envoyer, puis interpréter
+
+/**
+ * Envoie le contenu dans une enveloppe SOAP.
+ * Renvoie le premier élément du Body (la « ...Response »), ou lance une ErreurSoap.
+ */
 export async function appelerSoap(contenu: string): Promise<Element> {
-  // 1. envoyer : POST, Content-Type text/xml; charset=utf-8, corps = enveloppe(contenu)
-  // 2. lire le texte de la réponse, quel que soit le statut
-  // 3. corps vide ou illisible : ErreurSoap avec le statut HTTP
-  // 4. un Fault dans le Body : ErreurSoap(faultstring, détails, statut)
-  // 5. sinon : le premier élément enfant du Body
+  const requete = enveloppe(contenu)
+  const debut = performance.now()
+
+  // a. Envoyer. fetch ne lève une exception QUE si aucune réponse n'arrive
+  //    (Vite arrêté, réseau coupé). Un statut 500 est une réponse comme une autre.
+  let reponse: Response
+  try {
+    reponse = await fetch(URL_SOAP, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/xml; charset=utf-8' },
+      body: requete,
+    })
+  } catch {
+    prevenir({ requete, reponse: '', statut: null, duree: performance.now() - debut })
+    throw new ErreurSoap('Serveur injoignable : le serveur de Vite (npm run dev) tourne-t-il ?')
+  }
+
+  // b. Lire le corps AVANT de juger le statut : un Fault arrive avec un 500,
+  //    et son message utile est dans le corps.
+  const texte = await reponse.text()
+  const statut = reponse.status
+  prevenir({ requete, reponse: texte, statut, duree: performance.now() - debut })
+
+  // c. Corps vide : 502 (le proxy n'a pas joint le backend), 404 (opération
+  //    inconnue), 400 (XML invalide)... Rien à lire : on explique avec le statut.
+  if (!texte) {
+    throw new ErreurSoap(messageSansCorps(statut), [], statut)
+  }
+
+  // d. Le texte devient un document XML. Piège : DOMParser ne lève pas d'exception
+  //    sur un texte invalide, il renvoie un document qui contient <parsererror>.
+  const doc = new DOMParser().parseFromString(texte, 'text/xml')
+  if (doc.getElementsByTagName('parsererror').length > 0) {
+    throw new ErreurSoap("Réponse illisible : ce n'est pas du XML", [], statut)
+  }
+
+  // e. Un Fault ? Piège : faultstring n'a PAS d'espace de noms en SOAP 1.1,
+  //    on le cherche donc avec getElementsByTagName (sans NS).
+  const fault = doc.getElementsByTagNameNS(SOAP_NS, 'Fault')[0]
+  if (fault) {
+    const message = fault.getElementsByTagName('faultstring')[0]?.textContent ?? 'Erreur SOAP'
+    // Les détails d'une erreur de validation : des <spring-ws:ValidationError>.
+    // '*' veut dire « dans n'importe quel espace de noms ».
+    const details = Array.from(
+      fault.getElementsByTagNameNS('*', 'ValidationError'),
+      (el) => el.textContent ?? '',
+    )
+    throw new ErreurSoap(message, details, statut)
+  }
+
+  // f. Succès : le premier élément du Body, par exemple <ns2:listerPersonnesResponse>.
+  const resultat = doc.getElementsByTagNameNS(SOAP_NS, 'Body')[0]?.firstElementChild
+  if (!resultat) {
+    throw new ErreurSoap('Réponse sans contenu', [], statut)
+  }
+  return resultat
+}
+
+/** Un message compréhensible pour une réponse sans corps (le statut s'affiche à côté). */
+function messageSansCorps(statut: number): string {
+  switch (statut) {
+    case 502:
+    case 504:
+      return 'Backend injoignable : Spring tourne-t-il sur le port 8083 ?'
+    case 404:
+      return "Opération inconnue : vérifiez l'espace de noms et le nom de l'élément"
+    case 400:
+      return 'XML refusé par le serveur : une valeur a-t-elle été échappée ?'
+    default:
+      return 'Réponse vide'
+  }
 }
 <!--/SNIP-->
 
-  <h3>1. Échapper le texte</h3>
-  <p>Un utilisateur tape l'adresse <code>Ndiaye &amp; Fils</code>. Collée telle quelle dans l'enveloppe, elle produit un XML invalide : le serveur répond <strong>400</strong> avec un corps vide (vous l'avez vu à l'étape 23). Toute valeur saisie doit donc passer par <code>echapper()</code> avant d'entrer dans le XML.</p>
+  <h3>Le fichier, partie par partie</h3>
+  <p><strong>Les constantes.</strong> <code>SOAP_NS</code> est l'espace de noms de SOAP 1.1 (celui de <code>Envelope</code>, <code>Body</code>, <code>Fault</code>) ; <code>PERS_NS</code> est celui du XSD (celui de <code>personne</code>, <code>id</code>, <code>nom</code>…). <code>URL_SOAP</code> est relative : c'est elle qui passe par le proxy de l'étape 24. Si l'adresse change un jour, il n'y a qu'une ligne à modifier.</p>
+
+  <p><strong>1. Les erreurs.</strong> <code>class ErreurSoap extends Error</code> : une erreur « maison », qui garde tout ce que l'interface voudra afficher. <code>message</code> (hérité de <code>Error</code>) contient le texte lisible ; <code>details</code>, les règles XSD violées ; <code>statut</code>, le statut HTTP (ou <code>null</code> si rien n'est revenu). Grâce à la classe, le reste du code peut écrire <code>e instanceof ErreurSoap</code> pour savoir que l'erreur vient du service.</p>
+
+  <p><strong>2. Les abonnés.</strong> Une liste de fonctions à prévenir après chaque échange, comme <code>addEventListener</code>. <code>surEchange(f)</code> ajoute <code>f</code> à la liste et renvoie une fonction qui l'en retire. Elle servira à l'inspecteur de l'étape 29 : pour l'instant, personne ne s'abonne, et <code>prevenir()</code> ne fait rien.</p>
+
+  <p><strong>3. Emballer.</strong> <code>echapper()</code> protège l'enveloppe. Un utilisateur tape l'adresse <code>Ndiaye &amp; Fils</code> : collée telle quelle, elle produit un XML invalide, et le serveur répond <strong>400</strong> avec un corps vide (étape 23).</p>
   <div class="table-wrap"><table>
     <thead><tr><th>Caractère</th><th>Devient</th><th>Pourquoi</th></tr></thead>
     <tbody>
-      <tr><td><code>&amp;</code></td><td><code>&amp;amp;</code></td><td>il commence une entité</td></tr>
+      <tr><td><code>&amp;</code></td><td><code>&amp;amp;</code></td><td>il commence une entité ; <strong>remplacé en premier</strong>, sinon le <code>&amp;</code> de <code>&amp;lt;</code> serait lui-même remplacé</td></tr>
       <tr><td><code>&lt;</code></td><td><code>&amp;lt;</code></td><td>il commence une balise</td></tr>
       <tr><td><code>&gt;</code></td><td><code>&amp;gt;</code></td><td>par prudence et par symétrie</td></tr>
     </tbody>
   </table></div>
-  <p>C'est le même problème, et la même solution, que l'injection SQL : une donnée ne doit jamais pouvoir être lue comme du code.</p>
+  <p>C'est le même problème, et la même solution, que l'injection SQL : une donnée ne doit jamais pouvoir être lue comme du code. <code>enveloppe()</code> entoure le contenu d'une enveloppe qui déclare les deux espaces de noms ; le reste du code peut donc écrire simplement <code>&lt;p:listerPersonnesRequest/&gt;</code>. Les accents graves (<code>`…`</code>) sont des <em>gabarits</em> : <code>${SOAP_NS}</code> y insère la valeur de la constante.</p>
 
-  <h3>2. Construire l'enveloppe</h3>
-  <p>Elle doit déclarer les deux espaces de noms : <code>soapenv</code> pour l'enveloppe, et <code>p</code> pour le contenu. Ainsi, le reste du code écrit seulement <code>&lt;p:listerPersonnesRequest/&gt;</code>. Le <code>&lt;soapenv:Header/&gt;</code> vide est facultatif.</p>
-
-  <h3>3. Envoyer, puis interpréter la réponse</h3>
-  <p>Toute la difficulté est là : <code>fetch</code> ne lève une exception que si la requête n'a pas pu partir. Un 500 est une réponse comme une autre. C'est vous qui décidez, avec ce tableau :</p>
+  <p><strong>4. Envoyer, puis interpréter.</strong> Toute la difficulté est là : <code>fetch</code> ne lève une exception que si la requête n'a pas pu partir. Un 500 est une réponse comme une autre. Suivez les lettres du code :</p>
+  <ul>
+    <li><strong>a.</strong> Le <code>try { … } catch</code> entoure <strong>seulement</strong> le <code>fetch</code>. S'il échoue, aucune réponse n'existe : on prévient les abonnés (statut <code>null</code>) et on lance « Serveur injoignable ». <code>performance.now()</code> donne l'heure en millisecondes, pour mesurer la durée.</li>
+    <li><strong>b.</strong> On lit le corps <strong>avant</strong> de juger le statut, et on prévient les abonnés avec la requête, la réponse, le statut et la durée.</li>
+    <li><strong>c.</strong> Corps vide : rien à lire, on explique avec le statut (<code>messageSansCorps</code>, en bas du fichier).</li>
+    <li><strong>d.</strong> <code>new DOMParser().parseFromString(texte, 'text/xml')</code> transforme le texte en arbre XML, comme le navigateur le fait pour une page HTML.</li>
+    <li><strong>e.</strong> On cherche un <code>Fault</code>. S'il y en a un, on récupère <code>faultstring</code> et les détails de validation, et on lance une <code>ErreurSoap</code>. <code>?.</code> et <code>??</code> évitent une erreur si un élément manque : <code>a?.b ?? 'défaut'</code> se lit « <code>a.b</code> si <code>a</code> existe, sinon <code>'défaut'</code> ».</li>
+    <li><strong>f.</strong> Sinon, c'est un succès : on renvoie le premier élément du <code>Body</code>, par exemple <code>&lt;ns2:listerPersonnesResponse&gt;</code>. <code>personneService.ts</code> (étape 26) y lira les données.</li>
+  </ul>
   <div class="table-wrap"><table>
     <thead><tr><th>Ce qui arrive</th><th>Statut</th><th>Corps</th><th>Ce que fait <code>appelerSoap</code></th></tr></thead>
     <tbody>
-      <tr><td>succès</td><td>200</td><td>enveloppe avec <code>…Response</code></td><td>renvoie cet élément</td></tr>
-      <tr><td>erreur métier ou validation</td><td>500</td><td>enveloppe avec <code>Fault</code></td><td>lance <code>ErreurSoap(faultstring, détails)</code></td></tr>
-      <tr><td>opération inconnue, XML cassé</td><td>404, 400</td><td>vide</td><td>lance <code>ErreurSoap</code> avec le statut</td></tr>
-      <tr><td>backend arrêté (le proxy n'a personne à qui parler)</td><td>502</td><td>vide</td><td>idem ; un message clair : « le backend est-il lancé ? »</td></tr>
-      <tr><td>Vite arrêté, pas de réseau</td><td>aucun</td><td>aucun</td><td><code>fetch</code> lève une exception : <code>ErreurSoap('Serveur injoignable')</code></td></tr>
+      <tr><td>succès</td><td>200</td><td>enveloppe avec <code>…Response</code></td><td>renvoie cet élément (f)</td></tr>
+      <tr><td>erreur métier ou validation</td><td>500</td><td>enveloppe avec <code>Fault</code></td><td><code>ErreurSoap(faultstring, détails, 500)</code> (e)</td></tr>
+      <tr><td>opération inconnue</td><td>404</td><td>vide</td><td>« Opération inconnue… » (c)</td></tr>
+      <tr><td>XML cassé (<code>&amp;</code> non échappé)</td><td>400</td><td>vide</td><td>« XML refusé par le serveur… » (c)</td></tr>
+      <tr><td>backend arrêté : le proxy n'a personne à qui parler</td><td>502</td><td>vide</td><td>« Backend injoignable… » (c)</td></tr>
+      <tr><td>Vite arrêté, pas de réseau</td><td>aucun</td><td>aucun</td><td>« Serveur injoignable… », statut <code>null</code> (a)</td></tr>
     </tbody>
   </table></div>
   <div class="callout warn"><svg class="ico" aria-hidden="true"><use href="#i-alert"/></svg><div>
     <p class="lbl">Trois pièges, vérifiés sur le vrai serveur</p>
-    <p><strong>1.</strong> <code>faultcode</code> et <code>faultstring</code> n'ont <strong>pas</strong> d'espace de noms en SOAP 1.1 : <code>getElementsByTagNameNS(SOAP_NS, 'faultstring')</code> ne trouve rien ; il faut <code>getElementsByTagName('faultstring')</code>. <strong>2.</strong> <code>DOMParser</code> ne lève pas d'exception sur un corps vide ou invalide : il renvoie un document qui contient un élément <code>parsererror</code>. <strong>3.</strong> Un <code>if (!reponse.ok) throw …</code> placé avant la lecture du corps fait perdre le message du <code>Fault</code>.</p>
+    <p><strong>1.</strong> <code>faultcode</code> et <code>faultstring</code> n'ont <strong>pas</strong> d'espace de noms en SOAP 1.1 : <code>getElementsByTagNameNS(SOAP_NS, 'faultstring')</code> ne trouverait rien ; d'où <code>getElementsByTagName('faultstring')</code>. <strong>2.</strong> <code>DOMParser</code> ne lève pas d'exception sur un texte invalide : il renvoie un document qui contient un élément <code>parsererror</code> ; d'où le test (d). <strong>3.</strong> Un <code>if (!reponse.ok) throw …</code> placé avant la lecture du corps ferait perdre le message du <code>Fault</code> ; d'où l'ordre (b) puis (e).</p>
   </div></div>
 
-  <h3>Les indices, un par un</h3>
-  <div class="quiz">
-    <details><summary>Indice 1 : échapper, et l'ordre des remplacements</summary><p><code>texte.replaceAll('&amp;', '&amp;amp;')</code>, puis <code>&lt;</code> et <code>&gt;</code>. Le <code>&amp;</code> en <strong>premier</strong> : sinon le <code>&amp;</code> de <code>&amp;lt;</code> serait lui-même remplacé, et vous obtiendriez <code>&amp;amp;lt;</code>.</p></details>
-    <details><summary>Indice 2 : transformer le texte en document XML</summary><p><code>const doc = new DOMParser().parseFromString(texte, 'text/xml')</code>. Illisible si <code>!texte</code> ou si <code>doc.getElementsByTagName('parsererror').length &gt; 0</code>.</p></details>
-    <details><summary>Indice 3 : trouver le Fault et ses détails</summary><p><code>doc.getElementsByTagNameNS(SOAP_NS, 'Fault')[0]</code> (le <code>Fault</code>, lui, est dans l'espace de noms SOAP). Les détails de validation sont des éléments <code>ValidationError</code> d'un autre espace de noms : <code>fault.getElementsByTagNameNS('*', 'ValidationError')</code>, où <code>'*'</code> veut dire « n'importe quel espace de noms ». <code>Array.from(liste, e =&gt; e.textContent ?? '')</code> en fait un tableau de textes.</p></details>
-    <details><summary>Indice 4 : le résultat</summary><p><code>doc.getElementsByTagNameNS(SOAP_NS, 'Body')[0]?.firstElementChild</code>. Sans cet élément, lancez une <code>ErreurSoap('Réponse sans contenu')</code>.</p></details>
-    <details><summary>Indice 5 : distinguer « injoignable » et « erreur du service »</summary><p>Entourez <strong>seulement</strong> le <code>fetch</code> d'un <code>try { … } catch { … }</code> : s'il échoue, la requête n'est jamais arrivée. Tout le reste se décide avec le statut et le corps.</p></details>
-  </div>
-
   <h3>Tester depuis la console, sans interface</h3>
-  <p>Vite sert vos fichiers TypeScript au navigateur : depuis la console de <code>localhost:5175</code>, on peut les importer et appeler leurs fonctions.</p>
-<!--SNIP lang="log" title="Console du navigateur (F12), sur localhost:5175"-->
+  <p>Vite sert vos fichiers TypeScript au navigateur : depuis la console de <code>localhost:5175</code>, on peut les importer et appeler leurs fonctions. Collez ces lignes une par une, et comparez avec les commentaires (ce sont les vraies réponses).</p>
+<!--SNIP lang="ts" title="Console du navigateur (F12), sur localhost:5175"-->
 const soap = await import('/src/api/soap.ts')
-soap.echapper('Ndiaye & Fils <Dakar>')     // 'Ndiaye &amp; Fils &lt;Dakar&gt;'
-soap.enveloppe('<p:listerPersonnesRequest/>')
+
+soap.echapper('Ndiaye & Fils <Dakar>')
+// 'Ndiaye &amp; Fils &lt;Dakar&gt;'
+
 const r = await soap.appelerSoap('<p:listerPersonnesRequest/>')
-r.localName                                // 'listerPersonnesResponse'
+r.localName
+// 'listerPersonnesResponse'
+
 await soap.appelerSoap('<p:rechercherPersonneRequest><p:id>9999</p:id></p:rechercherPersonneRequest>')
 // Uncaught ErreurSoap: Personne introuvable : 9999
+
+// .catch(e => e) : récupérer l'erreur dans une variable, pour la regarder
+const e = await soap.appelerSoap('<x:listerPersonnesRequest xmlns:x="http://uasz.sn/autre"/>').catch((e) => e)
+e.message   // "Opération inconnue : vérifiez l'espace de noms et le nom de l'élément"
+e.statut    // 404
 <!--/SNIP-->
-  <p>Essayez aussi les autres lignes du tableau : un mauvais espace de noms (<code>&lt;x:listerPersonnesRequest xmlns:x="http://uasz.sn/autre"/&gt;</code>, statut 404), un <code>&amp;</code> non échappé (400), le backend arrêté (502). Chaque cas doit donner une <code>ErreurSoap</code> avec un message compréhensible.</p>
+  <p>Essayez aussi une date invalide : <code>e.details</code> contient alors les deux règles XSD violées (<code>cvc-datatype-valid…</code>, <code>cvc-type…</code>).</p>
+<!--SNIP lang="ts" title="Console : une erreur de validation"-->
+const v = await soap.appelerSoap('<p:ajouterPersonneRequest><p:nom>A</p:nom><p:prenom>B</p:prenom><p:dateNaissance>15/05/2000</p:dateNaissance><p:adresse>C</p:adresse><p:telephone>D</p:telephone></p:ajouterPersonneRequest>').catch((e) => e)
+v.message   // 'Validation error'
+v.details   // ["cvc-datatype-valid.1.2.1: '15/05/2000' is not a valid value for 'date'.", "cvc-type.3.1.3: …"]
+<!--/SNIP-->
+
+  <h3>Testez-vous</h3>
+  <div class="quiz">
+    <details><summary>Pourquoi le <code>try/catch</code> n'entoure-t-il que le <code>fetch</code>, et pas toute la fonction ?</summary><p>Pour distinguer deux situations : « la requête n'est jamais arrivée » (exception de <code>fetch</code>) et « le serveur a répondu, mais c'est une erreur » (statut et corps). Un grand <code>try</code> mélangerait les deux, et toutes les erreurs deviendraient « Serveur injoignable ».</p></details>
+    <details><summary>Que se passerait-il si <code>echapper</code> remplaçait <code>&lt;</code> avant <code>&amp;</code> ?</summary><p><code>&lt;</code> deviendrait <code>&amp;lt;</code>, puis le remplacement de <code>&amp;</code> transformerait ce <code>&amp;</code> en <code>&amp;amp;</code> : on obtiendrait <code>&amp;amp;lt;</code>, et le serveur lirait le texte « &amp;lt; » au lieu de « &lt; ».</p></details>
+    <details><summary>Que deviendrait l'application si l'on retirait la ligne <code>prevenir(…)</code> du cas (a) ?</summary><p>Rien de visible maintenant. Mais à l'étape 29, l'inspecteur n'afficherait pas les appels qui n'ont jamais abouti : on perdrait la trace des pannes, justement celles que l'on veut comprendre.</p></details>
+  </div>
   <div class="checkpoint"><p class="cp-t"><svg class="ico" aria-hidden="true"><use href="#i-flag"/></svg>Point de contrôle</p>
-    <p>Dans la console : <code>appelerSoap</code> renvoie l'élément <code>listerPersonnesResponse</code>, et les cas 9999, 404, 400 et 502 donnent chacun une <code>ErreurSoap</code> avec le bon message et le bon statut. L'URL <code>/ws</code> n'est écrite qu'à un seul endroit.</p>
+    <p>Dans la console : <code>appelerSoap</code> renvoie l'élément <code>listerPersonnesResponse</code>, et les cas 9999 (500), espace de noms (404) et date invalide donnent chacun une <code>ErreurSoap</code> avec le bon message, le bon statut et, pour la date, les détails. L'URL <code>/ws</code> n'est écrite qu'à un seul endroit.</p>
   </div>
 </section>
 
 <!-- ------------------------------------------------------------------ 26 -->
-<section class="step" data-step="26" data-part="soap" data-title="Les types et personneService.ts" data-min="40" hidden>
-  <p class="eyebrow">Étape 26 <span class="pill">40 min</span> <span class="pill yellow">c'est vous qui codez</span> <span class="pill tag-violet">TP 4 · SOAP</span></p>
+<section class="step" data-step="26" data-part="soap" data-title="Les types et personneService.ts" data-min="30" hidden>
+  <p class="eyebrow">Étape 26 <span class="pill">30 min</span> <span class="pill yellow">code complet</span> <span class="pill tag-violet">TP 4 · SOAP</span></p>
   <h2>Les types, puis une fonction par opération</h2>
   <p>Au-dessus de <code>soap.ts</code>, le service traduit entre deux mondes : des objets TypeScript d'un côté, des éléments XML de l'autre. Les composants n'appelleront que lui.</p>
 
   <h3>1. <code>src/types.ts</code> : le XSD, traduit en TypeScript</h3>
-  <p>Écrivez une interface <code>Personne</code> qui reflète <code>personneType</code> du XSD, et un type <code>NouvellePersonne</code> : la même chose sans <code>id</code> (pensez à <code>Omit</code>).</p>
+<!--SNIP lang="ts" title="src/types.ts"-->
+// La traduction en TypeScript de "personneType", dans personnes.xsd.
+// Le XML ne transporte que du texte : c'est personneService.ts qui
+// convertit (Number(...) pour l'id), dans un sens comme dans l'autre.
+
+export interface Personne {
+  id: number // xs:long
+  nom: string // tns:texte (au moins un caractère visible)
+  prenom: string
+  dateNaissance: string // xs:date, toujours au format AAAA-MM-JJ
+  adresse: string
+  telephone: string
+}
+
+// Une personne pas encore enregistrée : pas d'id, c'est le serveur qui le donne.
+// Omit<T, 'id'> = "le type T, sans le champ id".
+export type NouvellePersonne = Omit<Personne, 'id'>
+<!--/SNIP-->
+  <ul>
+    <li><code>interface Personne</code> décrit la forme d'un objet : TypeScript vérifiera que chaque <code>Personne</code> a bien ces six champs, avec ces types. Elle reflète <code>personneType</code> du XSD.</li>
+    <li><code>Omit&lt;Personne, 'id'&gt;</code> : « <code>Personne</code> sans le champ <code>id</code> ». C'est ce qu'on envoie pour un ajout, puisque c'est le serveur qui donne l'id.</li>
+  </ul>
   <div class="table-wrap"><table>
     <thead><tr><th>Type XSD</th><th>Type TypeScript</th><th>Remarque</th></tr></thead>
     <tbody>
@@ -1630,261 +2449,1058 @@ await soap.appelerSoap('<p:rechercherPersonneRequest><p:id>9999</p:id></p:recher
     </tbody>
   </table></div>
 
-  <h3>2. <code>src/api/personneService.ts</code> : le contrat</h3>
-<!--SNIP lang="ts" title="src/api/personneService.ts : le squelette à compléter"-->
+  <h3>2. <code>src/api/personneService.ts</code> : une fonction par opération</h3>
+<!--SNIP lang="ts" title="src/api/personneService.ts"-->
+// personneService.ts : une fonction par opération du WSDL.
+// C'est la seule couche qui connaît le nom des éléments (ajouterPersonneRequest...)
+// et leur ordre. Les composants appellent ajouterPersonne(p) et reçoivent un nombre :
+// ils ne voient jamais de XML.
 import { appelerSoap, echapper, PERS_NS } from './soap'
 import type { NouvellePersonne, Personne } from '../types'
 
-/** Les cinq éléments d'une personne, dans l'ordre du XSD, valeurs échappées. */
-function champs(p: NouvellePersonne): string { /* À vous */ }
+// ------------------------------------------------------------ Écrire le XML
 
-/** Le texte du premier élément <nom> (espace de noms du XSD) contenu dans el. */
-function texte(el: Element, nom: string): string { /* À vous */ }
+/** Les cinq éléments d'une personne, DANS L'ORDRE du XSD (xs:sequence), valeurs échappées. */
+function champs(p: NouvellePersonne): string {
+  return (
+    `<p:nom>${echapper(p.nom)}</p:nom>` +
+    `<p:prenom>${echapper(p.prenom)}</p:prenom>` +
+    `<p:dateNaissance>${echapper(p.dateNaissance)}</p:dateNaissance>` +
+    `<p:adresse>${echapper(p.adresse)}</p:adresse>` +
+    `<p:telephone>${echapper(p.telephone)}</p:telephone>`
+  )
+}
 
-/** Un élément <personne> du XML, transformé en objet Personne. */
-function lirePersonne(el: Element): Personne { /* À vous */ }
+// ------------------------------------------------------------ Lire le XML
 
-export async function listerPersonnes(): Promise<Personne[]> { /* À vous */ }
-export async function rechercherPersonne(id: number): Promise<Personne> { /* À vous */ }
-export async function ajouterPersonne(p: NouvellePersonne): Promise<number> { /* renvoie l'id */ }
-export async function modifierPersonne(p: Personne): Promise<boolean> { /* renvoie succes */ }
-export async function supprimerPersonne(id: number): Promise<boolean> { /* renvoie succes */ }
+/** Le texte du premier élément <nom>, dans l'espace de noms du XSD, contenu dans el. */
+function texte(el: Element, nom: string): string {
+  return el.getElementsByTagNameNS(PERS_NS, nom)[0]?.textContent ?? ''
+}
+
+/** Un élément <personne> de la réponse, transformé en objet Personne. */
+function lirePersonne(el: Element): Personne {
+  return {
+    id: Number(texte(el, 'id')), // le XML ne contient que du texte : "3" devient 3
+    nom: texte(el, 'nom'),
+    prenom: texte(el, 'prenom'),
+    dateNaissance: texte(el, 'dateNaissance'),
+    adresse: texte(el, 'adresse'),
+    telephone: texte(el, 'telephone'),
+  }
+}
+
+// ------------------------------------------------------------ Les cinq opérations
+
+export async function listerPersonnes(): Promise<Personne[]> {
+  const r = await appelerSoap('<p:listerPersonnesRequest/>')
+  // zéro, une ou plusieurs <personne> (maxOccurs="unbounded" dans le XSD)
+  return Array.from(r.getElementsByTagNameNS(PERS_NS, 'personne'), lirePersonne)
+}
+
+export async function rechercherPersonne(id: number): Promise<Personne> {
+  const r = await appelerSoap(
+    `<p:rechercherPersonneRequest><p:id>${id}</p:id></p:rechercherPersonneRequest>`,
+  )
+  return lirePersonne(r.getElementsByTagNameNS(PERS_NS, 'personne')[0])
+}
+
+/** Renvoie l'id que le serveur a donné à la nouvelle personne. */
+export async function ajouterPersonne(p: NouvellePersonne): Promise<number> {
+  const r = await appelerSoap(`<p:ajouterPersonneRequest>${champs(p)}</p:ajouterPersonneRequest>`)
+  return Number(texte(r, 'id'))
+}
+
+/** Renvoie true si la modification a été faite. */
+export async function modifierPersonne(p: Personne): Promise<boolean> {
+  const r = await appelerSoap(
+    `<p:modifierPersonneRequest><p:id>${p.id}</p:id>${champs(p)}</p:modifierPersonneRequest>`,
+  )
+  return texte(r, 'succes') === 'true' // du texte : 'true', pas le booléen true
+}
+
+/** Renvoie true si la suppression a été faite. */
+export async function supprimerPersonne(id: number): Promise<boolean> {
+  const r = await appelerSoap(
+    `<p:supprimerPersonneRequest><p:id>${id}</p:id></p:supprimerPersonneRequest>`,
+  )
+  return texte(r, 'succes') === 'true'
+}
 <!--/SNIP-->
   <ul>
-    <li><code>import type</code> : le projet active <code>verbatimModuleSyntax</code>, qui exige de séparer les imports de types. Un simple <code>import { Personne }</code> provoque une erreur.</li>
-    <li><code>champs()</code> sert deux fois : pour <code>ajouter</code>, et pour <code>modifier</code> après l'élément <code>&lt;p:id&gt;</code>. Une seule fonction, une seule source d'erreurs.</li>
-    <li>Chaque fonction publique tient en deux ou trois lignes : construire le contenu, appeler <code>appelerSoap</code>, lire le résultat.</li>
+    <li><code>import type { … }</code> : le projet active l'option <code>verbatimModuleSyntax</code>, qui exige de séparer les imports de types (effacés à la compilation) des imports de valeurs. Un simple <code>import { Personne }</code> provoquerait une erreur.</li>
+    <li><code>champs(p)</code> écrit les cinq éléments <strong>dans l'ordre du XSD</strong>, chaque valeur passant par <code>echapper()</code>. Elle sert deux fois : pour l'ajout, et pour la modification, après l'élément <code>&lt;p:id&gt;</code>. Une seule fonction, une seule source d'erreurs.</li>
+    <li><code>texte(el, nom)</code> cherche un élément par <strong>espace de noms + nom local</strong> : <code>getElementsByTagNameNS(PERS_NS, 'nom')</code> trouve <code>&lt;ns2:nom&gt;</code> comme <code>&lt;nom&gt;</code> ou <code>&lt;x:nom&gt;</code>, du moment que l'espace de noms est le bon.</li>
+    <li><code>lirePersonne(el)</code> transforme un élément <code>&lt;personne&gt;</code> en objet. Seul <code>id</code> est converti avec <code>Number()</code> : tout le reste est déjà du texte.</li>
+    <li><code>listerPersonnes</code> : <code>Array.from(liste, lirePersonne)</code> transforme la liste d'éléments du DOM en tableau de <code>Personne</code>, en appliquant <code>lirePersonne</code> à chacun.</li>
+    <li>Les <code>id</code> sont des nombres : on peut les écrire sans les échapper. <code>modifierPersonne</code> et <code>supprimerPersonne</code> comparent <code>succes</code> au <strong>texte</strong> <code>'true'</code> : le XML ne connaît pas les booléens de JavaScript. (Un id inconnu ne renvoie pas <code>false</code> : le serveur répond par un <code>Fault</code>, transformé en <code>ErreurSoap</code> par <code>appelerSoap</code>.)</li>
   </ul>
-  <div class="callout warn"><svg class="ico" aria-hidden="true"><use href="#i-alert"/></svg><div>
-    <p class="lbl">Les pièges</p>
-    <p><strong>L'ordre compte</strong> : <code>prenom</code> avant <code>nom</code> donne « Validation error » (étape 23). <strong>Chaque valeur passe par <code>echapper()</code></strong>, sinon une adresse avec <code>&amp;</code> casse l'appel. <strong>Pas de préfixe</strong> à la lecture : <code>getElementsByTagNameNS(PERS_NS, 'personne')</code>, jamais <code>'ns2:personne'</code>. <strong><code>succes</code> est du texte</strong> : <code>'true'</code>, pas <code>true</code>.</p>
-  </div></div>
-
-  <h3>Les indices, un par un</h3>
-  <div class="quiz">
-    <details><summary>Indice 1 : texte()</summary><p><code>el.getElementsByTagNameNS(PERS_NS, nom)[0]?.textContent ?? ''</code>. Le <code>?.</code> évite une erreur si l'élément manque.</p></details>
-    <details><summary>Indice 2 : lister</summary><p>La réponse contient zéro, un ou plusieurs <code>&lt;personne&gt;</code> (<code>maxOccurs="unbounded"</code>). <code>Array.from(r.getElementsByTagNameNS(PERS_NS, 'personne'), lirePersonne)</code> fait tout d'un coup.</p></details>
-    <details><summary>Indice 3 : rechercher et ajouter</summary><p>Rechercher : un seul <code>&lt;personne&gt;</code> dans la réponse, passé à <code>lirePersonne</code>. Ajouter : la réponse contient seulement <code>&lt;id&gt;</code> : <code>Number(texte(r, 'id'))</code>.</p></details>
-    <details><summary>Indice 4 : écrire le contenu proprement</summary><p>Les gabarits <code>`&lt;p:nom&gt;${echapper(p.nom)}&lt;/p:nom&gt;`</code> se lisent bien. Les <code>id</code> sont des nombres : inutile de les échapper.</p></details>
-  </div>
+  <p>Le trajet complet d'un appel, de l'objet TypeScript au nombre renvoyé :</p>
+<!--SNIP lang="text" title="ajouterPersonne(p), pas à pas"-->
+ajouterPersonne({ nom: 'DIOP', … })               personneService.ts
+  └─ champs(p)            → '<p:nom>DIOP</p:nom>…'   (ordre du XSD, valeurs échappées)
+  └─ appelerSoap(contenu)                           soap.ts
+       └─ enveloppe(contenu) → '<soapenv:Envelope …>…</soapenv:Envelope>'
+       └─ fetch('/ws')        → proxy de Vite → Spring-WS :8083 → 200
+       └─ DOMParser           → <ns2:ajouterPersonneResponse><ns2:id>1</ns2:id>…
+  └─ Number(texte(r, 'id')) → 1
+<!--/SNIP-->
 
   <h3>Tester depuis la console</h3>
-<!--SNIP lang="log" title="Console du navigateur, sur localhost:5175"-->
+<!--SNIP lang="ts" title="Console du navigateur, sur localhost:5175"-->
 const svc = await import('/src/api/personneService.ts')
+
 await svc.listerPersonnes()
-const id = await svc.ajouterPersonne({ nom: 'NDIAYE', prenom: 'Fatou', dateNaissance: '1999-01-02',
-                                       adresse: 'Ndiaye & Fils <Dakar>', telephone: '770000000' })
+// []   (la base H2 est vide au démarrage)
+
+const id = await svc.ajouterPersonne({ nom: 'NDIAYE', prenom: 'Fatou', dateNaissance: '1999-01-02', adresse: 'Ndiaye & Fils <Dakar>', telephone: '770000000' })
 const relue = await svc.rechercherPersonne(id)
-relue.adresse                                // 'Ndiaye & Fils <Dakar>' : l'échappement fonctionne
-await svc.supprimerPersonne(id)              // true
-await svc.rechercherPersonne(id)             // Uncaught ErreurSoap: Personne introuvable : …
+relue.adresse
+// 'Ndiaye & Fils <Dakar>'   l'échappement fonctionne, dans les deux sens
+
+await svc.modifierPersonne({ ...relue, telephone: '781112233' })
+// true
+
+await svc.supprimerPersonne(id)
+// true
+
+await svc.rechercherPersonne(id)
+// Uncaught ErreurSoap: Personne introuvable : …
 <!--/SNIP-->
+  <p><code>{ ...relue, telephone: '781112233' }</code> : la <em>décomposition</em> (<code>...</code>) copie tous les champs de <code>relue</code>, puis on remplace le téléphone. On obtient une nouvelle personne, sans modifier l'ancienne.</p>
+
+  <h3>Testez-vous</h3>
+  <div class="quiz">
+    <details><summary>Pourquoi <code>champs()</code> n'est-elle pas exportée ?</summary><p>Elle n'a de sens qu'à l'intérieur du service. En ne l'exportant pas, on garantit que le XML reste enfermé dans ce fichier : aucun composant ne pourra construire un morceau d'enveloppe lui-même.</p></details>
+    <details><summary>Que se passe-t-il si l'on inverse <code>nom</code> et <code>prenom</code> dans <code>champs()</code> ?</summary><p>Le serveur répond « Validation error » (500) : <code>xs:sequence</code> impose l'ordre des éléments. L'erreur arrive dans <code>e.details</code> : <code>cvc-complex-type.2.4.a … One of '{…}nom' is expected</code>.</p></details>
+    <details><summary>Un camarade propose de lire la réponse avec <code>texte.split('&lt;ns2:id&gt;')[1]</code>. Qu'en dites-vous ?</summary><p>Cela marche aujourd'hui, et casse dès que le serveur change de préfixe, ajoute un attribut ou un espace. <code>DOMParser</code> + <code>getElementsByTagNameNS</code> lisent le XML selon ses règles, pas selon son apparence.</p></details>
+  </div>
   <div class="checkpoint"><p class="cp-t"><svg class="ico" aria-hidden="true"><use href="#i-flag"/></svg>Point de contrôle</p>
     <p>Les cinq fonctions marchent depuis la console, et leurs résultats sont les mêmes que dans Postman. L'adresse <code>Ndiaye &amp; Fils &lt;Dakar&gt;</code> revient intacte.</p>
   </div>
 </section>
 
 <!-- ------------------------------------------------------------------ 27 -->
-<section class="step" data-step="27" data-part="soap" data-title="Afficher la liste" data-min="40" hidden>
-  <p class="eyebrow">Étape 27 <span class="pill">40 min</span> <span class="pill yellow">c'est vous qui codez</span> <span class="pill tag-violet">TP 4 · SOAP</span></p>
+<section class="step" data-step="27" data-part="soap" data-title="Afficher la liste" data-min="30" hidden>
+  <p class="eyebrow">Étape 27 <span class="pill">30 min</span> <span class="pill yellow">code complet</span> <span class="pill tag-violet">TP 4 · SOAP</span></p>
   <h2>L'interface : afficher la liste</h2>
-  <p>Le plus dur est fait : la connexion marche depuis la console. Il reste à la montrer. Première règle : <strong>l'état vit dans <code>App.svelte</code></strong>. Les composants reçoivent des données (<code>$props</code>) et signalent les actions par des fonctions qu'on leur passe. Les données descendent, les actions remontent.</p>
-
-  <h3>1. L'état de la page, dans <code>App.svelte</code></h3>
-<!--SNIP lang="ts" title="src/App.svelte : le début du script (à compléter)"-->
-import { onMount } from 'svelte'
-import type { Personne } from './types'
-import { ErreurSoap } from './api/soap'
-import { listerPersonnes } from './api/personneService'
-
-let personnes = $state<Personne[]>([])
-let chargement = $state(true)
-let erreur = $state<ErreurSoap | null>(null)
-
-async function charger() {
-  // À vous : chargement vrai, erreur effacée, puis listerPersonnes()
-  // en cas d'échec : garder l'ErreurSoap pour l'afficher ; dans tous les cas : chargement faux
-}
-
-onMount(charger) // une fois, quand le composant apparaît dans la page
+  <p>Le plus dur est fait : la connexion marche depuis la console. Il reste à la montrer. Une règle organise toute l'interface : <strong>l'état vit dans <code>App.svelte</code></strong>. Les composants reçoivent des données (<code>$props</code>) et signalent les actions par des fonctions qu'on leur passe. <strong>Les données descendent, les actions remontent.</strong></p>
+<!--SNIP lang="text" title="Qui parle à qui"-->
+App.svelte  (l'état : personnes, chargement, erreur ; appelle personneService)
+   │  personnes ↓                 ↑ onModifier(p), onSupprimer(p)
+   ▼
+ListePersonnes.svelte  (affiche ; n'appelle jamais le service)
 <!--/SNIP-->
-  <p>Une page qui charge des données a <strong>quatre états</strong>, et chacun doit afficher quelque chose : jamais une page blanche.</p>
+
+  <h3>1. Le composant <code>src/lib/ListePersonnes.svelte</code></h3>
+<!--SNIP lang="svelte" title="src/lib/ListePersonnes.svelte"-->
+<script lang="ts">
+  // ListePersonnes : affiche les personnes reçues, rien de plus.
+  // Il n'appelle JAMAIS le service : les données arrivent par les props,
+  // et les clics remontent vers App par les fonctions onModifier et onSupprimer.
+  import type { Personne } from '../types'
+
+  interface Props {
+    personnes: Personne[]
+    onModifier: (p: Personne) => void
+    onSupprimer: (p: Personne) => void
+  }
+  let { personnes, onModifier, onSupprimer }: Props = $props()
+
+  // "2000-05-15" (format xs:date) devient "15/05/2000", pour l'affichage seulement
+  function dateFr(iso: string): string {
+    const [annee, mois, jour] = iso.split('-')
+    return `${jour}/${mois}/${annee}`
+  }
+</script>
+
+{#if personnes.length === 0}
+  <p class="vide">Aucune personne pour l'instant. Ajoutez-en une avec le formulaire.</p>
+{:else}
+  <ul class="liste">
+    {#each personnes as p (p.id)}
+      <li class="personne">
+        <span class="id">#{p.id}</span>
+        <div class="infos">
+          <strong>{p.prenom} {p.nom}</strong>
+          <span>né(e) le {dateFr(p.dateNaissance)} · {p.adresse} · {p.telephone}</span>
+        </div>
+        <div class="actions">
+          <button class="secondaire" onclick={() => onModifier(p)}>Modifier</button>
+          <button class="danger" onclick={() => onSupprimer(p)}>Supprimer</button>
+        </div>
+      </li>
+    {/each}
+  </ul>
+{/if}
+<!--/SNIP-->
+  <ul>
+    <li><code>interface Props</code>, puis <code>let { … }: Props = $props()</code> : les paramètres du composant, et leur type. <code>App</code> devra fournir les trois, sinon TypeScript le signale.</li>
+    <li><code>onModifier</code> et <code>onSupprimer</code> sont des <strong>fonctions</strong> reçues d'<code>App</code>. Le composant ne sait pas ce qu'elles font : il les appelle quand on clique.</li>
+    <li><code>dateFr()</code> ne sert qu'à l'affichage : les données restent au format <code>AAAA-MM-JJ</code>. <code>const [annee, mois, jour] = iso.split('-')</code> range les trois morceaux dans trois variables (c'est la <em>décomposition</em> d'un tableau).</li>
+    <li><code>{#if personnes.length === 0}…{:else}…{/if}</code> : un message quand la liste est vide, plutôt qu'une zone blanche.</li>
+    <li><code>{#each personnes as p (p.id)}</code> : répète le <code>&lt;li&gt;</code> pour chaque personne. <code>(p.id)</code> est la <strong>clé</strong> : quand la liste change, Svelte sait quelle ligne correspond à quelle personne, au lieu de tout redessiner.</li>
+    <li><code>onclick={() =&gt; onModifier(p)}</code> : une fonction fléchée. Écrire <code>onclick={onModifier(p)}</code> appellerait la fonction <strong>tout de suite</strong>, à l'affichage, et non au clic.</li>
+  </ul>
+
+  <h3>2. <code>src/App.svelte</code> : l'état de la page</h3>
+  <p>Remplacez tout le contenu du fichier :</p>
+<!--SNIP lang="svelte" title="src/App.svelte (version de l'étape 27)"-->
+<script lang="ts">
+  // App : le seul composant qui a un état et qui appelle le service.
+  // Les données DESCENDENT vers les composants (props) ;
+  // les actions REMONTENT vers App (fonctions onModifier, onSupprimer...).
+  import { onMount } from 'svelte'
+  import type { Personne } from './types'
+  import { ErreurSoap } from './api/soap'
+  import { listerPersonnes } from './api/personneService'
+  import ListePersonnes from './lib/ListePersonnes.svelte'
+
+  // ---- L'état de la page : quand une de ces variables change, l'affichage suit
+  let personnes = $state<Personne[]>([])
+  let chargement = $state(true)
+  let erreur = $state<ErreurSoap | null>(null)
+
+  // Une valeur calculée à partir de l'état : toujours à jour, sans rien faire
+  const nombre = $derived(personnes.length)
+
+  async function charger() {
+    chargement = true
+    erreur = null
+    try {
+      personnes = await listerPersonnes()
+    } catch (e) {
+      // ErreurSoap : on la garde telle quelle ; tout autre problème : on l'emballe
+      erreur = e instanceof ErreurSoap ? e : new ErreurSoap(String(e))
+    } finally {
+      chargement = false // exécuté dans tous les cas, succès ou échec
+    }
+  }
+
+  // onMount : appelé une fois, quand le composant apparaît dans la page
+  onMount(charger)
+</script>
+
+<header class="entete">
+  <div>
+    <p class="surtitre">TP 4 · SOAP · Spring-WS</p>
+    <h1>Annuaire SOAP</h1>
+    <p class="discret">Chaque action envoie une enveloppe SOAP à <code>/ws</code>, relayée par Vite vers le port 8083.</p>
+  </div>
+  <span class="compteur">{nombre} {nombre > 1 ? 'personnes' : 'personne'}</span>
+</header>
+
+{#if erreur}
+  <div class="alerte erreur" role="alert">
+    <div>
+      <strong>{erreur.message}</strong>
+      {#if erreur.statut}<span class="badge ko">HTTP {erreur.statut}</span>{/if}
+      {#if erreur.details.length > 0}
+        <ul>
+          {#each erreur.details as detail}
+            <li><code>{detail}</code></li>
+          {/each}
+        </ul>
+      {/if}
+    </div>
+    <button class="secondaire" onclick={() => (erreur = null)}>Fermer</button>
+  </div>
+{/if}
+
+<main class="grille">
+  <section class="carte large">
+    <div class="titre-ligne">
+      <h2>Personnes</h2>
+      <button class="secondaire" onclick={charger}>Actualiser</button>
+    </div>
+    {#if chargement}
+      <p class="vide">Chargement…</p>
+    {:else}
+      <ListePersonnes
+        {personnes}
+        onModifier={(p) => console.log('modifier', p)}
+        onSupprimer={(p) => console.log('supprimer', p)}
+      />
+    {/if}
+  </section>
+</main>
+<!--/SNIP-->
+  <ul>
+    <li><code>$state(…)</code> : trois variables réactives. Quand <code>charger()</code> leur donne une nouvelle valeur, Svelte met à jour l'affichage, sans autre code.</li>
+    <li><code>$state&lt;Personne[]&gt;([])</code> : le type entre chevrons dit ce que contiendra la variable (un tableau de <code>Personne</code>) ; <code>[]</code> est la valeur de départ.</li>
+    <li><code>$derived(personnes.length)</code> : le nombre affiché dans le badge. Il se recalcule tout seul quand <code>personnes</code> change.</li>
+    <li><code>charger()</code> : <code>try</code> appelle le service ; <code>catch</code> garde l'erreur pour l'afficher (une <code>ErreurSoap</code> telle quelle, toute autre erreur emballée dans une <code>ErreurSoap</code>) ; <code>finally</code> s'exécute dans tous les cas et arrête le « Chargement… ».</li>
+    <li><code>onMount(charger)</code> : <code>charger</code> est appelée une fois, quand le composant apparaît dans la page. Le bouton <strong>Actualiser</strong> la rappelle.</li>
+    <li>Le bandeau d'erreur affiche le message, le statut HTTP s'il existe, et la liste des détails (<code>{#each erreur.details as detail}</code>). <code>onclick={() =&gt; (erreur = null)}</code> le ferme.</li>
+    <li><code>&lt;ListePersonnes {personnes} … /&gt;</code> : <code>{personnes}</code> est un raccourci pour <code>personnes={personnes}</code>. Pour l'instant, les deux actions écrivent seulement dans la console : elles seront branchées à l'étape 28.</li>
+  </ul>
+  <p>Une page qui charge des données a <strong>quatre états</strong>, et chacun affiche quelque chose : jamais une page blanche.</p>
   <div class="table-wrap"><table>
     <thead><tr><th>État</th><th>Condition</th><th>Affichage</th></tr></thead>
     <tbody>
-      <tr><td>chargement</td><td><code>chargement</code></td><td>« Chargement… »</td></tr>
-      <tr><td>erreur</td><td><code>erreur</code> non nul</td><td>le message, et les détails s'il y en a</td></tr>
-      <tr><td>vide</td><td>aucune personne</td><td>« Aucune personne pour l'instant »</td></tr>
-      <tr><td>liste</td><td>au moins une personne</td><td>les cartes</td></tr>
+      <tr><td>chargement</td><td><code>chargement</code> vaut <code>true</code></td><td>« Chargement… »</td></tr>
+      <tr><td>erreur</td><td><code>erreur</code> n'est pas <code>null</code></td><td>le bandeau rouge, avec le message et les détails</td></tr>
+      <tr><td>vide</td><td>aucune personne</td><td>« Aucune personne pour l'instant… »</td></tr>
+      <tr><td>liste</td><td>au moins une personne</td><td>une ligne par personne</td></tr>
     </tbody>
   </table></div>
 
-  <h3>2. Le composant <code>lib/ListePersonnes.svelte</code></h3>
-  <p>Il reçoit la liste et deux fonctions, et n'appelle jamais le service lui-même :</p>
-<!--SNIP lang="ts" title="src/lib/ListePersonnes.svelte : les props"-->
-import type { Personne } from '../types'
-
-interface Props {
-  personnes: Personne[]
-  onModifier: (p: Personne) => void
-  onSupprimer: (p: Personne) => void
-}
-let { personnes, onModifier, onSupprimer }: Props = $props()
-<!--/SNIP-->
-  <p>Dans <code>App.svelte</code>, on l'utilise ainsi : <code>&lt;ListePersonnes {personnes} onModifier={…} onSupprimer={…} /&gt;</code>. Le <code>{personnes}</code> seul est un raccourci pour <code>personnes={personnes}</code>. Les deux fonctions serviront à l'étape 28 ; pour l'instant, un <code>console.log</code> suffit.</p>
-
-  <h3>Les indices, un par un</h3>
+  <h3>Vérifier</h3>
+  <ol class="steps-list">
+    <li>La page affiche « Aucune personne pour l'instant » et le badge « 0 personne ».</li>
+    <li>Ajoutez deux personnes depuis Postman, puis cliquez sur <strong>Actualiser</strong> : elles apparaissent.</li>
+    <li>Cliquez sur <strong>Modifier</strong> : la console affiche <code>modifier {id: 1, …}</code>.</li>
+    <li>Arrêtez le backend et cliquez sur <strong>Actualiser</strong> : le bandeau « Backend injoignable : Spring tourne-t-il sur le port 8083 ? » s'affiche, avec <code>HTTP 502</code>. Relancez le backend.</li>
+    <li><kbd>F12</kbd> → <strong>Réseau</strong> : la requête part vers <code>http://localhost:5175/ws</code>. Le navigateur ne voit jamais le port 8083.</li>
+  </ol>
+  <h3>Testez-vous</h3>
   <div class="quiz">
-    <details><summary>Indice 1 : charger() avec try, catch, finally</summary><p>Dans le <code>try</code> : <code>personnes = await listerPersonnes()</code>. Dans le <code>catch (e)</code> : <code>erreur = e instanceof ErreurSoap ? e : new ErreurSoap(String(e))</code>. Dans le <code>finally</code> : <code>chargement = false</code>, qui s'exécute que l'appel réussisse ou non.</p></details>
-    <details><summary>Indice 2 : la boucle et sa clé</summary><p><code>{#each personnes as p (p.id)}…{/each}</code>. Le <code>(p.id)</code> est la clé : quand la liste change, Svelte sait quelle carte correspond à quelle personne, au lieu de tout redessiner.</p></details>
-    <details><summary>Indice 3 : les quatre états</summary><p><code>{#if chargement}…{:else if erreur}…{:else if personnes.length === 0}…{:else}…{/if}</code>. Les détails : <code>{#each erreur.details as d}&lt;li&gt;{d}&lt;/li&gt;{/each}</code>.</p></details>
+    <details><summary>Pourquoi <code>ListePersonnes</code> n'appelle-t-il pas <code>supprimerPersonne</code> lui-même ?</summary><p>Après une suppression, il faut recharger la liste, afficher un message, peut-être fermer le formulaire : tout cela concerne l'état de la page, qui vit dans <code>App</code>. Le composant reste simple et réutilisable : il affiche, et il prévient.</p></details>
+    <details><summary>Que se passerait-il sans le bloc <code>finally</code> ?</summary><p>En cas d'erreur, <code>chargement</code> resterait à <code>true</code> : « Chargement… » s'afficherait pour toujours. <code>finally</code> garantit que la page sort de cet état, que l'appel réussisse ou non.</p></details>
   </div>
   <div class="checkpoint"><p class="cp-t"><svg class="ico" aria-hidden="true"><use href="#i-flag"/></svg>Point de contrôle</p>
-    <p>Ajoutez deux personnes depuis Postman et rechargez : elles apparaissent. Arrêtez le backend et rechargez : un message clair s'affiche (le 502 de l'étape 25), pas une page blanche. Dans <kbd>F12</kbd> → Réseau, la requête part vers <code>/ws</code>, sur le port 5175.</p>
+    <p>Les personnes ajoutées depuis Postman s'affichent. Backend arrêté, un message clair s'affiche (502), pas une page blanche. Dans l'onglet Réseau, les requêtes partent vers <code>/ws</code> sur le port 5175.</p>
   </div>
 </section>
 
 <!-- ------------------------------------------------------------------ 28 -->
-<section class="step" data-step="28" data-part="soap" data-title="Ajouter, modifier, supprimer, rechercher" data-min="60" hidden>
-  <p class="eyebrow">Étape 28 <span class="pill">60 min</span> <span class="pill yellow">c'est vous qui codez</span> <span class="pill tag-violet">TP 4 · SOAP</span></p>
+<section class="step" data-step="28" data-part="soap" data-title="Ajouter, modifier, supprimer, rechercher" data-min="45" hidden>
+  <p class="eyebrow">Étape 28 <span class="pill">45 min</span> <span class="pill yellow">code complet</span> <span class="pill tag-violet">TP 4 · SOAP</span></p>
   <h2>Ajouter, modifier, supprimer, rechercher</h2>
   <p>Les quatre autres opérations passent par l'interface. Un seul formulaire sert à l'ajout et à la modification : c'est la personne qu'on lui donne (ou non) qui fait la différence.</p>
 
-  <h3>1. Le composant <code>lib/FormulairePersonne.svelte</code></h3>
-<!--SNIP lang="ts" title="src/lib/FormulairePersonne.svelte : le script (à compléter)"-->
-import type { NouvellePersonne, Personne } from '../types'
+  <h3>1. Le composant <code>src/lib/FormulairePersonne.svelte</code></h3>
+<!--SNIP lang="svelte" title="src/lib/FormulairePersonne.svelte"-->
+<script lang="ts">
+  // FormulairePersonne : UN seul formulaire pour ajouter ET pour modifier.
+  // initiale = null           -> mode ajout
+  // initiale = une personne   -> mode modification de cette personne
+  import type { NouvellePersonne, Personne } from '../types'
 
-interface Props {
-  initiale: Personne | null        // null : ajout ; une personne : modification
-  onEnregistrer: (p: NouvellePersonne, id: number | null) => Promise<boolean> // true si c'est enregistré
-}
-let { initiale, onEnregistrer }: Props = $props()
+  interface Props {
+    initiale: Personne | null
+    // Fournie par App. Renvoie true si le serveur a accepté.
+    onEnregistrer: (p: NouvellePersonne, id: number | null) => Promise<boolean>
+    onAnnuler: () => void
+  }
+  let { initiale, onEnregistrer, onAnnuler }: Props = $props()
 
-const vide = (): NouvellePersonne => ({ nom: '', prenom: '', dateNaissance: '', adresse: '', telephone: '' })
-let f = $state<NouvellePersonne>(vide())
+  const vide = (): NouvellePersonne => ({
+    nom: '',
+    prenom: '',
+    dateNaissance: '',
+    adresse: '',
+    telephone: '',
+  })
 
-$effect(() => {
-  // À vous : quand initiale change, recopier ses champs dans f (ou vider f si initiale est null)
-})
+  // La valeur des cinq champs. Grâce à bind:value, chaque frappe met f à jour.
+  let f = $state<NouvellePersonne>(vide())
+  let envoiEnCours = $state(false)
 
-async function envoyer(e: SubmitEvent) {
-  e.preventDefault() // sinon le navigateur recharge la page
-  // À vous : appeler onEnregistrer avec une copie de f ; si c'est enregistré, vider le formulaire
-}
+  // $effect se relance chaque fois que ce qu'il lit change : ici, initiale.
+  // Un clic sur « Modifier » dans la liste remplit donc le formulaire.
+  $effect(() => {
+    f = initiale
+      ? {
+          nom: initiale.nom,
+          prenom: initiale.prenom,
+          dateNaissance: initiale.dateNaissance,
+          adresse: initiale.adresse,
+          telephone: initiale.telephone,
+        }
+      : vide()
+  })
+
+  async function envoyer(e: SubmitEvent) {
+    e.preventDefault() // sans cela, le navigateur rechargerait toute la page
+    envoiEnCours = true
+    // $state.snapshot(f) : une copie simple de f, sans le « proxy » de Svelte
+    const ok = await onEnregistrer($state.snapshot(f), initiale?.id ?? null)
+    envoiEnCours = false
+    if (ok) f = vide() // accepté : on vide le formulaire ; refusé : on garde la saisie
+  }
+</script>
+
+<form class="formulaire" onsubmit={envoyer}>
+  <label>Nom <input bind:value={f.nom} required /></label>
+  <label>Prénom <input bind:value={f.prenom} required /></label>
+  <!-- type="date" donne "AAAA-MM-JJ" : exactement le format xs:date du XSD -->
+  <label>Date de naissance <input type="date" bind:value={f.dateNaissance} required /></label>
+  <label>Adresse <input bind:value={f.adresse} required /></label>
+  <label>Téléphone <input type="tel" bind:value={f.telephone} required /></label>
+
+  <div class="boutons">
+    <button type="submit" disabled={envoiEnCours}>
+      {initiale ? 'Enregistrer les modifications' : 'Ajouter'}
+    </button>
+    {#if initiale}
+      <button type="button" class="secondaire" onclick={onAnnuler}>Annuler</button>
+    {/if}
+  </div>
+</form>
 <!--/SNIP-->
   <ul>
-    <li><code>$effect</code> se relance chaque fois que ce qu'il lit change : ici, <code>initiale</code>. Cliquer sur « Modifier » dans la liste remplit donc le formulaire.</li>
-    <li><code>&lt;input type="date" bind:value={f.dateNaissance}&gt;</code> donne la chaîne <code>2000-05-15</code> : exactement le format <code>xs:date</code>. Aucune conversion à écrire, et l'erreur <code>15/05/2000</code> de l'étape 23 devient impossible depuis l'interface.</li>
-    <li>En Svelte 5, le modificateur <code>on:submit|preventDefault</code> a disparu : on écrit <code>onsubmit={envoyer}</code> et on appelle <code>e.preventDefault()</code> soi-même.</li>
-    <li><code>f</code> est un objet <code>$state</code> : Svelte le surveille à travers un <em>proxy</em>. Pour l'envoyer, passez une copie simple : <code>{ ...f }</code> ou <code>$state.snapshot(f)</code>.</li>
-    <li>Mettez <code>required</code> sur les cinq champs : c'est le confort de l'utilisateur. La vraie validation reste celle du backend (étape 9 du cours), vous allez le vérifier.</li>
+    <li><code>initiale</code> : <code>null</code> pour un ajout, une <code>Personne</code> pour une modification. Le titre du bouton et le bouton <strong>Annuler</strong> en dépendent (<code>{#if initiale}</code>).</li>
+    <li><code>onEnregistrer</code> renvoie une <code>Promise&lt;boolean&gt;</code> : le formulaire attend la réponse du serveur avec <code>await</code>, et ne se vide que si elle vaut <code>true</code>. En cas d'erreur, la saisie est gardée : l'utilisateur corrige au lieu de tout retaper.</li>
+    <li><code>let f = $state&lt;NouvellePersonne&gt;(vide())</code> et <code>bind:value={f.nom}</code> : un lien dans les deux sens. Chaque frappe met <code>f.nom</code> à jour ; et changer <code>f</code> dans le code change ce qui est affiché dans les champs.</li>
+    <li><code>$effect(() =&gt; { … })</code> se relance chaque fois que ce qu'il lit change : ici, <code>initiale</code>. Un clic sur « Modifier » change <code>initiale</code>, donc remplit le formulaire. On recopie champ par champ, sans <code>id</code> : le formulaire ne manipule qu'une <code>NouvellePersonne</code>.</li>
+    <li><code>e.preventDefault()</code> : par défaut, envoyer un formulaire recharge la page. En Svelte 5, on écrit <code>onsubmit={envoyer}</code> et on bloque ce comportement soi-même.</li>
+    <li><code>$state.snapshot(f)</code> : <code>f</code> est surveillé par Svelte à travers un <em>proxy</em>. On envoie une copie simple, qui ne changera plus pendant que la requête part.</li>
+    <li><code>initiale?.id ?? null</code> : l'id de la personne modifiée, ou <code>null</code> pour un ajout.</li>
+    <li><code>&lt;input type="date"&gt;</code> donne la chaîne <code>2000-05-15</code> : exactement le format <code>xs:date</code>. Aucune conversion à écrire, et l'erreur <code>15/05/2000</code> de l'étape 23 devient impossible depuis l'interface.</li>
+    <li><code>required</code> : le navigateur refuse d'envoyer un champ vide. C'est un confort ; la vraie validation reste celle du backend, vous allez le vérifier.</li>
   </ul>
 
-  <h3>2. Dans <code>App.svelte</code> : enregistrer, supprimer, rechercher</h3>
-  <ul>
-    <li><code>let enEdition = $state&lt;Personne | null&gt;(null)</code> : la personne en cours de modification. « Modifier » dans la liste la remplit ; « Annuler » la remet à <code>null</code>.</li>
-    <li><code>enregistrer(p, id)</code> : <code>id === null</code> → <code>ajouterPersonne(p)</code> ; sinon <code>modifierPersonne({ ...p, id })</code>. Puis recharger la liste, remettre <code>enEdition</code> à <code>null</code>, renvoyer <code>true</code>. En cas d'<code>ErreurSoap</code> : l'afficher et renvoyer <code>false</code>.</li>
-    <li><code>supprimer(p)</code> : demander confirmation avec <code>confirm(…)</code>, appeler <code>supprimerPersonne(p.id)</code>, recharger.</li>
-    <li>Rechercher : un champ <code>&lt;input type="number"&gt;</code>, un bouton, et la personne trouvée (ou l'erreur) affichée à côté. Champ vide : n'appelez pas le service.</li>
-  </ul>
-  <div class="quiz">
-    <details><summary>Indice 1 : remplir le formulaire dans $effect</summary><p><code>f = initiale ? { nom: initiale.nom, prenom: initiale.prenom, … } : vide()</code>. On recopie champ par champ, sans <code>id</code> : le formulaire ne manipule qu'une <code>NouvellePersonne</code>.</p></details>
-    <details><summary>Indice 2 : une seule fonction pour gérer les erreurs</summary><p>Les quatre actions font la même chose en cas d'échec. Écrivez une fois <code>async function executer(action: () =&gt; Promise&lt;unknown&gt;): Promise&lt;boolean&gt;</code> : elle efface l'erreur, fait <code>await action()</code> dans un <code>try</code>, garde l'<code>ErreurSoap</code> dans le <code>catch</code>, et renvoie <code>true</code> ou <code>false</code>. Chaque action devient alors une ligne.</p></details>
-    <details><summary>Indice 3 : afficher la personne trouvée</summary><p>Deux états de plus : <code>let idRecherche = $state&lt;number | null&gt;(null)</code> et <code>let trouvee = $state&lt;Personne | null&gt;(null)</code>. <code>bind:value</code> sur un champ <code>type="number"</code> donne directement un nombre.</p></details>
+  <h3>2. <code>src/App.svelte</code> : les quatre actions</h3>
+  <p>Remplacez encore tout le contenu du fichier :</p>
+<!--SNIP lang="svelte" title="src/App.svelte (version de l'étape 28)"-->
+<script lang="ts">
+  // App : le seul composant qui a un état et qui appelle le service.
+  // Les données DESCENDENT vers les composants (props) ;
+  // les actions REMONTENT vers App (fonctions onModifier, onEnregistrer...).
+  import { onMount } from 'svelte'
+  import type { NouvellePersonne, Personne } from './types'
+  import { ErreurSoap } from './api/soap'
+  import {
+    ajouterPersonne,
+    listerPersonnes,
+    modifierPersonne,
+    rechercherPersonne,
+    supprimerPersonne,
+  } from './api/personneService'
+  import ListePersonnes from './lib/ListePersonnes.svelte'
+  import FormulairePersonne from './lib/FormulairePersonne.svelte'
+
+  // ---- L'état de la page : quand une de ces variables change, l'affichage suit
+  let personnes = $state<Personne[]>([])
+  let chargement = $state(true)
+  let erreur = $state<ErreurSoap | null>(null)
+  let message = $state('') // la confirmation d'une action réussie
+  let enEdition = $state<Personne | null>(null) // la personne dans le formulaire, ou null
+  let idRecherche = $state<number | null>(null) // la valeur du champ de recherche
+  let trouvee = $state<Personne | null>(null) // le résultat de la recherche
+
+  const nombre = $derived(personnes.length)
+
+  // ---- Les quatre actions gèrent leurs erreurs de la même façon : une seule fonction.
+  // Elle exécute l'action ; en cas d'échec, elle garde l'erreur pour l'afficher.
+  // Elle renvoie true si tout s'est bien passé.
+  async function executer(action: () => Promise<void>): Promise<boolean> {
+    erreur = null
+    try {
+      await action()
+      return true
+    } catch (e) {
+      erreur = e instanceof ErreurSoap ? e : new ErreurSoap(String(e))
+      return false
+    }
+  }
+
+  async function charger() {
+    chargement = true
+    await executer(async () => {
+      personnes = await listerPersonnes()
+    })
+    chargement = false
+  }
+
+  // Appelée par le formulaire. id === null : ajout ; sinon : modification.
+  async function enregistrer(p: NouvellePersonne, id: number | null): Promise<boolean> {
+    message = ''
+    const ok = await executer(async () => {
+      if (id === null) {
+        const nouvelId = await ajouterPersonne(p)
+        message = `${p.prenom} ${p.nom} a été ajouté(e), avec l'id ${nouvelId}.`
+      } else {
+        await modifierPersonne({ ...p, id })
+        message = `La personne ${id} a été modifiée.`
+      }
+    })
+    if (ok) {
+      enEdition = null
+      trouvee = null
+      await charger()
+    }
+    return ok // le formulaire se vide seulement si c'est true
+  }
+
+  async function supprimer(p: Personne) {
+    if (!confirm(`Supprimer ${p.prenom} ${p.nom} (id ${p.id}) ?`)) return
+    message = ''
+    const ok = await executer(async () => {
+      await supprimerPersonne(p.id)
+      message = `La personne ${p.id} a été supprimée.`
+    })
+    if (ok) {
+      if (enEdition?.id === p.id) enEdition = null
+      trouvee = null
+      await charger()
+    }
+  }
+
+  async function rechercher(e: SubmitEvent) {
+    e.preventDefault()
+    message = ''
+    trouvee = null
+    const id = idRecherche
+    if (!id) return // champ vide : inutile de déranger le serveur
+    await executer(async () => {
+      trouvee = await rechercherPersonne(id)
+    })
+  }
+
+  onMount(charger)
+</script>
+
+<header class="entete">
+  <div>
+    <p class="surtitre">TP 4 · SOAP · Spring-WS</p>
+    <h1>Annuaire SOAP</h1>
+    <p class="discret">Chaque action envoie une enveloppe SOAP à <code>/ws</code>, relayée par Vite vers le port 8083.</p>
   </div>
+  <span class="compteur">{nombre} {nombre > 1 ? 'personnes' : 'personne'}</span>
+</header>
 
-  <h3>Vérifier les erreurs, depuis l'interface</h3>
+{#if erreur}
+  <div class="alerte erreur" role="alert">
+    <div>
+      <strong>{erreur.message}</strong>
+      {#if erreur.statut}<span class="badge ko">HTTP {erreur.statut}</span>{/if}
+      {#if erreur.details.length > 0}
+        <ul>
+          {#each erreur.details as detail}
+            <li><code>{detail}</code></li>
+          {/each}
+        </ul>
+      {/if}
+    </div>
+    <button class="secondaire" onclick={() => (erreur = null)}>Fermer</button>
+  </div>
+{/if}
+
+{#if message}
+  <div class="alerte succes" role="status">
+    <span>{message}</span>
+    <button class="secondaire" onclick={() => (message = '')}>Fermer</button>
+  </div>
+{/if}
+
+<main class="grille">
+  <section class="carte">
+    <h2>{enEdition ? `Modifier la personne ${enEdition.id}` : 'Ajouter une personne'}</h2>
+    <FormulairePersonne
+      initiale={enEdition}
+      onEnregistrer={enregistrer}
+      onAnnuler={() => (enEdition = null)}
+    />
+  </section>
+
+  <section class="carte">
+    <h2>Rechercher par id</h2>
+    <form class="recherche" onsubmit={rechercher}>
+      <input type="number" min="1" placeholder="par exemple 1" bind:value={idRecherche} />
+      <button type="submit">Rechercher</button>
+    </form>
+    {#if trouvee}
+      <div class="trouvee">
+        <strong>#{trouvee.id} · {trouvee.prenom} {trouvee.nom}</strong>
+        <span>{trouvee.dateNaissance} · {trouvee.adresse} · {trouvee.telephone}</span>
+        <button class="secondaire" onclick={() => (enEdition = trouvee)}>Modifier</button>
+      </div>
+    {:else}
+      <p class="discret">Essayez aussi un id qui n'existe pas, 9999 : le Fault s'affiche en haut de la page.</p>
+    {/if}
+  </section>
+
+  <section class="carte large">
+    <div class="titre-ligne">
+      <h2>Personnes</h2>
+      <button class="secondaire" onclick={charger}>Actualiser</button>
+    </div>
+    {#if chargement}
+      <p class="vide">Chargement…</p>
+    {:else}
+      <ListePersonnes {personnes} onModifier={(p) => (enEdition = p)} onSupprimer={supprimer} />
+    {/if}
+  </section>
+</main>
+<!--/SNIP-->
+  <p>Ce qui a changé depuis l'étape 27 :</p>
+  <ul>
+    <li><strong>Quatre états de plus</strong> : <code>message</code> (la confirmation verte), <code>enEdition</code> (la personne dans le formulaire), <code>idRecherche</code> (relié au champ de recherche par <code>bind:value</code>) et <code>trouvee</code> (le résultat).</li>
+    <li><strong><code>executer(action)</code></strong> : à l'étape 27, <code>charger</code> avait son propre <code>try/catch</code>. Les quatre actions ayant besoin du même, on l'écrit une seule fois : <code>executer</code> efface l'erreur, lance l'action, garde l'<code>ErreurSoap</code> si elle échoue, et renvoie <code>true</code> ou <code>false</code>. Chaque action ne contient plus que ce qui lui est propre.</li>
+    <li><strong><code>enregistrer(p, id)</code></strong> : <code>id === null</code> → <code>ajouterPersonne(p)</code> ; sinon <code>modifierPersonne({ ...p, id })</code>, qui ajoute l'id aux champs du formulaire. Si c'est réussi : formulaire fermé, liste rechargée. Elle renvoie <code>ok</code>, que le formulaire attend.</li>
+    <li><strong><code>supprimer(p)</code></strong> : <code>confirm(…)</code> ouvre la boîte de confirmation du navigateur ; <strong>Annuler</strong> renvoie <code>false</code> et l'on s'arrête là.</li>
+    <li><strong><code>rechercher(e)</code></strong> : champ vide, on ne dérange pas le serveur. <code>const id = idRecherche</code> fige la valeur : à l'intérieur de la fonction fléchée, TypeScript ne peut pas être sûr qu'une variable <code>let</code> n'a pas changé entre-temps, alors qu'une <code>const</code> ne change pas.</li>
+    <li><strong>Le HTML</strong> : un bandeau vert pour <code>message</code>, la carte du formulaire (<code>initiale={enEdition}</code>), la carte de recherche, et la liste, enfin branchée : <code>onModifier={(p) =&gt; (enEdition = p)}</code> remplit le formulaire, <code>onSupprimer={supprimer}</code> passe la fonction elle-même.</li>
+  </ul>
+
+  <h3>Vérifier, et provoquer les erreurs depuis l'interface</h3>
   <ol class="steps-list">
-    <li>Recherchez l'id <code>9999</code> : « Personne introuvable : 9999 » s'affiche.</li>
-    <li>Ajoutez une personne dont le nom n'est fait que d'<strong>espaces</strong>. L'attribut <code>required</code> laisse passer (le champ n'est pas vide), mais le backend refuse : « Validation error », et le détail <code>cvc-pattern-valid</code>. C'est la preuve que la validation du backend reste indispensable.</li>
-    <li>Ajoutez une adresse avec <code>&amp;</code> : grâce à <code>echapper()</code>, tout se passe bien.</li>
+    <li>Ajoutez une personne : le message vert donne son id, la liste se met à jour, le formulaire se vide.</li>
+    <li>Cliquez sur <strong>Modifier</strong> : le formulaire se remplit et son titre devient « Modifier la personne 1 ». Changez le prénom, enregistrez.</li>
+    <li>Recherchez l'id de cette personne, puis <code>9999</code> : « Personne introuvable : 9999 » s'affiche, avec <code>HTTP 500</code>.</li>
+    <li>Ajoutez une personne dont le nom n'est fait que d'<strong>espaces</strong>. L'attribut <code>required</code> laisse passer (le champ n'est pas vide), mais le backend refuse : « Validation error », avec le détail <code>cvc-pattern-valid</code>. La saisie est gardée. C'est la preuve que la validation du backend reste indispensable.</li>
+    <li>Ajoutez une adresse avec <code>&amp;</code> et <code>&lt;</code> : grâce à <code>echapper()</code>, tout se passe bien, et elle s'affiche intacte.</li>
+    <li>Supprimez une personne : la confirmation s'ouvre, puis la liste se met à jour.</li>
   </ol>
+  <h3>Testez-vous</h3>
+  <div class="quiz">
+    <details><summary>Pourquoi le formulaire ne se vide-t-il pas après une erreur de validation ?</summary><p><code>enregistrer</code> renvoie <code>false</code> (c'est le résultat d'<code>executer</code>), et <code>envoyer</code> ne vide le formulaire que si <code>ok</code> vaut <code>true</code>. L'utilisateur corrige sa saisie au lieu de tout retaper.</p></details>
+    <details><summary>Comment le même formulaire sait-il s'il ajoute ou s'il modifie ?</summary><p>Par sa prop <code>initiale</code>, qui vient de <code>enEdition</code> dans <code>App</code>. <code>null</code> : il appelle <code>onEnregistrer(p, null)</code>, donc un ajout. Une personne : <code>onEnregistrer(p, initiale.id)</code>, donc une modification.</p></details>
+  </div>
   <div class="checkpoint"><p class="cp-t"><svg class="ico" aria-hidden="true"><use href="#i-flag"/></svg>Point de contrôle</p>
     <p>Les cinq opérations marchent depuis l'interface, la liste se met à jour après chaque action, et les deux erreurs (9999, nom en espaces) s'affichent en clair. Postman voit les mêmes données que la page.</p>
   </div>
 </section>
 
 <!-- ------------------------------------------------------------------ 29 -->
-<section class="step" data-step="29" data-part="soap" data-title="L'inspecteur d'enveloppes" data-min="30" hidden>
-  <p class="eyebrow">Étape 29 <span class="pill">30 min</span> <span class="pill yellow">c'est vous qui codez</span> <span class="pill tag-violet">TP 4 · SOAP</span></p>
+<section class="step" data-step="29" data-part="soap" data-title="L'inspecteur d'enveloppes" data-min="25" hidden>
+  <p class="eyebrow">Étape 29 <span class="pill">25 min</span> <span class="pill yellow">code complet</span> <span class="pill tag-violet">TP 4 · SOAP</span></p>
   <h2>L'inspecteur d'enveloppes</h2>
   <p>Chaque client du dépôt montre les messages réellement échangés : la console XML du client React, l'inspecteur JSON du client Vue, le laboratoire Protobuf du client Angular. C'est le support de la démonstration. Pour SOAP : un panneau qui affiche les dernières enveloppes envoyées et reçues, avec le statut et la durée.</p>
 
-  <h3>1. Dans <code>soap.ts</code> : prévenir sans connaître Svelte</h3>
-  <p><code>soap.ts</code> doit rester indépendant de Svelte. On utilise donc un <strong>abonnement</strong>, comme <code>addEventListener</code> : qui veut être prévenu donne une fonction, et <code>appelerSoap</code> l'appelle après chaque échange.</p>
-<!--SNIP lang="ts" title="src/api/soap.ts : à ajouter (à compléter)"-->
-export interface Echange {
-  requete: string          // l'enveloppe envoyée
-  reponse: string          // le texte reçu ('' si rien n'est revenu)
-  statut: number | null    // null : la requête n'est jamais arrivée
-  duree: number            // en millisecondes
-}
+  <h3>1. Dans <code>soap.ts</code> : rien à ajouter</h3>
+  <p>La partie « 2. Les abonnés » est déjà là depuis l'étape 25 : <code>appelerSoap</code> prévient les abonnés après chaque échange, réussi ou non. Il suffit maintenant que <code>App</code> s'abonne. C'est tout l'intérêt de ce mécanisme : <code>soap.ts</code> ne connaît ni Svelte, ni l'inspecteur.</p>
 
-const ecouteurs: ((e: Echange) => void)[] = []
+  <h3>2. Le composant <code>src/lib/Inspecteur.svelte</code></h3>
+<!--SNIP lang="svelte" title="src/lib/Inspecteur.svelte"-->
+<script lang="ts">
+  // Inspecteur : montre les enveloppes réellement échangées avec le serveur,
+  // comme l'onglet Réseau de F12, mais lisibles et toujours sous les yeux.
+  import type { Echange } from '../api/soap'
 
-/** S'abonner aux échanges. Renvoie la fonction qui désabonne. */
-export function surEchange(ecouteur: (e: Echange) => void): () => void {
-  // À vous : ajouter l'écouteur au tableau, et renvoyer une fonction qui l'en retire
-}
+  interface Props {
+    echanges: Echange[]
+  }
+  let { echanges }: Props = $props()
 
-// Dans appelerSoap : noter performance.now() avant le fetch, puis prévenir
-// chaque écouteur, après la lecture du texte et dans le cas « injoignable »
+  // Le nom de l'opération : le premier élément du Body de la requête
+  function operation(requete: string): string {
+    return /<soapenv:Body><p:(\w+)/.exec(requete)?.[1] ?? '?'
+  }
+
+  // Le serveur renvoie tout sur une seule ligne. On passe à la ligne entre
+  // deux balises, puis on décale chaque ligne selon sa profondeur.
+  function joli(xml: string): string {
+    if (!xml) return '(corps vide)'
+    let profondeur = 0
+    return xml
+      .replace(/>\s*</g, '>\n<')
+      .split('\n')
+      .map((ligne) => {
+        if (ligne.startsWith('</')) profondeur-- // balise fermante : on remonte
+        const decalee = '  '.repeat(Math.max(profondeur, 0)) + ligne
+        const ouvranteSeule =
+          ligne.startsWith('<') &&
+          !ligne.startsWith('</') &&
+          !ligne.startsWith('<?') &&
+          !ligne.endsWith('/>') &&
+          !ligne.includes('</')
+        if (ouvranteSeule) profondeur++ // balise ouvrante seule : on descend
+        return decalee
+      })
+      .join('\n')
+  }
+</script>
+
+<div class="titre-ligne">
+  <h2>Inspecteur SOAP</h2>
+  <span class="discret">les derniers échanges, le plus récent en haut</span>
+</div>
+
+{#if echanges.length === 0}
+  <p class="vide">Aucun échange pour l'instant.</p>
+{:else}
+  {#each echanges as e, i}
+    <details class="echange" open={i === 0}>
+      <summary>
+        <span class="badge {e.statut === 200 ? 'ok' : 'ko'}">{e.statut ?? 'aucune réponse'}</span>
+        <code>{operation(e.requete)}</code>
+        <span class="discret">{Math.round(e.duree)} ms</span>
+      </summary>
+      <div class="deux-colonnes">
+        <div>
+          <h3>Requête envoyée</h3>
+          <pre>{joli(e.requete)}</pre>
+        </div>
+        <div>
+          <h3>Réponse reçue</h3>
+          <pre>{joli(e.reponse)}</pre>
+        </div>
+      </div>
+    </details>
+  {/each}
+{/if}
 <!--/SNIP-->
-
-  <h3>2. Dans <code>App.svelte</code> et <code>lib/Inspecteur.svelte</code></h3>
   <ul>
-    <li><code>let echanges = $state&lt;Echange[]&gt;([])</code>, puis <code>onMount(() =&gt; surEchange((e) =&gt; { echanges = [e, ...echanges].slice(0, 10) }))</code> : les dix derniers, le plus récent en haut.</li>
-    <li>Pourquoi dans <code>onMount</code> et pas directement dans le script ? Si <code>onMount</code> renvoie une fonction, Svelte l'appelle quand le composant disparaît. Le désabonnement est automatique. Sans cela, chaque rechargement à chaud de Vite ajouterait un abonné de plus, et chaque échange s'afficherait deux, trois, quatre fois.</li>
-    <li><code>Inspecteur.svelte</code> reçoit <code>echanges</code> en prop et affiche, pour chacun : le statut (vert si 200, rouge sinon), la durée, puis la requête et la réponse dans des <code>&lt;pre&gt;</code>.</li>
+    <li><code>import type { Echange } from '../api/soap'</code> : le composant n'importe qu'un <strong>type</strong> de <code>soap.ts</code>, jamais ses fonctions. Il affiche ce qu'on lui donne.</li>
+    <li><code>operation()</code> retrouve le nom de l'opération dans la requête avec une expression régulière : <code>&lt;soapenv:Body&gt;&lt;p:(\w+)</code> capture le mot qui suit <code>&lt;p:</code>. <code>?.[1]</code> prend ce mot s'il a été trouvé.</li>
+    <li><code>joli()</code> rend le XML lisible. <code>replace(/&gt;\s*&lt;/g, '&gt;\n&lt;')</code> passe à la ligne entre deux balises ; puis chaque ligne est décalée selon sa profondeur : une balise fermante remonte d'un cran, une balise ouvrante seule descend d'un cran. Les lignes comme <code>&lt;ns2:id&gt;1&lt;/ns2:id&gt;</code> ne changent rien.</li>
+    <li><code>{#each echanges as e, i}</code> : <code>i</code> est la position. <code>open={i === 0}</code> déplie seulement l'échange le plus récent.</li>
+    <li><code>class="badge {e.statut === 200 ? 'ok' : 'ko'}"</code> : la classe dépend du statut, vert pour 200, rouge sinon. <code>{e.statut ?? 'aucune réponse'}</code> remplace <code>null</code> par un texte.</li>
+    <li><code>&lt;details&gt;</code> et <code>&lt;summary&gt;</code> sont du HTML standard : un bloc qui se replie et se déplie au clic, sans une ligne de JavaScript.</li>
   </ul>
+
+  <h3>3. <code>src/App.svelte</code> : la version finale</h3>
+  <p>Remplacez une dernière fois tout le contenu du fichier :</p>
+<!--SNIP lang="svelte" title="src/App.svelte (version finale)"-->
+<script lang="ts">
+  // App : le seul composant qui a un état et qui appelle le service.
+  // Les données DESCENDENT vers les composants (props) ;
+  // les actions REMONTENT vers App (fonctions onModifier, onEnregistrer...).
+  import { onMount } from 'svelte'
+  import type { NouvellePersonne, Personne } from './types'
+  import { ErreurSoap, surEchange, type Echange } from './api/soap'
+  import {
+    ajouterPersonne,
+    listerPersonnes,
+    modifierPersonne,
+    rechercherPersonne,
+    supprimerPersonne,
+  } from './api/personneService'
+  import ListePersonnes from './lib/ListePersonnes.svelte'
+  import FormulairePersonne from './lib/FormulairePersonne.svelte'
+  import Inspecteur from './lib/Inspecteur.svelte'
+
+  // ---- L'état de la page : quand une de ces variables change, l'affichage suit
+  let personnes = $state<Personne[]>([])
+  let chargement = $state(true)
+  let erreur = $state<ErreurSoap | null>(null)
+  let message = $state('') // la confirmation d'une action réussie
+  let enEdition = $state<Personne | null>(null) // la personne dans le formulaire, ou null
+  let idRecherche = $state<number | null>(null) // la valeur du champ de recherche
+  let trouvee = $state<Personne | null>(null) // le résultat de la recherche
+  let echanges = $state<Echange[]>([]) // les derniers échanges, pour l'inspecteur
+
+  const nombre = $derived(personnes.length)
+
+  // ---- Les quatre actions gèrent leurs erreurs de la même façon : une seule fonction.
+  // Elle exécute l'action ; en cas d'échec, elle garde l'erreur pour l'afficher.
+  // Elle renvoie true si tout s'est bien passé.
+  async function executer(action: () => Promise<void>): Promise<boolean> {
+    erreur = null
+    try {
+      await action()
+      return true
+    } catch (e) {
+      erreur = e instanceof ErreurSoap ? e : new ErreurSoap(String(e))
+      return false
+    }
+  }
+
+  async function charger() {
+    chargement = true
+    await executer(async () => {
+      personnes = await listerPersonnes()
+    })
+    chargement = false
+  }
+
+  // Appelée par le formulaire. id === null : ajout ; sinon : modification.
+  async function enregistrer(p: NouvellePersonne, id: number | null): Promise<boolean> {
+    message = ''
+    const ok = await executer(async () => {
+      if (id === null) {
+        const nouvelId = await ajouterPersonne(p)
+        message = `${p.prenom} ${p.nom} a été ajouté(e), avec l'id ${nouvelId}.`
+      } else {
+        await modifierPersonne({ ...p, id })
+        message = `La personne ${id} a été modifiée.`
+      }
+    })
+    if (ok) {
+      enEdition = null
+      trouvee = null
+      await charger()
+    }
+    return ok // le formulaire se vide seulement si c'est true
+  }
+
+  async function supprimer(p: Personne) {
+    if (!confirm(`Supprimer ${p.prenom} ${p.nom} (id ${p.id}) ?`)) return
+    message = ''
+    const ok = await executer(async () => {
+      await supprimerPersonne(p.id)
+      message = `La personne ${p.id} a été supprimée.`
+    })
+    if (ok) {
+      if (enEdition?.id === p.id) enEdition = null
+      trouvee = null
+      await charger()
+    }
+  }
+
+  async function rechercher(e: SubmitEvent) {
+    e.preventDefault()
+    message = ''
+    trouvee = null
+    const id = idRecherche
+    if (!id) return // champ vide : inutile de déranger le serveur
+    await executer(async () => {
+      trouvee = await rechercherPersonne(id)
+    })
+  }
+
+  onMount(() => {
+    // S'abonner aux échanges SOAP. surEchange renvoie la fonction qui désabonne :
+    // en la renvoyant ici, on laisse Svelte l'appeler quand le composant disparaît.
+    const desabonner = surEchange((e) => {
+      echanges = [e, ...echanges].slice(0, 8) // les 8 derniers, le plus récent en haut
+    })
+    charger()
+    return desabonner
+  })
+</script>
+
+<header class="entete">
+  <div>
+    <p class="surtitre">TP 4 · SOAP · Spring-WS</p>
+    <h1>Annuaire SOAP</h1>
+    <p class="discret">Chaque action envoie une enveloppe SOAP à <code>/ws</code>, relayée par Vite vers le port 8083.</p>
+  </div>
+  <span class="compteur">{nombre} {nombre > 1 ? 'personnes' : 'personne'}</span>
+</header>
+
+{#if erreur}
+  <div class="alerte erreur" role="alert">
+    <div>
+      <strong>{erreur.message}</strong>
+      {#if erreur.statut}<span class="badge ko">HTTP {erreur.statut}</span>{/if}
+      {#if erreur.details.length > 0}
+        <ul>
+          {#each erreur.details as detail}
+            <li><code>{detail}</code></li>
+          {/each}
+        </ul>
+      {/if}
+    </div>
+    <button class="secondaire" onclick={() => (erreur = null)}>Fermer</button>
+  </div>
+{/if}
+
+{#if message}
+  <div class="alerte succes" role="status">
+    <span>{message}</span>
+    <button class="secondaire" onclick={() => (message = '')}>Fermer</button>
+  </div>
+{/if}
+
+<main class="grille">
+  <section class="carte">
+    <h2>{enEdition ? `Modifier la personne ${enEdition.id}` : 'Ajouter une personne'}</h2>
+    <FormulairePersonne
+      initiale={enEdition}
+      onEnregistrer={enregistrer}
+      onAnnuler={() => (enEdition = null)}
+    />
+  </section>
+
+  <section class="carte">
+    <h2>Rechercher par id</h2>
+    <form class="recherche" onsubmit={rechercher}>
+      <input type="number" min="1" placeholder="par exemple 1" bind:value={idRecherche} />
+      <button type="submit">Rechercher</button>
+    </form>
+    {#if trouvee}
+      <div class="trouvee">
+        <strong>#{trouvee.id} · {trouvee.prenom} {trouvee.nom}</strong>
+        <span>{trouvee.dateNaissance} · {trouvee.adresse} · {trouvee.telephone}</span>
+        <button class="secondaire" onclick={() => (enEdition = trouvee)}>Modifier</button>
+      </div>
+    {:else}
+      <p class="discret">Essayez aussi un id qui n'existe pas, 9999 : le Fault s'affiche en haut de la page.</p>
+    {/if}
+  </section>
+
+  <section class="carte large">
+    <div class="titre-ligne">
+      <h2>Personnes</h2>
+      <button class="secondaire" onclick={charger}>Actualiser</button>
+    </div>
+    {#if chargement}
+      <p class="vide">Chargement…</p>
+    {:else}
+      <ListePersonnes {personnes} onModifier={(p) => (enEdition = p)} onSupprimer={supprimer} />
+    {/if}
+  </section>
+
+  <section class="carte large">
+    <Inspecteur {echanges} />
+  </section>
+</main>
+<!--/SNIP-->
+  <p>Par rapport à l'étape 28, seules cinq choses ont changé :</p>
+  <ol class="steps-list">
+    <li>L'import de <code>soap.ts</code> ajoute <code>surEchange</code> et le type <code>Echange</code> (<code>type</code> devant un nom importé : un import de type, effacé à la compilation).</li>
+    <li>L'import du composant <code>Inspecteur</code>.</li>
+    <li>Un état de plus : <code>let echanges = $state&lt;Echange[]&gt;([])</code>.</li>
+    <li><code>onMount</code> s'abonne aux échanges : chaque nouvel échange est placé en tête (<code>[e, ...echanges]</code>), et l'on garde les huit derniers (<code>slice(0, 8)</code>). On s'abonne <strong>avant</strong> <code>charger()</code>, pour voir aussi le tout premier appel.</li>
+    <li>Une dernière carte, en bas de la page : <code>&lt;Inspecteur {echanges} /&gt;</code>.</li>
+  </ol>
+  <div class="callout tip"><svg class="ico" aria-hidden="true"><use href="#i-bulb"/></svg><div>
+    <p class="lbl">Pourquoi s'abonner dans onMount, et renvoyer desabonner ?</p>
+    <p>Si la fonction passée à <code>onMount</code> renvoie une fonction, Svelte l'appelle quand le composant disparaît : le désabonnement est automatique. Sans cela, chaque rechargement à chaud de Vite (à chaque enregistrement d'un fichier) ajouterait un abonné de plus, et chaque échange s'afficherait deux, trois, quatre fois dans l'inspecteur.</p>
+  </div></div>
+  <h3>Testez-vous</h3>
   <div class="quiz">
-    <details><summary>Indice 1 : le désabonnement</summary><p><code>ecouteurs.push(ecouteur)</code>, puis <code>return () =&gt; { const i = ecouteurs.indexOf(ecouteur); if (i &gt;= 0) ecouteurs.splice(i, 1) }</code>.</p></details>
-    <details><summary>Indice 2 : rendre le XML lisible</summary><p>Le serveur renvoie tout sur une ligne. Un retour à la ligne entre deux balises suffit déjà : <code>xml.replace(/&gt;\s*&lt;/g, '&gt;\n&lt;')</code>. L'indentation est un bon exercice en plus : compter la profondeur en parcourant les lignes.</p></details>
+    <details><summary>Pourquoi écrire <code>echanges = [e, ...echanges]</code> plutôt que <code>echanges.unshift(e)</code> ?</summary><p>Les deux marchent avec Svelte 5, qui suit aussi les modifications d'un tableau <code>$state</code>. Mais créer un nouveau tableau rend l'intention évidente (« la liste devient… ») et permet d'enchaîner <code>.slice(0, 8)</code> pour limiter sa taille.</p></details>
+    <details><summary>L'onglet Réseau de <kbd>F12</kbd> montre déjà les échanges. À quoi sert l'inspecteur ?</summary><p>Il reste visible pendant la démonstration, remet le XML en forme, nomme l'opération, et montre aussi les appels qui n'ont jamais abouti (statut « aucune réponse »). Comparez les deux : ce sont exactement les mêmes textes.</p></details>
   </div>
   <div class="checkpoint"><p class="cp-t"><svg class="ico" aria-hidden="true"><use href="#i-flag"/></svg>Point de contrôle</p>
-    <p>Chaque action fait apparaître son échange. Le <code>Fault</code> de l'id 9999 s'affiche en rouge avec le statut 500. Comparez avec <kbd>F12</kbd> → Réseau → <code>ws</code> → Charge utile et Réponse : ce sont exactement les mêmes textes.</p>
+    <p>Chaque action fait apparaître son échange, une seule fois. Le <code>Fault</code> de l'id 9999 s'affiche en rouge avec le statut 500. Comparez avec <kbd>F12</kbd> → Réseau → <code>ws</code> → Charge utile et Réponse : ce sont les mêmes textes. Et <code>npm run check</code> répond <code>0 errors and 0 warnings</code>.</p>
   </div>
 </section>
 
 <!-- ------------------------------------------------------------------ 30 -->
 <section class="step" data-step="30" data-part="soap" data-title="Postman, README et livraison" data-min="30" hidden>
-  <p class="eyebrow">Étape 30 <span class="pill">30 min</span> <span class="pill tag-violet">TP 4 · SOAP</span></p>
+  <p class="eyebrow">Étape 30 <span class="pill">30 min</span> <span class="pill yellow">code complet</span> <span class="pill tag-violet">TP 4 · SOAP</span></p>
   <h2>Postman, README et livraison</h2>
-  <p>Le client marche. Il reste à le rendre comme les trois autres TP : une collection Postman avec des tests, un README, et le tout sur GitHub.</p>
+  <p>Le client marche. Il reste à le rendre comme les trois autres TP : la collection Postman dans le dépôt, le wrapper Maven, un README, et le tout sur GitHub.</p>
 
-  <h3>1. La collection Postman</h3>
-  <p>Créez la collection « SOAP · Gestion des Personnes », avec deux variables : <code>baseUrl</code> = <code>http://localhost:8083</code> et <code>personneId</code>. Deux dossiers, sur le modèle de JSON-RPC :</p>
-  <ul>
-    <li><strong>1. Scénario CRUD</strong> : ajouter (qui enregistre l'id dans <code>personneId</code>), lister, rechercher, modifier, supprimer, puis rechercher à nouveau (500 et <code>Fault</code> attendus).</li>
-    <li><strong>2. Erreurs</strong> : la date <code>15/05/2000</code>, <code>prenom</code> avant <code>nom</code>, un espace de noms modifié (404).</li>
-  </ul>
-  <p>Un exemple de test, pour l'ajout (onglet <strong>Scripts → Post-response</strong>). Écrivez les autres sur ce modèle :</p>
-<!--SNIP lang="ts" title="Postman : test de « ajouterPersonneRequest »"-->
-pm.test('HTTP 200', () => pm.response.to.have.status(200));
-// le préfixe (ns2:) peut changer : l'expression accepte n'importe quel préfixe
-const id = pm.response.text().match(/<(?:\w+:)?id>(\d+)<\//);
-pm.test('un id est renvoyé', () => pm.expect(id).to.not.be.null);
-pm.collectionVariables.set('personneId', id[1]);
+  <h3>1. Vérifier les types, puis compiler</h3>
+<!--SNIP lang="powershell" title="Terminal, dans 04-soap/frontend"-->
+npm run check
+npm run build
 <!--/SNIP-->
-  <p>Exportez-la (<strong>Export</strong>, format v2.1) dans <code>04-soap/postman/SOAP_Gestion_Personnes.postman_collection.json</code>, comme les collections des TP 1 et 2.</p>
-
-  <h3>2. Ranger le backend</h3>
   <ul>
-    <li>Ajoutez le wrapper Maven, pour lancer le backend sans Maven installé, comme les autres : dans <code>04-soap/SOAP</code>, lancez <code>mvn wrapper:wrapper</code>. Vous obtenez <code>mvnw</code>, <code>mvnw.cmd</code> et <code>.mvn/</code>, et <code>.\mvnw spring-boot:run</code> fonctionne.</li>
-    <li>Facultatif : renommer <code>04-soap/SOAP</code> en <code>04-soap/backend</code>, comme dans les autres TP (IntelliJ fermé). Pensez alors à remplacer <code>04-soap/SOAP/</code> par <code>04-soap/backend/</code> dans <code>docs/source/guide.html</code>, sinon <code>build.py</code> ne trouvera plus le code affiché à l'étape 23.</li>
+    <li><code>npm run check</code> lance <code>svelte-check</code> : il vérifie les types de tous les fichiers <code>.ts</code> et <code>.svelte</code>. Résultat attendu : <code>0 errors and 0 warnings</code>.</li>
+    <li><code>npm run build</code> produit la version de production dans <code>dist/</code> (ignoré par git). <code>npm run preview</code> la sert sur <code>http://localhost:4175</code>, avec le même proxy.</li>
   </ul>
 
-  <h3>3. Le README du TP</h3>
-  <p>Écrivez <code>04-soap/README.md</code> sur le modèle de <code>02-json-rpc/README.md</code> : <strong>Lancer</strong> (les deux terminaux), <strong>Opérations exposées</strong> (les cinq, avec leurs éléments), <strong>Erreurs</strong> (le tableau des cinq erreurs de l'étape 23), <strong>Le client Svelte</strong> (le proxy, et pourquoi), <strong>Tests Postman</strong>. Puis, dans le <code>README.md</code> à la racine, ajoutez la ligne du TP 4 au tableau, et les adresses <code>:8083/ws</code> et <code>:5175</code> au tableau des services.</p>
+  <h3>2. La collection Postman, dans le dépôt</h3>
+  <p>Rangez le fichier téléchargé à l'étape 23 dans <code>04-soap/postman/SOAP_Gestion_Personnes.postman_collection.json</code>, comme les collections des TP 1 et 2. Si vous l'avez modifiée dans Postman : clic droit sur la collection → <strong>Export</strong> → format <strong>v2.1</strong>.</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Dossier</th><th>Requête</th><th>Ce que vérifient les tests</th></tr></thead>
+    <tbody>
+      <tr><td rowspan="7">1. Scénario CRUD</td><td>Ajouter une personne</td><td>200, un id est renvoyé et gardé dans <code>personneId</code></td></tr>
+      <tr><td>Lister les personnes</td><td>200, la personne ajoutée est dans la liste</td></tr>
+      <tr><td>Rechercher une personne</td><td>200, nom <code>DIOP</code>, date <code>2000-05-15</code></td></tr>
+      <tr><td>Modifier une personne</td><td>200, <code>succes</code> = <code>true</code></td></tr>
+      <tr><td>Vérifier la modification</td><td>le prénom et l'adresse ont changé</td></tr>
+      <tr><td>Supprimer une personne</td><td>200, <code>succes</code> = <code>true</code></td></tr>
+      <tr><td>Rechercher après suppression (Fault)</td><td>500, <code>faultcode</code> Client, « Personne introuvable : … »</td></tr>
+      <tr><td rowspan="5">2. Erreurs</td><td>Date invalide (15/05/2000)</td><td>500, « Validation error », <code>cvc-datatype-valid</code></td></tr>
+      <tr><td>Ordre des éléments (prenom avant nom)</td><td>500, « Validation error », <code>cvc-complex-type</code></td></tr>
+      <tr><td>Nom fait d'espaces</td><td>500, « Validation error », <code>cvc-pattern-valid</code></td></tr>
+      <tr><td>Espace de noms inconnu (404)</td><td>404, corps vide</td></tr>
+      <tr><td>XML invalide : &amp; non échappé (400)</td><td>400, corps vide</td></tr>
+    </tbody>
+  </table></div>
+  <p>Les tests sont dans l'onglet <strong>Scripts → Post-response</strong> de chaque requête. Celui de l'ajout :</p>
+<!--SNIP lang="ts" title="Postman : les tests de « Ajouter une personne »"-->
+pm.test('HTTP 200', () => pm.response.to.have.status(200));
+const xml = pm.response.text();
+// lire('id') : le texte du premier élément <id>, quels que soient son préfixe (ns2:) et ses attributs
+const lire = (nom) => (xml.match(new RegExp('<(?:\\w+:)?' + nom + '(?:\\s[^>]*)?>([^<]*)</')) || [])[1];
+const id = lire('id');
+pm.test('un id est renvoyé', () => pm.expect(id).to.match(/^\d+$/));
+pm.collectionVariables.set('personneId', id); // pour les requêtes suivantes
+console.log('personneId =', id);
+<!--/SNIP-->
+  <ul>
+    <li><code>pm.test(nom, fonction)</code> : un test, affiché vert ou rouge dans l'onglet <strong>Test Results</strong>.</li>
+    <li><code>lire(nom)</code> cherche une balise avec une expression régulière : <code>(?:\w+:)?</code> accepte n'importe quel préfixe (ou aucun), <code>(?:\s[^&gt;]*)?</code> accepte des attributs (comme le <code>xml:lang</code> de <code>faultstring</code>), et <code>([^&lt;]*)</code> capture le texte. Dans le navigateur, on utilise <code>DOMParser</code> ; dans un test court, une expression régulière suffit.</li>
+    <li><code>pm.collectionVariables.set('personneId', id)</code> : la valeur est gardée dans la collection. Les requêtes suivantes écrivent <code>{{personneId}}</code> dans leur corps, et Postman la remplace avant l'envoi.</li>
+  </ul>
+  <p>Lancez la collection (<strong>Run collection</strong>) : <strong>12 requêtes, 31 tests, tous réussis</strong>.</p>
 
-  <h3>4. Envoyer sur GitHub</h3>
+  <h3>3. Le wrapper Maven</h3>
+  <p>Pour lancer le backend sans Maven installé, comme les autres TP :</p>
+<!--SNIP lang="powershell" title="Terminal, dans 04-soap/SOAP (IntelliJ peut rester ouvert)"-->
+mvn wrapper:wrapper
+.\mvnw spring-boot:run
+<!--/SNIP-->
+  <p>La première commande crée <code>mvnw</code>, <code>mvnw.cmd</code> et le dossier <code>.mvn/</code> : ce sont eux qu'un camarade utilisera, avec la seconde commande, sans rien installer d'autre que Java. Arrêtez l'application dans IntelliJ avant, sinon le port 8083 est déjà pris.</p>
+
+  <h3>4. Le README du TP</h3>
+  <p>Créez <code>04-soap/README.md</code>, sur le modèle de <code>02-json-rpc/README.md</code> :</p>
+<!--SNIP lang="md" title="04-soap/README.md"-->
+# 04 · SOAP
+
+Service web **SOAP 1.1** de gestion des personnes, avec un client **Svelte 5** et une collection **Postman**.
+
+```
+Navigateur (Svelte, :5175) ──POST /ws──▶ proxy Vite ──▶ Spring-WS (:8083) PersonneEndpoint
+                                                            │
+                                                PersonneService ─▶ JPA ─▶ H2
+```
+
+| Dossier                  | Contenu                                                                    |
+| ------------------------ | -------------------------------------------------------------------------- |
+| [`SOAP/`](SOAP/)         | Spring Boot, Spring Web Services, contrat `personnes.xsd`, Spring Data JPA, H2 |
+| [`frontend/`](frontend/) | Svelte 5, TypeScript, Vite                                                 |
+| [`postman/`](postman/)   | Collection : scénario CRUD + les erreurs, tests automatiques               |
+
+## Lancer
+
+```bash
+cd SOAP && ./mvnw spring-boot:run           # http://localhost:8083/ws
+cd frontend && npm install && npm run dev   # http://localhost:5175
+```
+
+Le contrat (WSDL), généré à partir du XSD : <http://localhost:8083/ws/personnes.wsdl>.
+
+## Opérations exposées
+
+Toutes les requêtes sont des `POST /ws` en `text/xml; charset=utf-8`. C'est le premier élément
+du `Body` (espace de noms `http://uasz.sn/personnes`) qui choisit l'opération.
+
+| Élément envoyé              | Contenu, dans cet ordre                                  | Réponse                     |
+| --------------------------- | -------------------------------------------------------- | --------------------------- |
+| `ajouterPersonneRequest`    | `nom`, `prenom`, `dateNaissance`, `adresse`, `telephone` | `id`                        |
+| `listerPersonnesRequest`    | (vide)                                                   | zéro ou plusieurs `personne` |
+| `rechercherPersonneRequest` | `id`                                                     | une `personne`              |
+| `modifierPersonneRequest`   | `id`, puis les cinq champs                               | `succes`                    |
+| `supprimerPersonneRequest`  | `id`                                                     | `succes`                    |
+
+## Erreurs
+
+| Cause                                   | Statut | Corps                                          |
+| --------------------------------------- | ------ | ---------------------------------------------- |
+| id inconnu                              | 500    | `Fault` : « Personne introuvable : 9999 »      |
+| date `15/05/2000`, nom fait d'espaces   | 500    | `Fault` : « Validation error » + détail `cvc-…` |
+| éléments dans le désordre               | 500    | `Fault` : « Validation error »                 |
+| espace de noms inconnu                  | 404    | vide                                           |
+| `&` non échappé (XML invalide)          | 400    | vide                                           |
+
+## Le client Svelte
+
+- `src/api/soap.ts` : construit l'enveloppe, l'envoie avec `fetch`, lit la réponse avec `DOMParser`
+  et transforme un `Fault` en `ErreurSoap`.
+- `src/api/personneService.ts` : une fonction par opération ; les composants ne voient jamais de XML.
+- Le backend n'a pas de configuration CORS (`OPTIONS /ws` répond 405) : le client appelle `/ws`
+  sur sa propre origine, et le **proxy de Vite** relaie vers le port 8083 (`vite.config.ts`).
+- L'**inspecteur** affiche les dernières enveloppes envoyées et reçues, avec le statut et la durée.
+
+## Tests Postman
+
+1. Importer [`postman/SOAP_Gestion_Personnes.postman_collection.json`](postman/SOAP_Gestion_Personnes.postman_collection.json).
+2. Démarrer le backend, puis lancer la collection avec le **Collection Runner**.
+
+Résultat attendu : 12 requêtes, 31 assertions réussies.
+<!--/SNIP-->
+  <p>Puis, dans le <code>README.md</code> à la racine du dépôt, ajoutez la ligne du TP 4 au premier tableau, juste sous celle de gRPC :</p>
+<!--SNIP lang="md" title="README.md (racine) : la ligne à ajouter au tableau"-->
+| 04  | [SOAP](04-soap/)             | Spring Boot 4 + Spring Web Services (port 8083)  | Svelte 5 + TypeScript   | ✅      | ✅ Terminé             |
+<!--/SNIP-->
+
+  <h3>5. Envoyer sur GitHub</h3>
 <!--SNIP lang="powershell" title="Terminal, dans web-services-uasz"-->
 git status
 git add 04-soap README.md
-git commit -m "Ajout du client SOAP (Svelte 5) et de la collection Postman"
+git commit -m "Ajout du TP SOAP : client Svelte 5, collection Postman, README"
 git push
 <!--/SNIP-->
-  <p>Avant le <code>commit</code>, lisez la sortie de <code>git status</code> : <code>node_modules/</code> et <code>target/</code> ne doivent pas apparaître (le <code>.gitignore</code> de la racine les exclut). N'ajoutez que ce qui concerne ce TP.</p>
+  <p>Avant le <code>commit</code>, lisez la sortie de <code>git status</code> : <code>node_modules/</code>, <code>dist/</code>, <code>target/</code> et <code>.idea/</code> ne doivent pas apparaître (le <code>.gitignore</code> de la racine les exclut). N'ajoutez que ce qui concerne ce TP.</p>
+<!--SNIP lang="text" title="04-soap/, une fois livré"-->
+04-soap/
+├── README.md
+├── SOAP/                  le backend Spring-WS (mvnw, pom.xml, src/)
+├── frontend/              le client Svelte (étapes 24 à 29)
+└── postman/
+    └── SOAP_Gestion_Personnes.postman_collection.json
+<!--/SNIP-->
 
   <h3>Testez-vous : le TP SOAP en cinq questions</h3>
   <div class="quiz">
@@ -1895,7 +3511,7 @@ git push
     <details><summary>Où l'adresse du backend est-elle écrite dans votre client ?</summary><p>À deux endroits seulement : <code>'/ws'</code> dans <code>soap.ts</code>, et la cible <code>http://localhost:8083</code> dans <code>vite.config.ts</code>.</p></details>
   </div>
   <div class="checkpoint"><p class="cp-t"><svg class="ico" aria-hidden="true"><use href="#i-flag"/></svg>Point de contrôle final</p>
-    <p>La consigne du TP est remplie : le serveur expose la ressource <code>Personne</code>, la collection Postman passe ses tests, et un client écrit dans une autre technologie que le serveur (Svelte et TypeScript, pas Java) fait les cinq opérations. Vous savez réexpliquer chaque ligne de <code>soap.ts</code>.</p>
+    <p>La consigne du TP est remplie : le serveur expose la ressource <code>Personne</code>, la collection Postman passe ses tests, et un client écrit dans une autre technologie que le serveur (Svelte et TypeScript, pas Java) fait les cinq opérations. Vous savez réexpliquer chaque partie de <code>soap.ts</code>.</p>
   </div>
 </section>
 

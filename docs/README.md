@@ -1,8 +1,8 @@
 # Site guide des TP Web Services
 
 Le cours « Connecter un frontend à un backend » (9 étapes), puis les TP pas à pas :
-XML-RPC avec React, JSON-RPC avec Vue, gRPC avec Angular, et SOAP avec Svelte, que l'on code soi-même
-en mode guidé (30 étapes).
+XML-RPC avec React, JSON-RPC avec Vue, gRPC avec Angular, et SOAP avec Svelte, construit fichier par fichier
+avec tout le code expliqué (30 étapes).
 Même présentation que le [codelab Spring Boot](https://massaly2609.github.io/codelab-spring-boot-uasz/).
 
 ## L'ouvrir

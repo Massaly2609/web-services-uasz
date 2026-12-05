@@ -26,7 +26,7 @@ PARTS = {
     "xmlrpc":  ("TP 1",              "XML-RPC · client React",            "orange"),
     "jsonrpc": ("TP 2",              "JSON-RPC · client Vue",             "blue"),
     "grpc":    ("TP 3 · notre exposé", "gRPC · client Angular",           "green"),
-    "soap":    ("TP 4 · mode guidé", "SOAP · client Svelte, c'est vous qui codez", "violet"),
+    "soap":    ("TP 4 · pas à pas", "SOAP · client Svelte, tout le code expliqué", "violet"),
 }
 
 # Captures : nom dans le site -> fichier source dans le dépôt (converti en JPEG si Pillow est installé)
@@ -228,12 +228,85 @@ def hl_log(src):
     return "\n".join(out)
 
 
+TOK_CSS = re.compile(r'(?P<com>/\*[\s\S]*?\*/)|(?P<str>"[^"\n]*"|\'[^\'\n]*\')'
+                     r'|(?P<prop>(?<=[{;\s])[a-z-]+(?=\s*:[^:{]*[;}\n]))|(?P<num>#[0-9a-fA-F]{3,8}\b|\b\d+(?:\.\d+)?(?:px|rem|em|ch|ms|s|%|fr)?\b)'
+                     r'|(?P<at>@[\w-]+)|(?P<other>[\s\S])')
+
+
+def hl_css(src):
+    out = []
+    for m in TOK_CSS.finditer(src):
+        k, t = m.lastgroup, m.group()
+        out.append(span({"com": "com", "str": "str", "prop": "key", "num": "num", "at": "kw"}[k], t)
+                   if k != "other" else esc(t))
+    return "".join(out)
+
+
+# Balisage Svelte/HTML : balises, attributs entre guillemets, expressions {…} et blocs {#if}…
+TOK_MARKUP = re.compile(r'(?P<com><!--[\s\S]*?-->)|(?P<tag></?[\w:.-]+)|(?P<str>"[^"]*")|(?P<end>/?>)'
+                        r'|(?P<expr>\{[#:/@][^}]*\}|\{[^}]*\})|(?P<other>[\s\S])')
+
+
+def hl_markup(src):
+    out = []
+    for m in TOK_MARKUP.finditer(src):
+        k, t = m.lastgroup, m.group()
+        if k == "com":
+            out.append(span("com", t))
+        elif k in ("tag", "end"):
+            out.append(span("kw", t))
+        elif k == "str":
+            out.append(span("str", t))
+        elif k == "expr":
+            out.append(span("ann", t) if t[1:2] in "#:/@" else esc("{") + hl_ts(t[1:-1]) + esc("}"))
+        else:
+            out.append(esc(t))
+    return "".join(out)
+
+
+def hl_svelte(src):
+    """<script> en TypeScript, <style> en CSS, le reste en balisage."""
+    out, pos = [], 0
+    for m in re.finditer(r"(<script[^>]*>)([\s\S]*?)(</script>)|(<style[^>]*>)([\s\S]*?)(</style>)", src):
+        out.append(hl_markup(src[pos:m.start()]))
+        if m.group(1):
+            out.append(span("kw", m.group(1)) + hl_ts(m.group(2)) + span("kw", m.group(3)))
+        else:
+            out.append(span("kw", m.group(4)) + hl_css(m.group(5)) + span("kw", m.group(6)))
+        pos = m.end()
+    out.append(hl_markup(src[pos:]))
+    return "".join(out)
+
+
+def hl_md(src):
+    lines = []
+    for line in src.split("\n"):
+        if line.startswith("#"):
+            lines.append(span("kw", line))
+        elif line.startswith(("|", "```")):
+            lines.append(span("com", line))
+        else:
+            lines.append(hl_inline_code(line))
+    return "\n".join(lines)
+
+
+def hl_inline_code(t):
+    out, pos = [], 0
+    for m in re.finditer(r"`[^`]+`", t):
+        out.append(esc(t[pos:m.start()]))
+        out.append(span("str", m.group()))
+        pos = m.end()
+    out.append(esc(t[pos:]))
+    return "".join(out)
+
+
 HIGHLIGHT = {"java": hl_java, "ts": hl_ts, "proto": hl_proto, "properties": hl_props, "yaml": hl_yaml,
              "json": hl_json, "xml": hl_xml, "shell": hl_shell, "powershell": hl_shell, "http": hl_http,
-             "log": hl_log, "text": esc}
+             "log": hl_log, "text": esc, "svelte": hl_svelte, "html": hl_markup, "css": hl_css, "md": hl_md}
 LANG_LABEL = {"java": "Java", "ts": "TypeScript", "proto": "Protobuf", "properties": "Properties", "yaml": "YAML",
               "json": "JSON", "xml": "XML", "shell": "Terminal", "powershell": "PowerShell", "http": "HTTP",
-              "log": "Console", "text": "Texte"}
+              "log": "Console", "text": "Texte", "svelte": "Svelte", "html": "HTML", "css": "CSS",
+              "md": "Markdown"}
 
 
 def code_block(code, lang, title):
@@ -335,7 +408,7 @@ def diagram_archi(prefix):
         ("React", ":5173 · TP 1", "orange", "XML-RPC · text/xml", "POST /RPC2 via le proxy Vite", "Apache XML-RPC", ":8081"),
         ("Vue", ":5174 · TP 2", "blue", "JSON-RPC · application/json", "POST /jsonrpc via le proxy Vite", "Spring MVC", ":8082"),
         ("Angular", ":4200 · TP 3", "green", "gRPC-Web · Protobuf", "direct : le serveur autorise CORS", "Armeria gRPC", ":9090"),
-        ("Svelte", ":5175 · TP 4, à vous", "violet", "SOAP · text/xml", "POST /ws via le proxy Vite", "Spring-WS", ":8083"),
+        ("Svelte", ":5175 · TP 4", "violet", "SOAP · text/xml", "POST /ws via le proxy Vite", "Spring-WS", ":8083"),
     ]
     b.append(r.text(22, 36, "frontend (navigateur)", "sv-hand sv-blue", 23, "start"))
     b.append(r.text(582, 36, "backend (Spring Boot)", "sv-hand sv-blue", 23, "start"))
@@ -581,6 +654,9 @@ def build(template):
     out = out.replace("<!--STEPLIST-->", programme)
     out = out.replace("<!--SIDEBAR-->", "".join(laterale))
     out = out.replace("<!--NB_ETAPES-->", str(len(etapes)))
+    # Durée totale, arrondie à la demi-heure : « 7 h », « 7 h 30 »
+    total = round(sum(int(d) for _, _, _, d in etapes if d.isdigit()) / 30) * 30
+    out = out.replace("<!--DUREE-->", "%d h" % (total // 60) + (" 30" if total % 60 else ""))
     return out
 
 

@@ -1,0 +1,585 @@
+{
+  "info": {
+    "name": "SOAP · Gestion des Personnes",
+    "description": "Tests du service SOAP (Spring-WS, endpoint `PersonneEndpoint`).\n\n* Serveur : `http://localhost:8083/ws`, contrat : `http://localhost:8083/ws/personnes.wsdl`\n* Toutes les requêtes sont des `POST` `text/xml; charset=utf-8` : une enveloppe SOAP 1.1\n* L'opération est choisie par le premier élément du `Body`\n\nLancer le dossier **1. Scénario CRUD** avec le *Collection Runner* : `Ajouter` garde l'identifiant créé dans la variable `personneId`.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Scénario CRUD",
+      "item": [
+        {
+          "name": "Ajouter une personne",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const xml = pm.response.text();",
+                  "// lire('id') : le texte du premier élément <id>, quels que soient son préfixe (ns2:) et ses attributs",
+                  "const lire = (nom) => (xml.match(new RegExp('<(?:\\\\w+:)?' + nom + '(?:\\\\s[^>]*)?>([^<]*)</')) || [])[1];",
+                  "const id = lire('id');",
+                  "pm.test('un id est renvoyé', () => pm.expect(id).to.match(/^\\d+$/));",
+                  "pm.collectionVariables.set('personneId', id); // pour les requêtes suivantes",
+                  "console.log('personneId =', id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "text/xml; charset=utf-8"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"\n                  xmlns:p=\"http://uasz.sn/personnes\">\n   <soapenv:Header/>\n   <soapenv:Body>\n      <p:ajouterPersonneRequest>\n         <p:nom>DIOP</p:nom>\n         <p:prenom>Amadou</p:prenom>\n         <p:dateNaissance>2000-05-15</p:dateNaissance>\n         <p:adresse>Ziguinchor</p:adresse>\n         <p:telephone>771234567</p:telephone>\n      </p:ajouterPersonneRequest>\n   </soapenv:Body>\n</soapenv:Envelope>",
+              "options": {
+                "raw": {
+                  "language": "xml"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/ws",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "ws"
+              ]
+            },
+            "description": "ajouterPersonneRequest → ajouterPersonneResponse : <id>. L'id est gardé dans la variable personneId."
+          }
+        },
+        {
+          "name": "Lister les personnes",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const xml = pm.response.text();",
+                  "// lire('id') : le texte du premier élément <id>, quels que soient son préfixe (ns2:) et ses attributs",
+                  "const lire = (nom) => (xml.match(new RegExp('<(?:\\\\w+:)?' + nom + '(?:\\\\s[^>]*)?>([^<]*)</')) || [])[1];",
+                  "pm.test('réponse listerPersonnesResponse', () => pm.expect(xml).to.include('listerPersonnesResponse'));",
+                  "pm.test('la personne ajoutée est dans la liste', () => pm.expect(xml).to.match(new RegExp('<(?:\\\\w+:)?id>' + pm.collectionVariables.get('personneId') + '</')));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "text/xml; charset=utf-8"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"\n                  xmlns:p=\"http://uasz.sn/personnes\">\n   <soapenv:Header/>\n   <soapenv:Body>\n      <p:listerPersonnesRequest/>\n   </soapenv:Body>\n</soapenv:Envelope>",
+              "options": {
+                "raw": {
+                  "language": "xml"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/ws",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "ws"
+              ]
+            },
+            "description": "listerPersonnesRequest (corps vide) → zéro, une ou plusieurs <personne>."
+          }
+        },
+        {
+          "name": "Rechercher une personne",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const xml = pm.response.text();",
+                  "// lire('id') : le texte du premier élément <id>, quels que soient son préfixe (ns2:) et ses attributs",
+                  "const lire = (nom) => (xml.match(new RegExp('<(?:\\\\w+:)?' + nom + '(?:\\\\s[^>]*)?>([^<]*)</')) || [])[1];",
+                  "pm.test('nom = DIOP', () => pm.expect(lire('nom')).to.eql('DIOP'));",
+                  "pm.test('date au format xs:date', () => pm.expect(lire('dateNaissance')).to.eql('2000-05-15'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "text/xml; charset=utf-8"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"\n                  xmlns:p=\"http://uasz.sn/personnes\">\n   <soapenv:Header/>\n   <soapenv:Body>\n      <p:rechercherPersonneRequest>\n         <p:id>{{personneId}}</p:id>\n      </p:rechercherPersonneRequest>\n   </soapenv:Body>\n</soapenv:Envelope>",
+              "options": {
+                "raw": {
+                  "language": "xml"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/ws",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "ws"
+              ]
+            },
+            "description": "rechercherPersonneRequest → une <personne>."
+          }
+        },
+        {
+          "name": "Modifier une personne",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const xml = pm.response.text();",
+                  "// lire('id') : le texte du premier élément <id>, quels que soient son préfixe (ns2:) et ses attributs",
+                  "const lire = (nom) => (xml.match(new RegExp('<(?:\\\\w+:)?' + nom + '(?:\\\\s[^>]*)?>([^<]*)</')) || [])[1];",
+                  "pm.test('succes = true', () => pm.expect(lire('succes')).to.eql('true'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "text/xml; charset=utf-8"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"\n                  xmlns:p=\"http://uasz.sn/personnes\">\n   <soapenv:Header/>\n   <soapenv:Body>\n      <p:modifierPersonneRequest>\n         <p:id>{{personneId}}</p:id>\n         <p:nom>DIOP</p:nom>\n         <p:prenom>Amadou Lamine</p:prenom>\n         <p:dateNaissance>2000-05-15</p:dateNaissance>\n         <p:adresse>Dakar</p:adresse>\n         <p:telephone>781112233</p:telephone>\n      </p:modifierPersonneRequest>\n   </soapenv:Body>\n</soapenv:Envelope>",
+              "options": {
+                "raw": {
+                  "language": "xml"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/ws",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "ws"
+              ]
+            },
+            "description": "modifierPersonneRequest : l'id, puis les cinq champs dans l'ordre du XSD → <succes>."
+          }
+        },
+        {
+          "name": "Vérifier la modification",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const xml = pm.response.text();",
+                  "// lire('id') : le texte du premier élément <id>, quels que soient son préfixe (ns2:) et ses attributs",
+                  "const lire = (nom) => (xml.match(new RegExp('<(?:\\\\w+:)?' + nom + '(?:\\\\s[^>]*)?>([^<]*)</')) || [])[1];",
+                  "pm.test('prenom modifié', () => pm.expect(lire('prenom')).to.eql('Amadou Lamine'));",
+                  "pm.test('adresse modifiée', () => pm.expect(lire('adresse')).to.eql('Dakar'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "text/xml; charset=utf-8"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"\n                  xmlns:p=\"http://uasz.sn/personnes\">\n   <soapenv:Header/>\n   <soapenv:Body>\n      <p:rechercherPersonneRequest>\n         <p:id>{{personneId}}</p:id>\n      </p:rechercherPersonneRequest>\n   </soapenv:Body>\n</soapenv:Envelope>",
+              "options": {
+                "raw": {
+                  "language": "xml"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/ws",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "ws"
+              ]
+            },
+            "description": "La personne relue doit porter les nouvelles valeurs."
+          }
+        },
+        {
+          "name": "Supprimer une personne",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const xml = pm.response.text();",
+                  "// lire('id') : le texte du premier élément <id>, quels que soient son préfixe (ns2:) et ses attributs",
+                  "const lire = (nom) => (xml.match(new RegExp('<(?:\\\\w+:)?' + nom + '(?:\\\\s[^>]*)?>([^<]*)</')) || [])[1];",
+                  "pm.test('succes = true', () => pm.expect(lire('succes')).to.eql('true'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "text/xml; charset=utf-8"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"\n                  xmlns:p=\"http://uasz.sn/personnes\">\n   <soapenv:Header/>\n   <soapenv:Body>\n      <p:supprimerPersonneRequest>\n         <p:id>{{personneId}}</p:id>\n      </p:supprimerPersonneRequest>\n   </soapenv:Body>\n</soapenv:Envelope>",
+              "options": {
+                "raw": {
+                  "language": "xml"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/ws",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "ws"
+              ]
+            },
+            "description": "supprimerPersonneRequest → <succes>."
+          }
+        },
+        {
+          "name": "Rechercher après suppression (Fault)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 500 (SOAP Fault)', () => pm.response.to.have.status(500));",
+                  "const xml = pm.response.text();",
+                  "// lire('id') : le texte du premier élément <id>, quels que soient son préfixe (ns2:) et ses attributs",
+                  "const lire = (nom) => (xml.match(new RegExp('<(?:\\\\w+:)?' + nom + '(?:\\\\s[^>]*)?>([^<]*)</')) || [])[1];",
+                  "pm.test('faultcode = Client', () => pm.expect(lire('faultcode')).to.match(/Client$/));",
+                  "pm.test('Personne introuvable', () => pm.expect(lire('faultstring')).to.eql('Personne introuvable : ' + pm.collectionVariables.get('personneId')));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "text/xml; charset=utf-8"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"\n                  xmlns:p=\"http://uasz.sn/personnes\">\n   <soapenv:Header/>\n   <soapenv:Body>\n      <p:rechercherPersonneRequest>\n         <p:id>{{personneId}}</p:id>\n      </p:rechercherPersonneRequest>\n   </soapenv:Body>\n</soapenv:Envelope>",
+              "options": {
+                "raw": {
+                  "language": "xml"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/ws",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "ws"
+              ]
+            },
+            "description": "La personne n'existe plus : PersonneIntrouvableException devient un SOAP Fault, statut 500."
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Erreurs",
+      "item": [
+        {
+          "name": "Date invalide (15/05/2000)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 500 (SOAP Fault)', () => pm.response.to.have.status(500));",
+                  "const xml = pm.response.text();",
+                  "// lire('id') : le texte du premier élément <id>, quels que soient son préfixe (ns2:) et ses attributs",
+                  "const lire = (nom) => (xml.match(new RegExp('<(?:\\\\w+:)?' + nom + '(?:\\\\s[^>]*)?>([^<]*)</')) || [])[1];",
+                  "pm.test('faultstring = Validation error', () => pm.expect(lire('faultstring')).to.eql('Validation error'));",
+                  "pm.test('détail : cvc-datatype-valid', () => pm.expect(xml).to.include('cvc-datatype-valid'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "text/xml; charset=utf-8"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"\n                  xmlns:p=\"http://uasz.sn/personnes\">\n   <soapenv:Header/>\n   <soapenv:Body>\n      <p:ajouterPersonneRequest>\n         <p:nom>DIOP</p:nom>\n         <p:prenom>Amadou</p:prenom>\n         <p:dateNaissance>15/05/2000</p:dateNaissance>\n         <p:adresse>Ziguinchor</p:adresse>\n         <p:telephone>771234567</p:telephone>\n      </p:ajouterPersonneRequest>\n   </soapenv:Body>\n</soapenv:Envelope>",
+              "options": {
+                "raw": {
+                  "language": "xml"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/ws",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "ws"
+              ]
+            },
+            "description": "xs:date attend AAAA-MM-JJ. Refusé par PayloadValidatingInterceptor, avant l'endpoint."
+          }
+        },
+        {
+          "name": "Ordre des éléments (prenom avant nom)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 500 (SOAP Fault)', () => pm.response.to.have.status(500));",
+                  "const xml = pm.response.text();",
+                  "// lire('id') : le texte du premier élément <id>, quels que soient son préfixe (ns2:) et ses attributs",
+                  "const lire = (nom) => (xml.match(new RegExp('<(?:\\\\w+:)?' + nom + '(?:\\\\s[^>]*)?>([^<]*)</')) || [])[1];",
+                  "pm.test('faultstring = Validation error', () => pm.expect(lire('faultstring')).to.eql('Validation error'));",
+                  "pm.test('détail : cvc-complex-type', () => pm.expect(xml).to.include('cvc-complex-type'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "text/xml; charset=utf-8"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"\n                  xmlns:p=\"http://uasz.sn/personnes\">\n   <soapenv:Header/>\n   <soapenv:Body>\n      <p:ajouterPersonneRequest>\n         <p:prenom>Amadou</p:prenom>\n         <p:nom>DIOP</p:nom>\n         <p:dateNaissance>2000-05-15</p:dateNaissance>\n         <p:adresse>Ziguinchor</p:adresse>\n         <p:telephone>771234567</p:telephone>\n      </p:ajouterPersonneRequest>\n   </soapenv:Body>\n</soapenv:Envelope>",
+              "options": {
+                "raw": {
+                  "language": "xml"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/ws",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "ws"
+              ]
+            },
+            "description": "xs:sequence impose l'ordre des éléments."
+          }
+        },
+        {
+          "name": "Nom fait d'espaces",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 500 (SOAP Fault)', () => pm.response.to.have.status(500));",
+                  "const xml = pm.response.text();",
+                  "// lire('id') : le texte du premier élément <id>, quels que soient son préfixe (ns2:) et ses attributs",
+                  "const lire = (nom) => (xml.match(new RegExp('<(?:\\\\w+:)?' + nom + '(?:\\\\s[^>]*)?>([^<]*)</')) || [])[1];",
+                  "pm.test('faultstring = Validation error', () => pm.expect(lire('faultstring')).to.eql('Validation error'));",
+                  "pm.test('détail : cvc-pattern-valid', () => pm.expect(xml).to.include('cvc-pattern-valid'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "text/xml; charset=utf-8"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"\n                  xmlns:p=\"http://uasz.sn/personnes\">\n   <soapenv:Header/>\n   <soapenv:Body>\n      <p:ajouterPersonneRequest>\n         <p:nom>   </p:nom>\n         <p:prenom>Amadou</p:prenom>\n         <p:dateNaissance>2000-05-15</p:dateNaissance>\n         <p:adresse>Ziguinchor</p:adresse>\n         <p:telephone>771234567</p:telephone>\n      </p:ajouterPersonneRequest>\n   </soapenv:Body>\n</soapenv:Envelope>",
+              "options": {
+                "raw": {
+                  "language": "xml"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/ws",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "ws"
+              ]
+            },
+            "description": "Le type tns:texte exige au moins un caractère visible (motif .*\\S.*)."
+          }
+        },
+        {
+          "name": "Espace de noms inconnu (404)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 404', () => pm.response.to.have.status(404));",
+                  "pm.test('corps vide', () => pm.expect(pm.response.text()).to.eql(''));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "text/xml; charset=utf-8"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"\n                  xmlns:p=\"http://uasz.sn/autre\">\n   <soapenv:Header/>\n   <soapenv:Body>\n      <p:listerPersonnesRequest/>\n   </soapenv:Body>\n</soapenv:Envelope>",
+              "options": {
+                "raw": {
+                  "language": "xml"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/ws",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "ws"
+              ]
+            },
+            "description": "Aucun @PayloadRoot ne correspond à ce couple (espace de noms, nom) : Spring-WS répond 404, sans Fault."
+          }
+        },
+        {
+          "name": "XML invalide : & non échappé (400)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 400', () => pm.response.to.have.status(400));",
+                  "pm.test('corps vide', () => pm.expect(pm.response.text()).to.eql(''));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "text/xml; charset=utf-8"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"\n                  xmlns:p=\"http://uasz.sn/personnes\">\n   <soapenv:Header/>\n   <soapenv:Body>\n      <p:ajouterPersonneRequest>\n         <p:nom>DIOP</p:nom>\n         <p:prenom>Amadou</p:prenom>\n         <p:dateNaissance>2000-05-15</p:dateNaissance>\n         <p:adresse>Ndiaye & Fils</p:adresse>\n         <p:telephone>771234567</p:telephone>\n      </p:ajouterPersonneRequest>\n   </soapenv:Body>\n</soapenv:Envelope>",
+              "options": {
+                "raw": {
+                  "language": "xml"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/ws",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "ws"
+              ]
+            },
+            "description": "Un & seul n'est pas du XML valide : il faut écrire &amp;. L'analyseur refuse le message avant Spring-WS."
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8083"
+    },
+    {
+      "key": "personneId",
+      "value": ""
+    }
+  ]
+}
