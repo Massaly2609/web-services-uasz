@@ -1585,6 +1585,16 @@ npm start
   <p class="eyebrow">Étape 24 <span class="pill">30 min</span> <span class="pill yellow">code complet</span> <span class="pill tag-violet">TP 4 · SOAP</span></p>
   <h2>Créer le projet Svelte et brancher le proxy</h2>
   <p>Dans cette étape : créer le projet, comprendre ce que l'outil a généré, écrire le proxy, poser le style de l'application, puis vérifier que le navigateur atteint le backend. Tout cela <strong>avant</strong> d'écrire la moindre ligne de SOAP : si quelque chose casse plus tard, vous saurez que ce n'est pas le branchement.</p>
+  <div class="callout info"><svg class="ico" aria-hidden="true"><use href="#i-info"/></svg><div>
+    <p class="lbl">Vous avez fini le TP avec l'ancienne interface (violette) ?</p>
+    <p>L'interface a été redessinée : même logique, nouveau style. <code>soap.ts</code>, <code>personneService.ts</code>, <code>types.ts</code> et <code>vite.config.ts</code> restent tels quels. Pour passer à la nouvelle version :</p>
+    <ol>
+      <li>installez les deux polices (la dernière commande de la partie 1) ;</li>
+      <li>remplacez <code>src/main.ts</code>, <code>index.html</code> et <code>src/app.css</code> (parties 2, 4 et 5 de cette étape) ;</li>
+      <li>remplacez les trois composants de <code>src/lib/</code> (étapes 27, 28 et 29) ;</li>
+      <li>remplacez <code>src/App.svelte</code> par la <strong>version finale</strong> (étape 29), puis lancez <code>npm run check</code>.</li>
+    </ol>
+  </div></div>
 
   <h3>Les décisions, déjà prises</h3>
   <div class="table-wrap"><table>
@@ -1595,6 +1605,8 @@ npm start
       <tr><td>CORS ou proxy ?</td><td><strong>le proxy de Vite</strong></td><td>Le backend n'a aucune configuration CORS : la pré-vérification <code>OPTIONS /ws</code> répond <strong>405</strong>. Et ce n'est pas notre backend : on ne le modifie pas (étape 6).</td></tr>
       <tr><td>URL dans <code>fetch</code></td><td><code>'/ws'</code>, relative</td><td>le navigateur parle à sa propre origine ; Vite relaie vers <code>:8083</code></td></tr>
       <tr><td>Port du frontend</td><td><code>5175</code></td><td>5173 = React, 5174 = Vue, 4200 = Angular : les quatre clients peuvent tourner en même temps</td></tr>
+      <tr><td>Le style ?</td><td>le courrier <strong>« par avion »</strong>, en CSS simple</td><td>SOAP transporte des <em>enveloppes</em> : l'inspecteur les dessine comme des lettres, avec un tampon pour le statut HTTP. Le reste de la page reste sobre.</td></tr>
+      <tr><td>La police ?</td><td><strong>Atkinson Hyperlegible</strong>, installée avec npm</td><td>dessinée pour qu'on ne confonde pas <code>l</code>, <code>1</code> et <code>I</code>, ou <code>0</code> et <code>O</code> : utile au vidéoprojecteur et pour lire du XML. Installée dans le projet, elle marche sans Internet.</td></tr>
     </tbody>
   </table></div>
 
@@ -1605,7 +1617,7 @@ npm start
 ├── vite.config.ts                    étape 24 : port 5175 et proxy /ws
 ├── package.json                      (généré) les dépendances et les scripts npm
 └── src/
-    ├── main.ts                       (généré) monte App dans la page
+    ├── main.ts                       (généré, + 2 lignes) monte App, charge les polices
     ├── app.css                       étape 24 : le style de toute l'application
     ├── App.svelte                    étapes 24, 27, 28, 29 : l'état de la page
     ├── types.ts                      étape 26 : Personne, NouvellePersonne
@@ -1627,10 +1639,12 @@ cd 04-soap
 npm create vite@latest frontend -- --template svelte-ts
 cd frontend
 npm install
+npm install @fontsource-variable/atkinson-hyperlegible-next @fontsource-variable/atkinson-hyperlegible-mono
 <!--/SNIP-->
   <ul>
     <li><code>npm create vite@latest</code> télécharge l'outil <strong>create-vite</strong> et lui demande de créer le dossier <code>frontend</code> à partir du modèle <code>svelte-ts</code> (Svelte + TypeScript). Le <code>--</code> transmet la suite de la ligne à create-vite, et non à npm.</li>
-    <li><code>npm install</code> lit <code>package.json</code>, télécharge les dépendances dans <code>node_modules/</code> (Svelte, Vite, TypeScript, svelte-check) et écrit <code>package-lock.json</code>, qui fige les versions exactes. <strong>Aucune autre dépendance n'est nécessaire</strong> : SOAP se fait avec <code>fetch</code> et <code>DOMParser</code>, fournis par le navigateur.</li>
+    <li><code>npm install</code> lit <code>package.json</code>, télécharge les dépendances dans <code>node_modules/</code> (Svelte, Vite, TypeScript, svelte-check) et écrit <code>package-lock.json</code>, qui fige les versions exactes. Pour SOAP, <strong>aucune autre dépendance n'est nécessaire</strong> : tout se fait avec <code>fetch</code> et <code>DOMParser</code>, fournis par le navigateur.</li>
+    <li>La dernière ligne installe les deux seules dépendances ajoutées, et elles ne concernent que l'apparence : la police <strong>Atkinson Hyperlegible Next</strong> (le texte) et sa version <strong>Mono</strong> (le XML de l'inspecteur). Les paquets <code>@fontsource-variable/…</code> contiennent les fichiers de police (<code>.woff2</code>) et un CSS qui les déclare. « Variable » : un seul fichier contient toutes les graisses, du fin (200) au très gras (800). Ils vont dans <code>dependencies</code> et non <code>devDependencies</code>, car ils partent avec le site jusqu'au navigateur.</li>
   </ul>
   <p>create-vite pose deux questions :</p>
   <div class="table-wrap"><table>
@@ -1642,7 +1656,7 @@ npm install
   </table></div>
   <div class="callout tip"><svg class="ico" aria-hidden="true"><use href="#i-bulb"/></svg><div>
     <p class="lbl">Vous avez déjà créé le projet ?</p>
-    <p>Gardez-le et continuez à la partie 2. Les fichiers donnés ci-dessous remplacent entièrement ceux que vous avez déjà modifiés (<code>vite.config.ts</code>, <code>App.svelte</code>…).</p>
+    <p>Gardez-le : dans <code>04-soap/frontend</code>, lancez seulement la dernière commande (les polices), puis continuez à la partie 2. Les fichiers donnés ci-dessous remplacent entièrement ceux que vous avez déjà modifiés (<code>vite.config.ts</code>, <code>App.svelte</code>…).</p>
   </div></div>
 
   <h3>2. Ce que create-vite a généré</h3>
@@ -1651,18 +1665,21 @@ npm install
     <thead><tr><th>Fichier</th><th>Rôle</th><th>Dans ce TP</th></tr></thead>
     <tbody>
       <tr><td><code>index.html</code></td><td>la page : une <code>&lt;div id="app"&gt;</code> vide et le script <code>/src/main.ts</code></td><td>remplacé (titre, langue)</td></tr>
-      <tr><td><code>src/main.ts</code></td><td>affiche le composant <code>App</code> dans la div</td><td>gardé tel quel</td></tr>
+      <tr><td><code>src/main.ts</code></td><td>affiche le composant <code>App</code> dans la div</td><td>gardé, avec deux lignes de plus (les polices)</td></tr>
       <tr><td><code>src/App.svelte</code></td><td>le composant racine</td><td>remplacé, puis complété aux étapes 27 à 29</td></tr>
       <tr><td><code>src/lib/Counter.svelte</code>, <code>src/assets/</code></td><td>l'exemple du compteur et ses images</td><td>supprimés</td></tr>
       <tr><td><code>src/app.css</code></td><td>le style global</td><td>remplacé</td></tr>
       <tr><td><code>vite.config.ts</code></td><td>la configuration du serveur de développement</td><td>remplacé (port, proxy)</td></tr>
       <tr><td><code>svelte.config.js</code>, <code>tsconfig*.json</code></td><td>la configuration de Svelte et de TypeScript</td><td>gardés tels quels</td></tr>
-      <tr><td><code>package.json</code></td><td>les dépendances et les scripts : <code>npm run dev</code>, <code>build</code>, <code>check</code></td><td>gardé tel quel</td></tr>
+      <tr><td><code>package.json</code></td><td>les dépendances et les scripts : <code>npm run dev</code>, <code>build</code>, <code>check</code></td><td>complété par <code>npm install</code> (les deux polices)</td></tr>
     </tbody>
   </table></div>
-  <p>Le seul fichier généré que l'on garde et qu'il faut comprendre :</p>
-<!--SNIP lang="ts" title="src/main.ts (généré, ne pas modifier)"-->
+  <p>Le seul fichier généré que l'on garde, et qu'il faut comprendre. Ajoutez-lui les deux lignes des polices, avant <code>import './app.css'</code> :</p>
+<!--SNIP lang="ts" title="src/main.ts"-->
 import { mount } from 'svelte'
+// Les deux polices, installées avec npm : Vite les sert lui-même
+import '@fontsource-variable/atkinson-hyperlegible-next'
+import '@fontsource-variable/atkinson-hyperlegible-mono'
 import './app.css'
 import App from './App.svelte'
 
@@ -1673,7 +1690,8 @@ const app = mount(App, {
 export default app
 <!--/SNIP-->
   <ul>
-    <li><code>import './app.css'</code> : le style global est chargé une fois, ici, pour toute l'application.</li>
+    <li><code>import '@fontsource-variable/atkinson-hyperlegible-next'</code> : on importe un <strong>paquet de CSS</strong>, pas du JavaScript. Ce CSS contient les règles <code>@font-face</code> qui déclarent la police sous le nom <code>'Atkinson Hyperlegible Next Variable'</code>. Vite sert les fichiers <code>.woff2</code> lui-même, depuis <code>localhost:5175</code> : aucun lien vers Google Fonts, rien à télécharger pendant la démonstration.</li>
+    <li><code>import './app.css'</code> : le style global est chargé une fois, ici, pour toute l'application. Il vient après les polices, car c'est lui qui les utilise.</li>
     <li><code>mount(App, { target })</code> : Svelte affiche le composant <code>App</code> dans la <code>&lt;div id="app"&gt;</code> de <code>index.html</code>. (Svelte 5 a remplacé l'ancien <code>new App()</code> par <code>mount</code>.)</li>
     <li>Le <code>!</code> après <code>getElementById('app')</code> dit à TypeScript : « cet élément existe, je le garantis ».</li>
   </ul>
@@ -1748,7 +1766,7 @@ export default defineConfig({
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Annuaire SOAP · Svelte</title>
+    <title>Annuaire SOAP</title>
   </head>
   <body>
     <div id="app"></div>
@@ -1759,32 +1777,40 @@ export default defineConfig({
   <p>Deux changements par rapport au fichier généré : <code>lang="fr"</code> (le navigateur et les lecteurs d'écran savent que la page est en français) et un vrai <code>&lt;title&gt;</code>, celui de l'onglet. La <code>&lt;div id="app"&gt;</code> est l'endroit où <code>main.ts</code> affiche l'application ; <code>type="module"</code> permet les <code>import</code> dans le navigateur.</p>
 
   <h3>5. <code>src/app.css</code> : le style de toute l'application</h3>
-  <p>Remplacez tout le contenu du fichier généré. C'est du CSS classique : rien de spécifique à SOAP ni à Svelte.</p>
+  <p>Remplacez tout le contenu du fichier généré. C'est du CSS classique : rien de spécifique à SOAP ni à Svelte. Il est long, car il contient déjà le style des étapes 27 à 29 : vous le collez une fois, et vous n'y revenez plus.</p>
 <!--SNIP lang="css" title="src/app.css"-->
 /* app.css : le style de toute l'application.
-   Importé une seule fois, dans main.ts ; il s'applique donc à tous les composants. */
+   Importé une seule fois, dans main.ts ; il s'applique donc à tous les composants.
+   Le thème : le courrier « par avion ». SOAP transporte des enveloppes ;
+   l'inspecteur les dessine comme des lettres, avec un tampon pour le statut HTTP. */
 
+/* ---------- Les couleurs et les polices, définies une seule fois */
 :root {
-  --fond: #f6f5fb;
-  --carte: #ffffff;
-  --texte: #1f1d2b;
-  --discret: #6b6880;
-  --bord: #e4e1ef;
-  --accent: #6d28d9;
-  --accent-clair: #ede9fe;
-  --vert: #047857;
-  --vert-clair: #d1fae5;
-  --rouge: #b91c1c;
-  --rouge-clair: #fee2e2;
-  --mono: ui-monospace, 'Cascadia Code', Consolas, monospace;
+  --encre: #17213a; /* le texte */
+  --discret: #586278; /* le texte secondaire */
+  --papier: #eef1f6; /* le fond de la page */
+  --feuille: #ffffff; /* les surfaces : formulaire, liste, enveloppes */
+  --plateau: #e2e7f0; /* le fond du volet de l'inspecteur */
+  --trait: #d3d9e4; /* les bordures et les filets */
+  --bord-champ: #868fa3; /* le contour des champs, assez foncé pour se voir */
+  --bleu: #1f4e9c; /* le bleu « par avion » : boutons, liens, focus */
+  --bleu-fonce: #173d7d;
+  --rouge: #c3283a; /* le rouge « par avion » : suppression, erreurs */
+  --vert: #2c7a4b; /* le tampon d'une réponse 200, les confirmations */
 
-  font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
-  color: var(--texte);
-  background: var(--fond);
+  --police: 'Atkinson Hyperlegible Next Variable', system-ui, sans-serif;
+  --mono: 'Atkinson Hyperlegible Mono Variable', ui-monospace, Consolas, monospace;
+
+  font-family: var(--police);
+  line-height: 1.5;
+  color: var(--encre);
+  background: var(--papier);
   color-scheme: light;
 }
 
-* {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
@@ -1792,307 +1818,489 @@ body {
   margin: 0;
 }
 
-#app {
-  max-width: 1100px;
-  margin: 0 auto;
-  padding: 32px 20px 64px;
-}
-
 h1,
 h2,
-h3 {
+h3,
+p {
   margin: 0;
-  line-height: 1.2;
+  text-wrap: pretty; /* évite un mot tout seul sur la dernière ligne */
 }
 h1 {
-  font-size: 2rem;
+  font-size: clamp(2.4rem, 5vw, 3.4rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
 }
 h2 {
-  font-size: 1.1rem;
-  margin-bottom: 14px;
+  font-size: 1.25rem;
+  font-weight: 750;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
 }
 h3 {
-  font-size: 0.8rem;
+  font-size: 0.875rem;
+  font-weight: 700;
   color: var(--discret);
-  margin-bottom: 6px;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
 }
 
 code {
   font-family: var(--mono);
   font-size: 0.9em;
-  background: var(--accent-clair);
-  color: var(--accent);
-  padding: 1px 6px;
-  border-radius: 6px;
+  color: var(--bleu);
+  background: rgb(31 78 156 / 0.08);
+  padding: 0.05em 0.35em;
+  border-radius: 4px;
 }
 
-/* ---------- En-tête */
-.entete {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 16px;
-  margin-bottom: 24px;
-}
-.surtitre {
-  margin: 0 0 4px;
-  color: var(--accent);
-  font-weight: 700;
-  font-size: 0.8rem;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-}
 .discret {
   color: var(--discret);
-  font-size: 0.9rem;
-}
-.compteur {
-  background: var(--accent);
-  color: white;
-  padding: 6px 14px;
-  border-radius: 999px;
-  font-weight: 600;
-  white-space: nowrap;
 }
 
-/* ---------- La grille de cartes */
-.grille {
+/* ---------- La mise en page */
+.annuaire {
+  width: 100%;
+  max-width: 52rem;
+  margin: 0 auto;
+  padding: 3rem clamp(1.25rem, 4vw, 3rem) 4rem;
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 20px;
+  gap: 2.25rem;
+  align-content: start;
 }
-.carte {
-  background: var(--carte);
-  border: 1px solid var(--bord);
-  border-radius: 14px;
-  padding: 20px;
-  min-width: 0;
+.entete {
+  display: grid;
+  gap: 0.75rem;
 }
-.large {
-  grid-column: 1 / -1;
-}
-.titre-ligne {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 12px;
-  margin-bottom: 14px;
-}
-.titre-ligne h2 {
-  margin: 0;
-}
-.vide {
+.chapo {
+  max-width: 38rem;
+  font-size: 1.0625rem;
   color: var(--discret);
-  text-align: center;
-  padding: 18px 0;
-  margin: 0;
+}
+
+/* À partir de l'étape 29 : l'annuaire à gauche, l'inspecteur à droite.
+   Sur un grand écran, l'inspecteur reste visible pendant qu'on fait défiler la page. */
+@media (min-width: 1100px) {
+  .deux-volets {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(26rem, 38%);
+  }
+  .deux-volets .inspecteur {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    border-top: 0;
+    border-left: 1px solid var(--trait);
+  }
 }
 
 /* ---------- Boutons et champs */
 button {
   font: inherit;
-  font-weight: 600;
-  border: 1px solid var(--accent);
-  background: var(--accent);
-  color: white;
-  padding: 8px 14px;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  padding: 0.55rem 1rem;
+  border: 1px solid var(--bleu);
   border-radius: 8px;
+  background: var(--bleu);
+  color: white;
   cursor: pointer;
+  transition:
+    background-color 120ms,
+    border-color 120ms;
 }
 button:hover {
-  filter: brightness(1.12);
+  background: var(--bleu-fonce);
+  border-color: var(--bleu-fonce);
 }
 button:disabled {
-  opacity: 0.5;
-  cursor: wait;
+  opacity: 0.55;
+  cursor: progress;
 }
 button.secondaire {
-  background: white;
-  color: var(--accent);
+  background: transparent;
+  color: var(--encre);
+  border-color: var(--trait);
+}
+button.secondaire:hover {
+  background: var(--feuille);
+  border-color: var(--bord-champ);
 }
 button.danger {
-  background: white;
+  background: transparent;
   color: var(--rouge);
-  border-color: var(--rouge);
+  border-color: transparent;
 }
+button.danger:hover {
+  background: #fbeaec;
+}
+
+/* Le contour du focus : visible quand on navigue au clavier (touche Tab) */
+:focus-visible {
+  outline: 3px solid rgb(31 78 156 / 0.45);
+  outline-offset: 2px;
+}
+
 input {
   font: inherit;
   width: 100%;
-  padding: 8px 10px;
-  border: 1px solid var(--bord);
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--bord-champ);
   border-radius: 8px;
-  background: white;
-  color: var(--texte);
+  background: var(--feuille);
+  color: var(--encre);
 }
 input:focus {
-  outline: 2px solid var(--accent);
-  outline-offset: 1px;
+  border-color: var(--bleu);
+  outline: 3px solid rgb(31 78 156 / 0.25);
+  outline-offset: 0;
 }
 
-/* ---------- Formulaire et recherche */
+/* ---------- La fiche : le formulaire d'ajout et de modification */
+.fiche {
+  display: grid;
+  gap: 1.25rem;
+  padding: 1.5rem;
+  background: var(--feuille);
+  border: 1px solid var(--trait);
+  border-top: 4px solid var(--bleu);
+  border-radius: 6px 6px 14px 14px;
+}
+.fiche.edition {
+  border-color: var(--bleu);
+  box-shadow: 0 0 0 4px rgb(31 78 156 / 0.12);
+}
 .formulaire {
   display: grid;
-  gap: 10px;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem 1.25rem;
 }
 .formulaire label {
   display: grid;
-  gap: 4px;
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: var(--discret);
+  gap: 0.35rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+.formulaire input {
+  /* quand focus() fait défiler la page, on garde de la place pour le titre de la fiche */
+  scroll-margin-top: 5rem;
+}
+.formulaire .pleine-largeur,
+.boutons {
+  grid-column: 1 / -1;
 }
 .boutons {
   display: flex;
-  gap: 8px;
-  margin-top: 6px;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.25rem;
 }
+
+/* ---------- La recherche */
 .recherche {
-  display: flex;
-  gap: 8px;
-  margin-bottom: 12px;
-}
-.trouvee {
   display: grid;
-  gap: 6px;
-  justify-items: start;
-  padding: 12px;
-  border-radius: 10px;
-  background: var(--accent-clair);
+  gap: 0.75rem;
+}
+.recherche form {
+  display: flex;
+  gap: 0.5rem;
+  max-width: 26rem;
+}
+.recherche input {
+  flex: 1;
 }
 
 /* ---------- La liste des personnes */
+.titre-ligne {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+.registre {
+  display: grid;
+  gap: 0.75rem;
+}
+.nombre {
+  margin-left: 0.35rem;
+  font-weight: 500;
+  color: var(--discret);
+}
 .liste {
   list-style: none;
   margin: 0;
   padding: 0;
-  display: grid;
-  gap: 10px;
+  background: var(--feuille);
+  border: 1px solid var(--trait);
+  border-radius: 14px;
 }
 .personne {
-  display: flex;
+  display: grid;
+  grid-template-columns: 2.25rem minmax(0, 1fr) auto auto;
   align-items: center;
-  gap: 14px;
-  padding: 12px 14px;
-  border: 1px solid var(--bord);
-  border-radius: 10px;
+  gap: 0.25rem 1.25rem;
+  padding: 0.9rem 1.25rem;
+}
+.personne + .personne {
+  border-top: 1px solid var(--trait);
 }
 .personne .id {
-  font-family: var(--mono);
-  color: var(--accent);
   font-weight: 700;
-  min-width: 3ch;
-}
-.personne .infos {
-  flex: 1;
-  display: grid;
-  gap: 2px;
-}
-.personne .infos span {
   color: var(--discret);
-  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
 }
-.personne .actions {
+.identite,
+.contact {
+  display: grid;
+  min-width: 0;
+}
+.identite strong {
+  font-size: 1.0625rem;
+}
+.identite span,
+.contact span:first-child {
+  color: var(--discret);
+}
+.contact {
+  text-align: right;
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+}
+.actions {
   display: flex;
-  gap: 6px;
+  gap: 0.25rem;
+}
+.vide {
+  padding: 2rem 1.25rem;
+  text-align: center;
+  color: var(--discret);
+  border: 1px dashed var(--bord-champ);
+  border-radius: 14px;
 }
 
-/* ---------- Messages : erreur (rouge) et succès (vert) */
+/* ---------- Les messages : erreur (rouge) et confirmation (vert) */
 .alerte {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-  gap: 12px;
-  padding: 14px 16px;
-  border-radius: 12px;
-  margin-bottom: 20px;
-}
-.alerte ul {
-  margin: 8px 0 0;
-  padding-left: 18px;
-}
-.alerte code {
-  background: white;
-  color: inherit;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  background: var(--feuille);
+  border: 1px solid;
+  border-left-width: 5px;
+  border-radius: 10px;
 }
 .alerte.erreur {
-  background: var(--rouge-clair);
+  border-color: #e7b3b9;
+  border-left-color: var(--rouge);
+}
+.alerte.erreur strong {
   color: var(--rouge);
-  border: 1px solid #fecaca;
 }
 .alerte.succes {
-  background: var(--vert-clair);
-  color: var(--vert);
-  border: 1px solid #a7f3d0;
+  border-color: #b5d6c1;
+  border-left-color: var(--vert);
+}
+.alerte ul {
+  margin: 0.5rem 0 0;
+  padding-left: 1.1rem;
+}
+.alerte code {
+  color: var(--encre);
+  background: var(--papier);
+}
+.statut {
+  margin-left: 0.5rem;
+  padding: 0 0.35rem;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--rouge);
+  border: 1.5px solid currentColor;
+  border-radius: 4px;
+  white-space: nowrap;
 }
 
-/* ---------- Inspecteur */
-.badge {
-  display: inline-block;
-  font-family: var(--mono);
-  font-size: 0.8rem;
-  font-weight: 700;
-  padding: 2px 8px;
-  border-radius: 999px;
-}
-.badge.ok {
-  background: var(--vert-clair);
-  color: var(--vert);
-}
-.badge.ko {
-  background: var(--rouge-clair);
-  color: var(--rouge);
-}
-.echange {
-  border: 1px solid var(--bord);
-  border-radius: 10px;
-  margin-bottom: 10px;
-}
-.echange summary {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 10px 14px;
-  cursor: pointer;
-}
-.deux-colonnes {
+/* ---------- L'inspecteur : les enveloppes SOAP */
+.inspecteur {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-  padding: 0 14px 14px;
+  gap: 1.25rem;
+  align-content: start;
+  padding: 2.5rem clamp(1.25rem, 3vw, 2rem) 3rem;
+  background: var(--plateau);
+  border-top: 1px solid var(--trait);
 }
-.deux-colonnes > div {
-  min-width: 0; /* sinon un long <pre> élargirait la colonne */
+.inspecteur .entete {
+  gap: 0.4rem;
+}
+.inspecteur .vide {
+  border-color: #aab3c4;
+}
+.enveloppes {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 1rem;
+}
+
+/* Le liseré rouge et bleu des lettres « par avion ». Deux fonds superposés :
+   un blanc qui s'arrête au bord intérieur (padding-box), et des rayures
+   qui remplissent aussi la bordure transparente (border-box). */
+.enveloppe {
+  border: 7px solid transparent;
+  border-radius: 10px;
+  background:
+    linear-gradient(var(--feuille), var(--feuille)) padding-box,
+    repeating-linear-gradient(
+        -45deg,
+        var(--rouge) 0 12px,
+        var(--feuille) 12px 20px,
+        var(--bleu) 20px 32px,
+        var(--feuille) 32px 40px
+      )
+      border-box;
+}
+.enveloppe summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.9rem 1rem 0.9rem 1.1rem;
+  cursor: pointer;
+  list-style: none; /* on cache le triangle par défaut... */
+}
+.enveloppe summary::-webkit-details-marker {
+  display: none;
+}
+.operation {
+  display: grid;
+  gap: 0.1rem;
+  min-width: 0;
+}
+.operation strong {
+  display: flex; /* la flèche reste à côté du nom, même s'il passe à la ligne */
+  align-items: baseline;
+  gap: 0.4rem;
+  font-size: 1rem;
+  overflow-wrap: anywhere;
+}
+.operation strong::before {
+  content: '▸'; /* ... et on dessine le nôtre, qui tourne à l'ouverture */
+  color: var(--discret);
+  transition: rotate 150ms;
+}
+.enveloppe[open] .operation strong::before {
+  rotate: 90deg;
+}
+.operation span {
+  font-size: 0.875rem;
+  color: var(--discret);
+}
+
+/* Le tampon de la poste : le statut HTTP et la durée de l'échange */
+.tampon {
+  flex: none;
+  width: 4.5rem;
+  aspect-ratio: 1;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+  color: var(--vert);
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  box-shadow:
+    inset 0 0 0 3px var(--feuille),
+    inset 0 0 0 4.5px currentColor;
+  rotate: -12deg;
+}
+.tampon strong {
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+.tampon small {
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+.refusee .tampon {
+  color: var(--rouge);
+  rotate: 9deg;
+}
+
+.lettres {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0 1.1rem 1.1rem;
+}
+.lettres pre + h3 {
+  margin-top: 0.6rem;
 }
 pre {
   margin: 0;
-  padding: 12px;
-  background: #1e1b2e;
-  color: #e9e5ff;
-  border-radius: 8px;
+  padding: 0.85rem 1rem;
+  max-height: 20rem;
+  overflow-y: auto;
+  white-space: pre-wrap; /* les longues lignes passent à la ligne au lieu de déborder */
+  overflow-wrap: anywhere;
   font-family: var(--mono);
-  font-size: 0.8rem;
-  line-height: 1.5;
-  overflow-x: auto;
+  font-size: 0.8125rem;
+  line-height: 1.55;
+  color: var(--encre);
+  background: var(--papier);
+  border-radius: 6px;
 }
 
-/* ---------- Petits écrans : une seule colonne */
-@media (max-width: 760px) {
-  .grille,
-  .deux-colonnes {
+/* Une seule animation : la nouvelle enveloppe arrive, puis le tampon s'abat.
+   Elle ne joue que si le système n'a pas demandé de réduire les animations. */
+@media (prefers-reduced-motion: no-preference) {
+  .enveloppes > li {
+    animation: arrivee 380ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .enveloppes > li .tampon {
+    animation: coup-de-tampon 360ms 200ms cubic-bezier(0.3, 1.5, 0.5, 1) backwards;
+  }
+}
+@keyframes arrivee {
+  from {
+    opacity: 0;
+    translate: 0 -1.25rem;
+  }
+}
+@keyframes coup-de-tampon {
+  from {
+    opacity: 0;
+    scale: 1.7;
+  }
+}
+
+/* ---------- Petits écrans : une seule colonne partout */
+@media (max-width: 720px) {
+  .formulaire {
     grid-template-columns: 1fr;
   }
-  .entete {
+  .personne {
+    grid-template-columns: 2rem minmax(0, 1fr);
+  }
+  .contact,
+  .actions {
+    grid-column: 2;
+    text-align: left;
+  }
+  .alerte {
     flex-direction: column;
-    align-items: flex-start;
   }
 }
 <!--/SNIP-->
   <ul>
-    <li><code>:root { --accent: #6d28d9; … }</code> : des <strong>variables CSS</strong>. Les couleurs sont définies une fois, puis utilisées partout avec <code>var(--accent)</code>. Changez <code>--accent</code> et toute l'application change de couleur.</li>
-    <li>Les classes (<code>.carte</code>, <code>.grille</code>, <code>.alerte</code>, <code>.badge</code>, <code>.personne</code>…) seront utilisées par les composants des étapes 27 à 29. Comme <code>app.css</code> est importé dans <code>main.ts</code>, elles sont disponibles dans tous les composants.</li>
-    <li><code>@media (max-width: 760px)</code> : sur un petit écran, les cartes passent sur une seule colonne.</li>
+    <li><code>:root { --encre: #17213a; --bleu: #1f4e9c; … }</code> : des <strong>variables CSS</strong>. Les couleurs sont définies une fois, puis utilisées partout avec <code>var(--bleu)</code>. Changez <code>--bleu</code> et tous les boutons changent de couleur. Les noms viennent du thème : l'<em>encre</em> sur le <em>papier</em>, le <em>rouge</em> et le <em>bleu</em> des lettres par avion, le <em>vert</em> du tampon.</li>
+    <li><code>--police</code> et <code>--mono</code> : le nom exact déclaré par Fontsource, puis des polices de secours (<code>system-ui</code>, <code>Consolas</code>…) si le fichier ne se charge pas.</li>
+    <li>Les classes, rangées par étape : <code>.annuaire</code>, <code>.entete</code>, <code>.chapo</code> (étape 24) ; <code>.registre</code>, <code>.liste</code>, <code>.personne</code>, <code>.alerte</code>, <code>.vide</code> (27) ; <code>.fiche</code>, <code>.formulaire</code>, <code>.recherche</code> (28) ; <code>.deux-volets</code>, <code>.inspecteur</code>, <code>.enveloppe</code>, <code>.tampon</code> (29). Comme <code>app.css</code> est importé dans <code>main.ts</code>, elles sont disponibles dans tous les composants.</li>
+    <li><strong>Le liseré « par avion »</strong> (<code>.enveloppe</code>) : une bordure transparente de 7 px et deux fonds superposés. Le blanc s'arrête au bord intérieur (<code>padding-box</code>) ; les rayures rouges et bleues (<code>repeating-linear-gradient</code> à -45°) remplissent aussi la bordure (<code>border-box</code>). Résultat : les rayures ne se voient que dans la bordure.</li>
+    <li><strong>Le tampon</strong> (<code>.tampon</code>) : un cercle (<code>border-radius: 50%</code>) avec deux anneaux (<code>border</code> et une <code>box-shadow</code> intérieure), penché avec <code>rotate</code>. Vert pour une réponse 200 ; rouge et penché de l'autre côté (<code>.refusee</code>) sinon.</li>
+    <li><code>.deux-volets</code> et <code>@media (min-width: 1100px)</code> : sur un grand écran, la page a deux colonnes. <code>position: sticky</code>, <code>height: 100vh</code> et <code>overflow-y: auto</code> gardent l'inspecteur à l'écran : il défile seul, pendant que l'annuaire défile à gauche.</li>
+    <li><code>:focus-visible</code> : un contour bleu autour de l'élément actif quand on navigue au clavier (touche <kbd>Tab</kbd>). Ne le supprimez jamais : sans lui, on ne sait plus où l'on est.</li>
+    <li><code>@media (prefers-reduced-motion: no-preference)</code> : la seule animation (une enveloppe qui arrive, puis le tampon qui s'abat) ne joue que si le système n'a pas demandé moins d'animations (Windows : Paramètres → Accessibilité → Effets visuels).</li>
+    <li><code>@media (max-width: 720px)</code> : sur un téléphone, le formulaire et les lignes de la liste passent sur une seule colonne.</li>
   </ul>
 
   <h3>6. Faire le ménage, puis un premier <code>App.svelte</code></h3>
@@ -2103,22 +2311,21 @@ Remove-Item -Recurse src\assets
   <p>Puis remplacez tout le contenu de <code>App.svelte</code> :</p>
 <!--SNIP lang="svelte" title="src/App.svelte (version de l'étape 24)"-->
 <script lang="ts">
-  // Pour l'instant, un simple titre : on vérifie que le projet et le style marchent.
+  // Pour l'instant, un simple titre : on vérifie que le projet, le style et les polices marchent.
   const titre = 'Annuaire SOAP'
 </script>
 
-<header class="entete">
-  <div>
-    <p class="surtitre">TP 4 · SOAP · Spring-WS</p>
+<main class="annuaire">
+  <header class="entete">
     <h1>{titre}</h1>
-    <p class="discret">Le projet Svelte tourne. Prochaine étape : parler SOAP.</p>
-  </div>
-</header>
+    <p class="chapo">Le projet Svelte tourne. Prochaine étape : parler SOAP.</p>
+  </header>
+</main>
 <!--/SNIP-->
   <ul>
     <li><code>&lt;script lang="ts"&gt;</code> : le <code>lang="ts"</code> permet d'écrire du TypeScript dans le composant. Le modèle généré l'avait oublié.</li>
     <li><code>{titre}</code> : les accolades affichent la valeur d'une variable du script dans le HTML.</li>
-    <li><code>class="entete"</code>, <code>class="surtitre"</code> : des classes définies dans <code>app.css</code>.</li>
+    <li><code>&lt;main class="annuaire"&gt;</code> : la zone principale de la page. <code>annuaire</code>, <code>entete</code> et <code>chapo</code> (le texte d'introduction) sont des classes définies dans <code>app.css</code>.</li>
   </ul>
 
   <h3>7. Lancer et vérifier, sans écrire de client</h3>
@@ -2126,7 +2333,7 @@ Remove-Item -Recurse src\assets
 npm run dev
 <!--/SNIP-->
   <ol class="steps-list">
-    <li>Ouvrez <code>http://localhost:5175</code> : le titre « Annuaire SOAP » s'affiche, avec le style violet.</li>
+    <li>Ouvrez <code>http://localhost:5175</code> : le titre « Annuaire SOAP » s'affiche en grand, sur un fond gris-bleu. <kbd>F12</kbd> → <strong>Réseau</strong>, filtre <strong>Police</strong> (<em>Font</em>) : les deux fichiers <code>.woff2</code> viennent de <code>localhost:5175</code>.</li>
     <li>Ouvrez <code>http://localhost:5175/ws/personnes.wsdl</code> : le WSDL s'affiche, alors que vous êtes sur le port de Vite. Le proxy marche.</li>
     <li>Sur <code>localhost:5175</code>, ouvrez la console (<kbd>F12</kbd> → <strong>Console</strong>) et collez ce code. La première fois, Chrome refuse le collage : tapez la phrase qu'il demande (<code>allow pasting</code>), puis recollez.</li>
   </ol>
@@ -2607,23 +2814,29 @@ ListePersonnes.svelte  (affiche ; n'appelle jamais le service)
   }
   let { personnes, onModifier, onSupprimer }: Props = $props()
 
-  // "2000-05-15" (format xs:date) devient "15/05/2000", pour l'affichage seulement
+  // "2000-05-15" (format xs:date) devient "15 mai 2000", pour l'affichage seulement.
+  // Intl.DateTimeFormat est fourni par le navigateur : rien à installer.
+  const formatDate = new Intl.DateTimeFormat('fr-FR', { dateStyle: 'long' })
   function dateFr(iso: string): string {
-    const [annee, mois, jour] = iso.split('-')
-    return `${jour}/${mois}/${annee}`
+    // "T00:00" : minuit à l'heure locale, sinon le jour pourrait glisser d'un fuseau à l'autre
+    return formatDate.format(new Date(`${iso}T00:00`))
   }
 </script>
 
 {#if personnes.length === 0}
-  <p class="vide">Aucune personne pour l'instant. Ajoutez-en une avec le formulaire.</p>
+  <p class="vide">Aucune personne pour l'instant. Remplissez le formulaire pour ajouter la première.</p>
 {:else}
   <ul class="liste">
     {#each personnes as p (p.id)}
       <li class="personne">
-        <span class="id">#{p.id}</span>
-        <div class="infos">
+        <span class="id">{p.id}</span>
+        <div class="identite">
           <strong>{p.prenom} {p.nom}</strong>
-          <span>né(e) le {dateFr(p.dateNaissance)} · {p.adresse} · {p.telephone}</span>
+          <span>{p.adresse}</span>
+        </div>
+        <div class="contact">
+          <span>Né(e) le {dateFr(p.dateNaissance)}</span>
+          <span>{p.telephone}</span>
         </div>
         <div class="actions">
           <button class="secondaire" onclick={() => onModifier(p)}>Modifier</button>
@@ -2637,8 +2850,9 @@ ListePersonnes.svelte  (affiche ; n'appelle jamais le service)
   <ul>
     <li><code>interface Props</code>, puis <code>let { … }: Props = $props()</code> : les paramètres du composant, et leur type. <code>App</code> devra fournir les trois, sinon TypeScript le signale.</li>
     <li><code>onModifier</code> et <code>onSupprimer</code> sont des <strong>fonctions</strong> reçues d'<code>App</code>. Le composant ne sait pas ce qu'elles font : il les appelle quand on clique.</li>
-    <li><code>dateFr()</code> ne sert qu'à l'affichage : les données restent au format <code>AAAA-MM-JJ</code>. <code>const [annee, mois, jour] = iso.split('-')</code> range les trois morceaux dans trois variables (c'est la <em>décomposition</em> d'un tableau).</li>
+    <li><code>dateFr()</code> ne sert qu'à l'affichage : les données restent au format <code>AAAA-MM-JJ</code>. <code>Intl.DateTimeFormat('fr-FR', { dateStyle: 'long' })</code> est fourni par le navigateur et écrit « 15 mai 2000 ». On le crée une seule fois, hors de la fonction. <code>T00:00</code> fixe minuit à l'heure locale : sans lui, <code>new Date('2000-05-15')</code> serait minuit à Londres, et la date pourrait reculer d'un jour sur un ordinateur réglé sur un autre fuseau.</li>
     <li><code>{#if personnes.length === 0}…{:else}…{/if}</code> : un message quand la liste est vide, plutôt qu'une zone blanche.</li>
+    <li>Chaque ligne a quatre parties, que <code>app.css</code> place en colonnes avec une grille : l'id, l'<code>identite</code> (nom en gras, adresse dessous), le <code>contact</code> (date de naissance, téléphone) et les <code>actions</code>. Sur un téléphone, elles passent les unes sous les autres.</li>
     <li><code>{#each personnes as p (p.id)}</code> : répète le <code>&lt;li&gt;</code> pour chaque personne. <code>(p.id)</code> est la <strong>clé</strong> : quand la liste change, Svelte sait quelle ligne correspond à quelle personne, au lieu de tout redessiner.</li>
     <li><code>onclick={() =&gt; onModifier(p)}</code> : une fonction fléchée. Écrire <code>onclick={onModifier(p)}</code> appellerait la fonction <strong>tout de suite</strong>, à l'affichage, et non au clic.</li>
   </ul>
@@ -2681,36 +2895,34 @@ ListePersonnes.svelte  (affiche ; n'appelle jamais le service)
   onMount(charger)
 </script>
 
-<header class="entete">
-  <div>
-    <p class="surtitre">TP 4 · SOAP · Spring-WS</p>
+<main class="annuaire">
+  <header class="entete">
     <h1>Annuaire SOAP</h1>
-    <p class="discret">Chaque action envoie une enveloppe SOAP à <code>/ws</code>, relayée par Vite vers le port 8083.</p>
-  </div>
-  <span class="compteur">{nombre} {nombre > 1 ? 'personnes' : 'personne'}</span>
-</header>
+    <p class="chapo">
+      Chaque action envoie une enveloppe SOAP à <code>/ws</code> ; Vite la relaie vers Spring-WS, sur le port 8083.
+    </p>
+  </header>
 
-{#if erreur}
-  <div class="alerte erreur" role="alert">
-    <div>
-      <strong>{erreur.message}</strong>
-      {#if erreur.statut}<span class="badge ko">HTTP {erreur.statut}</span>{/if}
-      {#if erreur.details.length > 0}
-        <ul>
-          {#each erreur.details as detail}
-            <li><code>{detail}</code></li>
-          {/each}
-        </ul>
-      {/if}
+  {#if erreur}
+    <div class="alerte erreur" role="alert">
+      <div>
+        <strong>{erreur.message}</strong>
+        {#if erreur.statut}<span class="statut">HTTP {erreur.statut}</span>{/if}
+        {#if erreur.details.length > 0}
+          <ul>
+            {#each erreur.details as detail}
+              <li><code>{detail}</code></li>
+            {/each}
+          </ul>
+        {/if}
+      </div>
+      <button class="secondaire" onclick={() => (erreur = null)}>Fermer</button>
     </div>
-    <button class="secondaire" onclick={() => (erreur = null)}>Fermer</button>
-  </div>
-{/if}
+  {/if}
 
-<main class="grille">
-  <section class="carte large">
+  <section class="registre">
     <div class="titre-ligne">
-      <h2>Personnes</h2>
+      <h2>Personnes <span class="nombre">{nombre}</span></h2>
       <button class="secondaire" onclick={charger}>Actualiser</button>
     </div>
     {#if chargement}
@@ -2728,10 +2940,10 @@ ListePersonnes.svelte  (affiche ; n'appelle jamais le service)
   <ul>
     <li><code>$state(…)</code> : trois variables réactives. Quand <code>charger()</code> leur donne une nouvelle valeur, Svelte met à jour l'affichage, sans autre code.</li>
     <li><code>$state&lt;Personne[]&gt;([])</code> : le type entre chevrons dit ce que contiendra la variable (un tableau de <code>Personne</code>) ; <code>[]</code> est la valeur de départ.</li>
-    <li><code>$derived(personnes.length)</code> : le nombre affiché dans le badge. Il se recalcule tout seul quand <code>personnes</code> change.</li>
+    <li><code>$derived(personnes.length)</code> : le nombre affiché à côté du titre « Personnes » (<code>&lt;span class="nombre"&gt;</code>). Il se recalcule tout seul quand <code>personnes</code> change.</li>
     <li><code>charger()</code> : <code>try</code> appelle le service ; <code>catch</code> garde l'erreur pour l'afficher (une <code>ErreurSoap</code> telle quelle, toute autre erreur emballée dans une <code>ErreurSoap</code>) ; <code>finally</code> s'exécute dans tous les cas et arrête le « Chargement… ».</li>
     <li><code>onMount(charger)</code> : <code>charger</code> est appelée une fois, quand le composant apparaît dans la page. Le bouton <strong>Actualiser</strong> la rappelle.</li>
-    <li>Le bandeau d'erreur affiche le message, le statut HTTP s'il existe, et la liste des détails (<code>{#each erreur.details as detail}</code>). <code>onclick={() =&gt; (erreur = null)}</code> le ferme.</li>
+    <li>Le bandeau d'erreur affiche le message, le statut HTTP s'il existe (<code>&lt;span class="statut"&gt;</code>), et la liste des détails (<code>{#each erreur.details as detail}</code>). <code>onclick={() =&gt; (erreur = null)}</code> le ferme.</li>
     <li><code>&lt;ListePersonnes {personnes} … /&gt;</code> : <code>{personnes}</code> est un raccourci pour <code>personnes={personnes}</code>. Pour l'instant, les deux actions écrivent seulement dans la console : elles seront branchées à l'étape 28.</li>
   </ul>
   <p>Une page qui charge des données a <strong>quatre états</strong>, et chacun affiche quelque chose : jamais une page blanche.</p>
@@ -2747,7 +2959,7 @@ ListePersonnes.svelte  (affiche ; n'appelle jamais le service)
 
   <h3>Vérifier</h3>
   <ol class="steps-list">
-    <li>La page affiche « Aucune personne pour l'instant » et le badge « 0 personne ».</li>
+    <li>La page affiche « Personnes 0 » et, dans un cadre en pointillés, « Aucune personne pour l'instant ».</li>
     <li>Ajoutez deux personnes depuis Postman, puis cliquez sur <strong>Actualiser</strong> : elles apparaissent.</li>
     <li>Cliquez sur <strong>Modifier</strong> : la console affiche <code>modifier {id: 1, …}</code>.</li>
     <li>Arrêtez le backend et cliquez sur <strong>Actualiser</strong> : le bandeau « Backend injoignable : Spring tourne-t-il sur le port 8083 ? » s'affiche, avec <code>HTTP 502</code>. Relancez le backend.</li>
@@ -2796,6 +3008,8 @@ ListePersonnes.svelte  (affiche ; n'appelle jamais le service)
   // La valeur des cinq champs. Grâce à bind:value, chaque frappe met f à jour.
   let f = $state<NouvellePersonne>(vide())
   let envoiEnCours = $state(false)
+  // L'élément <input> du nom, relié par bind:this plus bas
+  let champNom: HTMLInputElement | undefined
 
   // $effect se relance chaque fois que ce qu'il lit change : ici, initiale.
   // Un clic sur « Modifier » dans la liste remplit donc le formulaire.
@@ -2809,6 +3023,9 @@ ListePersonnes.svelte  (affiche ; n'appelle jamais le service)
           telephone: initiale.telephone,
         }
       : vide()
+    // En modification, on place le curseur dans le premier champ :
+    // le navigateur fait alors défiler la page jusqu'au formulaire.
+    if (initiale) champNom?.focus()
   })
 
   async function envoyer(e: SubmitEvent) {
@@ -2822,16 +3039,16 @@ ListePersonnes.svelte  (affiche ; n'appelle jamais le service)
 </script>
 
 <form class="formulaire" onsubmit={envoyer}>
-  <label>Nom <input bind:value={f.nom} required /></label>
+  <label>Nom <input bind:this={champNom} bind:value={f.nom} required /></label>
   <label>Prénom <input bind:value={f.prenom} required /></label>
   <!-- type="date" donne "AAAA-MM-JJ" : exactement le format xs:date du XSD -->
   <label>Date de naissance <input type="date" bind:value={f.dateNaissance} required /></label>
-  <label>Adresse <input bind:value={f.adresse} required /></label>
   <label>Téléphone <input type="tel" bind:value={f.telephone} required /></label>
+  <label class="pleine-largeur">Adresse <input bind:value={f.adresse} required /></label>
 
   <div class="boutons">
     <button type="submit" disabled={envoiEnCours}>
-      {initiale ? 'Enregistrer les modifications' : 'Ajouter'}
+      {initiale ? 'Enregistrer les modifications' : 'Ajouter la personne'}
     </button>
     {#if initiale}
       <button type="button" class="secondaire" onclick={onAnnuler}>Annuler</button>
@@ -2844,11 +3061,13 @@ ListePersonnes.svelte  (affiche ; n'appelle jamais le service)
     <li><code>onEnregistrer</code> renvoie une <code>Promise&lt;boolean&gt;</code> : le formulaire attend la réponse du serveur avec <code>await</code>, et ne se vide que si elle vaut <code>true</code>. En cas d'erreur, la saisie est gardée : l'utilisateur corrige au lieu de tout retaper.</li>
     <li><code>let f = $state&lt;NouvellePersonne&gt;(vide())</code> et <code>bind:value={f.nom}</code> : un lien dans les deux sens. Chaque frappe met <code>f.nom</code> à jour ; et changer <code>f</code> dans le code change ce qui est affiché dans les champs.</li>
     <li><code>$effect(() =&gt; { … })</code> se relance chaque fois que ce qu'il lit change : ici, <code>initiale</code>. Un clic sur « Modifier » change <code>initiale</code>, donc remplit le formulaire. On recopie champ par champ, sans <code>id</code> : le formulaire ne manipule qu'une <code>NouvellePersonne</code>.</li>
+    <li><code>bind:this={champNom}</code> range l'élément <code>&lt;input&gt;</code> du nom dans la variable <code>champNom</code>. En modification, l'effet appelle <code>champNom?.focus()</code> : le curseur va dans le champ, et le navigateur fait défiler la page jusqu'au formulaire, même si l'on a cliqué tout en bas de la liste. Dans <code>app.css</code>, <code>scroll-margin-top</code> garde de la place au-dessus pour le titre de la fiche. Le <code>?.</code> ne fait rien si l'élément n'existe pas encore.</li>
     <li><code>e.preventDefault()</code> : par défaut, envoyer un formulaire recharge la page. En Svelte 5, on écrit <code>onsubmit={envoyer}</code> et on bloque ce comportement soi-même.</li>
     <li><code>$state.snapshot(f)</code> : <code>f</code> est surveillé par Svelte à travers un <em>proxy</em>. On envoie une copie simple, qui ne changera plus pendant que la requête part.</li>
     <li><code>initiale?.id ?? null</code> : l'id de la personne modifiée, ou <code>null</code> pour un ajout.</li>
     <li><code>&lt;input type="date"&gt;</code> donne la chaîne <code>2000-05-15</code> : exactement le format <code>xs:date</code>. Aucune conversion à écrire, et l'erreur <code>15/05/2000</code> de l'étape 23 devient impossible depuis l'interface.</li>
     <li><code>required</code> : le navigateur refuse d'envoyer un champ vide. C'est un confort ; la vraie validation reste celle du backend, vous allez le vérifier.</li>
+    <li>À l'écran, l'adresse vient en dernier, sur toute la largeur (<code>class="pleine-largeur"</code>). L'ordre des champs à l'écran n'a aucune importance pour le serveur : c'est <code>champs()</code>, dans <code>personneService.ts</code>, qui écrit les éléments dans l'ordre du XSD.</li>
   </ul>
 
   <h3>2. <code>src/App.svelte</code> : les quatre actions</h3>
@@ -2952,41 +3171,39 @@ ListePersonnes.svelte  (affiche ; n'appelle jamais le service)
   onMount(charger)
 </script>
 
-<header class="entete">
-  <div>
-    <p class="surtitre">TP 4 · SOAP · Spring-WS</p>
+<main class="annuaire">
+  <header class="entete">
     <h1>Annuaire SOAP</h1>
-    <p class="discret">Chaque action envoie une enveloppe SOAP à <code>/ws</code>, relayée par Vite vers le port 8083.</p>
-  </div>
-  <span class="compteur">{nombre} {nombre > 1 ? 'personnes' : 'personne'}</span>
-</header>
+    <p class="chapo">
+      Chaque action envoie une enveloppe SOAP à <code>/ws</code> ; Vite la relaie vers Spring-WS, sur le port 8083.
+    </p>
+  </header>
 
-{#if erreur}
-  <div class="alerte erreur" role="alert">
-    <div>
-      <strong>{erreur.message}</strong>
-      {#if erreur.statut}<span class="badge ko">HTTP {erreur.statut}</span>{/if}
-      {#if erreur.details.length > 0}
-        <ul>
-          {#each erreur.details as detail}
-            <li><code>{detail}</code></li>
-          {/each}
-        </ul>
-      {/if}
+  {#if erreur}
+    <div class="alerte erreur" role="alert">
+      <div>
+        <strong>{erreur.message}</strong>
+        {#if erreur.statut}<span class="statut">HTTP {erreur.statut}</span>{/if}
+        {#if erreur.details.length > 0}
+          <ul>
+            {#each erreur.details as detail}
+              <li><code>{detail}</code></li>
+            {/each}
+          </ul>
+        {/if}
+      </div>
+      <button class="secondaire" onclick={() => (erreur = null)}>Fermer</button>
     </div>
-    <button class="secondaire" onclick={() => (erreur = null)}>Fermer</button>
-  </div>
-{/if}
+  {/if}
 
-{#if message}
-  <div class="alerte succes" role="status">
-    <span>{message}</span>
-    <button class="secondaire" onclick={() => (message = '')}>Fermer</button>
-  </div>
-{/if}
+  {#if message}
+    <div class="alerte succes" role="status">
+      <span>{message}</span>
+      <button class="secondaire" onclick={() => (message = '')}>Fermer</button>
+    </div>
+  {/if}
 
-<main class="grille">
-  <section class="carte">
+  <section class="fiche" class:edition={enEdition !== null}>
     <h2>{enEdition ? `Modifier la personne ${enEdition.id}` : 'Ajouter une personne'}</h2>
     <FormulairePersonne
       initiale={enEdition}
@@ -2995,26 +3212,25 @@ ListePersonnes.svelte  (affiche ; n'appelle jamais le service)
     />
   </section>
 
-  <section class="carte">
+  <section class="recherche">
     <h2>Rechercher par id</h2>
-    <form class="recherche" onsubmit={rechercher}>
-      <input type="number" min="1" placeholder="par exemple 1" bind:value={idRecherche} />
+    <form onsubmit={rechercher}>
+      <input type="number" min="1" placeholder="par exemple 1" aria-label="Id de la personne" bind:value={idRecherche} />
       <button type="submit">Rechercher</button>
     </form>
     {#if trouvee}
-      <div class="trouvee">
-        <strong>#{trouvee.id} · {trouvee.prenom} {trouvee.nom}</strong>
-        <span>{trouvee.dateNaissance} · {trouvee.adresse} · {trouvee.telephone}</span>
-        <button class="secondaire" onclick={() => (enEdition = trouvee)}>Modifier</button>
-      </div>
+      <!-- On réutilise la liste, avec une seule personne dedans -->
+      <ListePersonnes personnes={[trouvee]} onModifier={(p) => (enEdition = p)} onSupprimer={supprimer} />
     {:else}
-      <p class="discret">Essayez aussi un id qui n'existe pas, 9999 : le Fault s'affiche en haut de la page.</p>
+      <p class="discret">
+        Essayez aussi 9999, un id qui n'existe pas : le serveur répond par un Fault, affiché en haut de la page.
+      </p>
     {/if}
   </section>
 
-  <section class="carte large">
+  <section class="registre">
     <div class="titre-ligne">
-      <h2>Personnes</h2>
+      <h2>Personnes <span class="nombre">{nombre}</span></h2>
       <button class="secondaire" onclick={charger}>Actualiser</button>
     </div>
     {#if chargement}
@@ -3032,14 +3248,17 @@ ListePersonnes.svelte  (affiche ; n'appelle jamais le service)
     <li><strong><code>enregistrer(p, id)</code></strong> : <code>id === null</code> → <code>ajouterPersonne(p)</code> ; sinon <code>modifierPersonne({ ...p, id })</code>, qui ajoute l'id aux champs du formulaire. Si c'est réussi : formulaire fermé, liste rechargée. Elle renvoie <code>ok</code>, que le formulaire attend.</li>
     <li><strong><code>supprimer(p)</code></strong> : <code>confirm(…)</code> ouvre la boîte de confirmation du navigateur ; <strong>Annuler</strong> renvoie <code>false</code> et l'on s'arrête là.</li>
     <li><strong><code>rechercher(e)</code></strong> : champ vide, on ne dérange pas le serveur. <code>const id = idRecherche</code> fige la valeur : à l'intérieur de la fonction fléchée, TypeScript ne peut pas être sûr qu'une variable <code>let</code> n'a pas changé entre-temps, alors qu'une <code>const</code> ne change pas.</li>
-    <li><strong>Le HTML</strong> : un bandeau vert pour <code>message</code>, la carte du formulaire (<code>initiale={enEdition}</code>), la carte de recherche, et la liste, enfin branchée : <code>onModifier={(p) =&gt; (enEdition = p)}</code> remplit le formulaire, <code>onSupprimer={supprimer}</code> passe la fonction elle-même.</li>
+    <li><strong>Le HTML</strong> : un bandeau vert pour <code>message</code>, la fiche du formulaire (<code>initiale={enEdition}</code>), la recherche, et la liste, enfin branchée : <code>onModifier={(p) =&gt; (enEdition = p)}</code> remplit le formulaire, <code>onSupprimer={supprimer}</code> passe la fonction elle-même.</li>
+    <li><code>class:edition={enEdition !== null}</code> : ajoute la classe <code>edition</code> à la fiche tant que la condition est vraie. En modification, la fiche s'entoure d'un halo bleu : on voit tout de suite qu'on ne crée pas une nouvelle personne.</li>
+    <li><strong>Le résultat de la recherche réutilise <code>ListePersonnes</code></strong>, avec une liste d'une seule personne : <code>personnes={[trouvee]}</code>. Même apparence que la liste, et les boutons <strong>Modifier</strong> et <strong>Supprimer</strong> sans une ligne de plus. C'est l'intérêt d'un composant qui ne fait qu'afficher ce qu'on lui donne.</li>
+    <li><code>aria-label="Id de la personne"</code> : le champ de recherche n'a pas d'étiquette visible ; cet attribut lui donne un nom, lu par les lecteurs d'écran.</li>
   </ul>
 
   <h3>Vérifier, et provoquer les erreurs depuis l'interface</h3>
   <ol class="steps-list">
     <li>Ajoutez une personne : le message vert donne son id, la liste se met à jour, le formulaire se vide.</li>
-    <li>Cliquez sur <strong>Modifier</strong> : le formulaire se remplit et son titre devient « Modifier la personne 1 ». Changez le prénom, enregistrez.</li>
-    <li>Recherchez l'id de cette personne, puis <code>9999</code> : « Personne introuvable : 9999 » s'affiche, avec <code>HTTP 500</code>.</li>
+    <li>Cliquez sur <strong>Modifier</strong> : la page remonte jusqu'au formulaire, le curseur est dans le champ Nom, la fiche s'entoure de bleu et son titre devient « Modifier la personne 1 ». Changez le prénom, enregistrez.</li>
+    <li>Recherchez l'id de cette personne : elle s'affiche sous le champ, comme une ligne de la liste. Puis <code>9999</code> : « Personne introuvable : 9999 » s'affiche, avec <code>HTTP 500</code>.</li>
     <li>Ajoutez une personne dont le nom n'est fait que d'<strong>espaces</strong>. L'attribut <code>required</code> laisse passer (le champ n'est pas vide), mais le backend refuse : « Validation error », avec le détail <code>cvc-pattern-valid</code>. La saisie est gardée. C'est la preuve que la validation du backend reste indispensable.</li>
     <li>Ajoutez une adresse avec <code>&amp;</code> et <code>&lt;</code> : grâce à <code>echapper()</code>, tout se passe bien, et elle s'affiche intacte.</li>
     <li>Supprimez une personne : la confirmation s'ouvre, puis la liste se met à jour.</li>
@@ -3058,7 +3277,7 @@ ListePersonnes.svelte  (affiche ; n'appelle jamais le service)
 <section class="step" data-step="29" data-part="soap" data-title="L'inspecteur d'enveloppes" data-min="25" hidden>
   <p class="eyebrow">Étape 29 <span class="pill">25 min</span> <span class="pill yellow">code complet</span> <span class="pill tag-violet">TP 4 · SOAP</span></p>
   <h2>L'inspecteur d'enveloppes</h2>
-  <p>Chaque client du dépôt montre les messages réellement échangés : la console XML du client React, l'inspecteur JSON du client Vue, le laboratoire Protobuf du client Angular. C'est le support de la démonstration. Pour SOAP : un panneau qui affiche les dernières enveloppes envoyées et reçues, avec le statut et la durée.</p>
+  <p>Chaque client du dépôt montre les messages réellement échangés : la console XML du client React, l'inspecteur JSON du client Vue, le laboratoire Protobuf du client Angular. C'est le support de la démonstration. Pour SOAP : un panneau qui affiche les dernières enveloppes envoyées et reçues. Chacune est dessinée comme une lettre par avion, avec un tampon de la poste qui donne le statut HTTP et la durée : vert pour 200, rouge pour un <code>Fault</code>.</p>
 
   <h3>1. Dans <code>soap.ts</code> : rien à ajouter</h3>
   <p>La partie « 2. Les abonnés » est déjà là depuis l'étape 25 : <code>appelerSoap</code> prévient les abonnés après chaque échange, réussi ou non. Il suffit maintenant que <code>App</code> s'abonne. C'est tout l'intérêt de ce mécanisme : <code>soap.ts</code> ne connaît ni Svelte, ni l'inspecteur.</p>
@@ -3104,41 +3323,53 @@ ListePersonnes.svelte  (affiche ; n'appelle jamais le service)
   }
 </script>
 
-<div class="titre-ligne">
+<header class="entete">
   <h2>Inspecteur SOAP</h2>
-  <span class="discret">les derniers échanges, le plus récent en haut</span>
-</div>
+  <p class="discret">
+    Les dernières enveloppes échangées avec Spring-WS, la plus récente en haut. Le tampon donne le statut
+    HTTP et la durée.
+  </p>
+</header>
 
 {#if echanges.length === 0}
-  <p class="vide">Aucun échange pour l'instant.</p>
+  <p class="vide">Aucune enveloppe pour l'instant : chaque action de l'annuaire en enverra une.</p>
 {:else}
-  {#each echanges as e, i}
-    <details class="echange" open={i === 0}>
-      <summary>
-        <span class="badge {e.statut === 200 ? 'ok' : 'ko'}">{e.statut ?? 'aucune réponse'}</span>
-        <code>{operation(e.requete)}</code>
-        <span class="discret">{Math.round(e.duree)} ms</span>
-      </summary>
-      <div class="deux-colonnes">
-        <div>
-          <h3>Requête envoyée</h3>
-          <pre>{joli(e.requete)}</pre>
-        </div>
-        <div>
-          <h3>Réponse reçue</h3>
-          <pre>{joli(e.reponse)}</pre>
-        </div>
-      </div>
-    </details>
-  {/each}
+  <ol class="enveloppes">
+    <!-- (e) : la clé. Svelte reconnaît chaque échange et n'ajoute que le nouveau,
+         ce qui permet à l'animation de ne jouer que sur lui. -->
+    {#each echanges as e, i (e)}
+      <li>
+        <details class="enveloppe" class:refusee={e.statut !== 200} open={i === 0}>
+          <summary>
+            <span class="operation">
+              <strong>{operation(e.requete)}</strong>
+              <span>POST /ws</span>
+            </span>
+            <span class="tampon">
+              <strong>{e.statut ?? '—'}</strong>
+              <small>{Math.round(e.duree)} ms</small>
+            </span>
+          </summary>
+          <div class="lettres">
+            <h3>Requête envoyée</h3>
+            <pre>{joli(e.requete)}</pre>
+            <h3>Réponse reçue</h3>
+            <pre>{joli(e.reponse)}</pre>
+          </div>
+        </details>
+      </li>
+    {/each}
+  </ol>
 {/if}
 <!--/SNIP-->
   <ul>
     <li><code>import type { Echange } from '../api/soap'</code> : le composant n'importe qu'un <strong>type</strong> de <code>soap.ts</code>, jamais ses fonctions. Il affiche ce qu'on lui donne.</li>
     <li><code>operation()</code> retrouve le nom de l'opération dans la requête avec une expression régulière : <code>&lt;soapenv:Body&gt;&lt;p:(\w+)</code> capture le mot qui suit <code>&lt;p:</code>. <code>?.[1]</code> prend ce mot s'il a été trouvé.</li>
     <li><code>joli()</code> rend le XML lisible. <code>replace(/&gt;\s*&lt;/g, '&gt;\n&lt;')</code> passe à la ligne entre deux balises ; puis chaque ligne est décalée selon sa profondeur : une balise fermante remonte d'un cran, une balise ouvrante seule descend d'un cran. Les lignes comme <code>&lt;ns2:id&gt;1&lt;/ns2:id&gt;</code> ne changent rien.</li>
-    <li><code>{#each echanges as e, i}</code> : <code>i</code> est la position. <code>open={i === 0}</code> déplie seulement l'échange le plus récent.</li>
-    <li><code>class="badge {e.statut === 200 ? 'ok' : 'ko'}"</code> : la classe dépend du statut, vert pour 200, rouge sinon. <code>{e.statut ?? 'aucune réponse'}</code> remplace <code>null</code> par un texte.</li>
+    <li><code>&lt;ol class="enveloppes"&gt;</code> : une liste <strong>ordonnée</strong>, car l'ordre a un sens : la plus récente en haut.</li>
+    <li><code>{#each echanges as e, i (e)}</code> : <code>i</code> est la position ; <code>open={i === 0}</code> déplie seulement l'échange le plus récent. <code>(e)</code> est la clé : l'échange lui-même. Quand un nouvel échange arrive, Svelte garde les enveloppes déjà affichées et n'ajoute que la nouvelle. L'animation CSS, qui joue quand un élément apparaît, ne joue donc que sur elle.</li>
+    <li><code>class:refusee={e.statut !== 200}</code> : la classe <code>refusee</code> passe le tampon en rouge. <code>{e.statut ?? '—'}</code> remplace <code>null</code> (aucune réponse) par un tiret.</li>
+    <li>Le <code>&lt;summary&gt;</code> montre le nom de l'opération, « POST /ws » (toutes les enveloppes prennent le même chemin : seul le <code>Body</code> change) et le tampon, avec la durée arrondie (<code>Math.round</code>).</li>
     <li><code>&lt;details&gt;</code> et <code>&lt;summary&gt;</code> sont du HTML standard : un bloc qui se replie et se déplie au clic, sans une ligne de JavaScript.</li>
   </ul>
 
@@ -3253,82 +3484,81 @@ ListePersonnes.svelte  (affiche ; n'appelle jamais le service)
   })
 </script>
 
-<header class="entete">
-  <div>
-    <p class="surtitre">TP 4 · SOAP · Spring-WS</p>
-    <h1>Annuaire SOAP</h1>
-    <p class="discret">Chaque action envoie une enveloppe SOAP à <code>/ws</code>, relayée par Vite vers le port 8083.</p>
-  </div>
-  <span class="compteur">{nombre} {nombre > 1 ? 'personnes' : 'personne'}</span>
-</header>
+<div class="deux-volets">
+  <main class="annuaire">
+    <header class="entete">
+      <h1>Annuaire SOAP</h1>
+      <p class="chapo">
+        Chaque action envoie une enveloppe SOAP à <code>/ws</code> ; Vite la relaie vers Spring-WS, sur le port 8083.
+      </p>
+    </header>
 
-{#if erreur}
-  <div class="alerte erreur" role="alert">
-    <div>
-      <strong>{erreur.message}</strong>
-      {#if erreur.statut}<span class="badge ko">HTTP {erreur.statut}</span>{/if}
-      {#if erreur.details.length > 0}
-        <ul>
-          {#each erreur.details as detail}
-            <li><code>{detail}</code></li>
-          {/each}
-        </ul>
-      {/if}
-    </div>
-    <button class="secondaire" onclick={() => (erreur = null)}>Fermer</button>
-  </div>
-{/if}
-
-{#if message}
-  <div class="alerte succes" role="status">
-    <span>{message}</span>
-    <button class="secondaire" onclick={() => (message = '')}>Fermer</button>
-  </div>
-{/if}
-
-<main class="grille">
-  <section class="carte">
-    <h2>{enEdition ? `Modifier la personne ${enEdition.id}` : 'Ajouter une personne'}</h2>
-    <FormulairePersonne
-      initiale={enEdition}
-      onEnregistrer={enregistrer}
-      onAnnuler={() => (enEdition = null)}
-    />
-  </section>
-
-  <section class="carte">
-    <h2>Rechercher par id</h2>
-    <form class="recherche" onsubmit={rechercher}>
-      <input type="number" min="1" placeholder="par exemple 1" bind:value={idRecherche} />
-      <button type="submit">Rechercher</button>
-    </form>
-    {#if trouvee}
-      <div class="trouvee">
-        <strong>#{trouvee.id} · {trouvee.prenom} {trouvee.nom}</strong>
-        <span>{trouvee.dateNaissance} · {trouvee.adresse} · {trouvee.telephone}</span>
-        <button class="secondaire" onclick={() => (enEdition = trouvee)}>Modifier</button>
+    {#if erreur}
+      <div class="alerte erreur" role="alert">
+        <div>
+          <strong>{erreur.message}</strong>
+          {#if erreur.statut}<span class="statut">HTTP {erreur.statut}</span>{/if}
+          {#if erreur.details.length > 0}
+            <ul>
+              {#each erreur.details as detail}
+                <li><code>{detail}</code></li>
+              {/each}
+            </ul>
+          {/if}
+        </div>
+        <button class="secondaire" onclick={() => (erreur = null)}>Fermer</button>
       </div>
-    {:else}
-      <p class="discret">Essayez aussi un id qui n'existe pas, 9999 : le Fault s'affiche en haut de la page.</p>
     {/if}
-  </section>
 
-  <section class="carte large">
-    <div class="titre-ligne">
-      <h2>Personnes</h2>
-      <button class="secondaire" onclick={charger}>Actualiser</button>
-    </div>
-    {#if chargement}
-      <p class="vide">Chargement…</p>
-    {:else}
-      <ListePersonnes {personnes} onModifier={(p) => (enEdition = p)} onSupprimer={supprimer} />
+    {#if message}
+      <div class="alerte succes" role="status">
+        <span>{message}</span>
+        <button class="secondaire" onclick={() => (message = '')}>Fermer</button>
+      </div>
     {/if}
-  </section>
 
-  <section class="carte large">
+    <section class="fiche" class:edition={enEdition !== null}>
+      <h2>{enEdition ? `Modifier la personne ${enEdition.id}` : 'Ajouter une personne'}</h2>
+      <FormulairePersonne
+        initiale={enEdition}
+        onEnregistrer={enregistrer}
+        onAnnuler={() => (enEdition = null)}
+      />
+    </section>
+
+    <section class="recherche">
+      <h2>Rechercher par id</h2>
+      <form onsubmit={rechercher}>
+        <input type="number" min="1" placeholder="par exemple 1" aria-label="Id de la personne" bind:value={idRecherche} />
+        <button type="submit">Rechercher</button>
+      </form>
+      {#if trouvee}
+        <!-- On réutilise la liste, avec une seule personne dedans -->
+        <ListePersonnes personnes={[trouvee]} onModifier={(p) => (enEdition = p)} onSupprimer={supprimer} />
+      {:else}
+        <p class="discret">
+          Essayez aussi 9999, un id qui n'existe pas : le serveur répond par un Fault, affiché en haut de la page.
+        </p>
+      {/if}
+    </section>
+
+    <section class="registre">
+      <div class="titre-ligne">
+        <h2>Personnes <span class="nombre">{nombre}</span></h2>
+        <button class="secondaire" onclick={charger}>Actualiser</button>
+      </div>
+      {#if chargement}
+        <p class="vide">Chargement…</p>
+      {:else}
+        <ListePersonnes {personnes} onModifier={(p) => (enEdition = p)} onSupprimer={supprimer} />
+      {/if}
+    </section>
+  </main>
+
+  <aside class="inspecteur">
     <Inspecteur {echanges} />
-  </section>
-</main>
+  </aside>
+</div>
 <!--/SNIP-->
   <p>Par rapport à l'étape 28, seules cinq choses ont changé :</p>
   <ol class="steps-list">
@@ -3336,7 +3566,7 @@ ListePersonnes.svelte  (affiche ; n'appelle jamais le service)
     <li>L'import du composant <code>Inspecteur</code>.</li>
     <li>Un état de plus : <code>let echanges = $state&lt;Echange[]&gt;([])</code>.</li>
     <li><code>onMount</code> s'abonne aux échanges : chaque nouvel échange est placé en tête (<code>[e, ...echanges]</code>), et l'on garde les huit derniers (<code>slice(0, 8)</code>). On s'abonne <strong>avant</strong> <code>charger()</code>, pour voir aussi le tout premier appel.</li>
-    <li>Une dernière carte, en bas de la page : <code>&lt;Inspecteur {echanges} /&gt;</code>.</li>
+    <li>La page passe en <strong>deux volets</strong> : <code>&lt;div class="deux-volets"&gt;</code> contient l'annuaire (<code>&lt;main&gt;</code>) et un <code>&lt;aside class="inspecteur"&gt;</code> avec <code>&lt;Inspecteur {echanges} /&gt;</code>. Sur un grand écran, l'inspecteur reste à droite ; sur un petit, il passe sous l'annuaire. <code>&lt;aside&gt;</code> signale un contenu à côté du sujet principal.</li>
   </ol>
   <div class="callout tip"><svg class="ico" aria-hidden="true"><use href="#i-bulb"/></svg><div>
     <p class="lbl">Pourquoi s'abonner dans onMount, et renvoyer desabonner ?</p>
@@ -3345,10 +3575,10 @@ ListePersonnes.svelte  (affiche ; n'appelle jamais le service)
   <h3>Testez-vous</h3>
   <div class="quiz">
     <details><summary>Pourquoi écrire <code>echanges = [e, ...echanges]</code> plutôt que <code>echanges.unshift(e)</code> ?</summary><p>Les deux marchent avec Svelte 5, qui suit aussi les modifications d'un tableau <code>$state</code>. Mais créer un nouveau tableau rend l'intention évidente (« la liste devient… ») et permet d'enchaîner <code>.slice(0, 8)</code> pour limiter sa taille.</p></details>
-    <details><summary>L'onglet Réseau de <kbd>F12</kbd> montre déjà les échanges. À quoi sert l'inspecteur ?</summary><p>Il reste visible pendant la démonstration, remet le XML en forme, nomme l'opération, et montre aussi les appels qui n'ont jamais abouti (statut « aucune réponse »). Comparez les deux : ce sont exactement les mêmes textes.</p></details>
+    <details><summary>L'onglet Réseau de <kbd>F12</kbd> montre déjà les échanges. À quoi sert l'inspecteur ?</summary><p>Il reste visible pendant la démonstration, remet le XML en forme, nomme l'opération, et montre aussi les appels qui n'ont jamais abouti (tampon « — »). Comparez les deux : ce sont exactement les mêmes textes.</p></details>
   </div>
   <div class="checkpoint"><p class="cp-t"><svg class="ico" aria-hidden="true"><use href="#i-flag"/></svg>Point de contrôle</p>
-    <p>Chaque action fait apparaître son échange, une seule fois. Le <code>Fault</code> de l'id 9999 s'affiche en rouge avec le statut 500. Comparez avec <kbd>F12</kbd> → Réseau → <code>ws</code> → Charge utile et Réponse : ce sont les mêmes textes. Et <code>npm run check</code> répond <code>0 errors and 0 warnings</code>.</p>
+    <p>Chaque action fait apparaître son échange, une seule fois. Le <code>Fault</code> de l'id 9999 arrive avec un tampon rouge « 500 ». Comparez avec <kbd>F12</kbd> → Réseau → <code>ws</code> → Charge utile et Réponse : ce sont les mêmes textes. Et <code>npm run check</code> répond <code>0 errors and 0 warnings</code>.</p>
   </div>
 </section>
 

@@ -2492,6 +2492,16 @@ control check: No 'Access-Control-Allow-Origin' header is present on the request
   <p class="eyebrow">Étape 24 <span class="pill">30 min</span> <span class="pill yellow">code complet</span> <span class="pill tag-violet">TP 4 · SOAP</span></p>
   <h2>Créer le projet Svelte et brancher le proxy</h2>
   <p>Dans cette étape : créer le projet, comprendre ce que l'outil a généré, écrire le proxy, poser le style de l'application, puis vérifier que le navigateur atteint le backend. Tout cela <strong>avant</strong> d'écrire la moindre ligne de SOAP : si quelque chose casse plus tard, vous saurez que ce n'est pas le branchement.</p>
+  <div class="callout info"><svg class="ico" aria-hidden="true"><use href="#i-info"/></svg><div>
+    <p class="lbl">Vous avez fini le TP avec l'ancienne interface (violette) ?</p>
+    <p>L'interface a été redessinée : même logique, nouveau style. <code>soap.ts</code>, <code>personneService.ts</code>, <code>types.ts</code> et <code>vite.config.ts</code> restent tels quels. Pour passer à la nouvelle version :</p>
+    <ol>
+      <li>installez les deux polices (la dernière commande de la partie 1) ;</li>
+      <li>remplacez <code>src/main.ts</code>, <code>index.html</code> et <code>src/app.css</code> (parties 2, 4 et 5 de cette étape) ;</li>
+      <li>remplacez les trois composants de <code>src/lib/</code> (étapes 27, 28 et 29) ;</li>
+      <li>remplacez <code>src/App.svelte</code> par la <strong>version finale</strong> (étape 29), puis lancez <code>npm run check</code>.</li>
+    </ol>
+  </div></div>
 
   <h3>Les décisions, déjà prises</h3>
   <div class="table-wrap"><table>
@@ -2502,6 +2512,8 @@ control check: No 'Access-Control-Allow-Origin' header is present on the request
       <tr><td>CORS ou proxy ?</td><td><strong>le proxy de Vite</strong></td><td>Le backend n'a aucune configuration CORS : la pré-vérification <code>OPTIONS /ws</code> répond <strong>405</strong>. Et ce n'est pas notre backend : on ne le modifie pas (étape 6).</td></tr>
       <tr><td>URL dans <code>fetch</code></td><td><code>'/ws'</code>, relative</td><td>le navigateur parle à sa propre origine ; Vite relaie vers <code>:8083</code></td></tr>
       <tr><td>Port du frontend</td><td><code>5175</code></td><td>5173 = React, 5174 = Vue, 4200 = Angular : les quatre clients peuvent tourner en même temps</td></tr>
+      <tr><td>Le style ?</td><td>le courrier <strong>« par avion »</strong>, en CSS simple</td><td>SOAP transporte des <em>enveloppes</em> : l'inspecteur les dessine comme des lettres, avec un tampon pour le statut HTTP. Le reste de la page reste sobre.</td></tr>
+      <tr><td>La police ?</td><td><strong>Atkinson Hyperlegible</strong>, installée avec npm</td><td>dessinée pour qu'on ne confonde pas <code>l</code>, <code>1</code> et <code>I</code>, ou <code>0</code> et <code>O</code> : utile au vidéoprojecteur et pour lire du XML. Installée dans le projet, elle marche sans Internet.</td></tr>
     </tbody>
   </table></div>
 
@@ -2511,7 +2523,7 @@ control check: No 'Access-Control-Allow-Origin' header is present on the request
 ├── vite.config.ts                    étape 24 : port 5175 et proxy /ws
 ├── package.json                      (généré) les dépendances et les scripts npm
 └── src/
-    ├── main.ts                       (généré) monte App dans la page
+    ├── main.ts                       (généré, + 2 lignes) monte App, charge les polices
     ├── app.css                       étape 24 : le style de toute l'application
     ├── App.svelte                    étapes 24, 27, 28, 29 : l'état de la page
     ├── types.ts                      étape 26 : Personne, NouvellePersonne
@@ -2530,10 +2542,12 @@ control check: No 'Access-Control-Allow-Origin' header is present on the request
 <span class="t-kw">cd</span> 04-soap
 <span class="t-kw">npm</span> create vite@latest frontend -- --template svelte-ts
 <span class="t-kw">cd</span> frontend
-<span class="t-kw">npm</span> install</code></pre></figure>
+<span class="t-kw">npm</span> install
+<span class="t-kw">npm</span> install @fontsource-variable/atkinson-hyperlegible-next @fontsource-variable/atkinson-hyperlegible-mono</code></pre></figure>
   <ul>
     <li><code>npm create vite@latest</code> télécharge l'outil <strong>create-vite</strong> et lui demande de créer le dossier <code>frontend</code> à partir du modèle <code>svelte-ts</code> (Svelte + TypeScript). Le <code>--</code> transmet la suite de la ligne à create-vite, et non à npm.</li>
-    <li><code>npm install</code> lit <code>package.json</code>, télécharge les dépendances dans <code>node_modules/</code> (Svelte, Vite, TypeScript, svelte-check) et écrit <code>package-lock.json</code>, qui fige les versions exactes. <strong>Aucune autre dépendance n'est nécessaire</strong> : SOAP se fait avec <code>fetch</code> et <code>DOMParser</code>, fournis par le navigateur.</li>
+    <li><code>npm install</code> lit <code>package.json</code>, télécharge les dépendances dans <code>node_modules/</code> (Svelte, Vite, TypeScript, svelte-check) et écrit <code>package-lock.json</code>, qui fige les versions exactes. Pour SOAP, <strong>aucune autre dépendance n'est nécessaire</strong> : tout se fait avec <code>fetch</code> et <code>DOMParser</code>, fournis par le navigateur.</li>
+    <li>La dernière ligne installe les deux seules dépendances ajoutées, et elles ne concernent que l'apparence : la police <strong>Atkinson Hyperlegible Next</strong> (le texte) et sa version <strong>Mono</strong> (le XML de l'inspecteur). Les paquets <code>@fontsource-variable/…</code> contiennent les fichiers de police (<code>.woff2</code>) et un CSS qui les déclare. « Variable » : un seul fichier contient toutes les graisses, du fin (200) au très gras (800). Ils vont dans <code>dependencies</code> et non <code>devDependencies</code>, car ils partent avec le site jusqu'au navigateur.</li>
   </ul>
   <p>create-vite pose deux questions :</p>
   <div class="table-wrap"><table>
@@ -2545,7 +2559,7 @@ control check: No 'Access-Control-Allow-Origin' header is present on the request
   </table></div>
   <div class="callout tip"><svg class="ico" aria-hidden="true"><use href="#i-bulb"/></svg><div>
     <p class="lbl">Vous avez déjà créé le projet ?</p>
-    <p>Gardez-le et continuez à la partie 2. Les fichiers donnés ci-dessous remplacent entièrement ceux que vous avez déjà modifiés (<code>vite.config.ts</code>, <code>App.svelte</code>…).</p>
+    <p>Gardez-le : dans <code>04-soap/frontend</code>, lancez seulement la dernière commande (les polices), puis continuez à la partie 2. Les fichiers donnés ci-dessous remplacent entièrement ceux que vous avez déjà modifiés (<code>vite.config.ts</code>, <code>App.svelte</code>…).</p>
   </div></div>
 
   <h3>2. Ce que create-vite a généré</h3>
@@ -2554,17 +2568,20 @@ control check: No 'Access-Control-Allow-Origin' header is present on the request
     <thead><tr><th>Fichier</th><th>Rôle</th><th>Dans ce TP</th></tr></thead>
     <tbody>
       <tr><td><code>index.html</code></td><td>la page : une <code>&lt;div id="app"&gt;</code> vide et le script <code>/src/main.ts</code></td><td>remplacé (titre, langue)</td></tr>
-      <tr><td><code>src/main.ts</code></td><td>affiche le composant <code>App</code> dans la div</td><td>gardé tel quel</td></tr>
+      <tr><td><code>src/main.ts</code></td><td>affiche le composant <code>App</code> dans la div</td><td>gardé, avec deux lignes de plus (les polices)</td></tr>
       <tr><td><code>src/App.svelte</code></td><td>le composant racine</td><td>remplacé, puis complété aux étapes 27 à 29</td></tr>
       <tr><td><code>src/lib/Counter.svelte</code>, <code>src/assets/</code></td><td>l'exemple du compteur et ses images</td><td>supprimés</td></tr>
       <tr><td><code>src/app.css</code></td><td>le style global</td><td>remplacé</td></tr>
       <tr><td><code>vite.config.ts</code></td><td>la configuration du serveur de développement</td><td>remplacé (port, proxy)</td></tr>
       <tr><td><code>svelte.config.js</code>, <code>tsconfig*.json</code></td><td>la configuration de Svelte et de TypeScript</td><td>gardés tels quels</td></tr>
-      <tr><td><code>package.json</code></td><td>les dépendances et les scripts : <code>npm run dev</code>, <code>build</code>, <code>check</code></td><td>gardé tel quel</td></tr>
+      <tr><td><code>package.json</code></td><td>les dépendances et les scripts : <code>npm run dev</code>, <code>build</code>, <code>check</code></td><td>complété par <code>npm install</code> (les deux polices)</td></tr>
     </tbody>
   </table></div>
-  <p>Le seul fichier généré que l'on garde et qu'il faut comprendre :</p>
-<figure class="code"><figcaption class="code-head"><span class="code-file">src/main.ts (généré, ne pas modifier)</span><span class="code-lang">TypeScript</span><button class="copy" type="button" aria-label="Copier ce code"><svg class="ico" aria-hidden="true"><use href="#i-copy"/></svg><span>Copier</span></button></figcaption><pre><code class="lang-ts"><span class="t-kw">import</span> { mount } <span class="t-kw">from</span> <span class="t-str">'svelte'</span>
+  <p>Le seul fichier généré que l'on garde, et qu'il faut comprendre. Ajoutez-lui les deux lignes des polices, avant <code>import './app.css'</code> :</p>
+<figure class="code"><figcaption class="code-head"><span class="code-file">src/main.ts</span><span class="code-lang">TypeScript</span><button class="copy" type="button" aria-label="Copier ce code"><svg class="ico" aria-hidden="true"><use href="#i-copy"/></svg><span>Copier</span></button></figcaption><pre><code class="lang-ts"><span class="t-kw">import</span> { mount } <span class="t-kw">from</span> <span class="t-str">'svelte'</span>
+<span class="t-com">// Les deux polices, installées avec npm : Vite les sert lui-même</span>
+<span class="t-kw">import</span> <span class="t-str">'@fontsource-variable/atkinson-hyperlegible-next'</span>
+<span class="t-kw">import</span> <span class="t-str">'@fontsource-variable/atkinson-hyperlegible-mono'</span>
 <span class="t-kw">import</span> <span class="t-str">'./app.css'</span>
 <span class="t-kw">import</span> <span class="t-ty">App</span> <span class="t-kw">from</span> <span class="t-str">'./App.svelte'</span>
 
@@ -2574,7 +2591,8 @@ control check: No 'Access-Control-Allow-Origin' header is present on the request
 
 <span class="t-kw">export</span> <span class="t-kw">default</span> app</code></pre></figure>
   <ul>
-    <li><code>import './app.css'</code> : le style global est chargé une fois, ici, pour toute l'application.</li>
+    <li><code>import '@fontsource-variable/atkinson-hyperlegible-next'</code> : on importe un <strong>paquet de CSS</strong>, pas du JavaScript. Ce CSS contient les règles <code>@font-face</code> qui déclarent la police sous le nom <code>'Atkinson Hyperlegible Next Variable'</code>. Vite sert les fichiers <code>.woff2</code> lui-même, depuis <code>localhost:5175</code> : aucun lien vers Google Fonts, rien à télécharger pendant la démonstration.</li>
+    <li><code>import './app.css'</code> : le style global est chargé une fois, ici, pour toute l'application. Il vient après les polices, car c'est lui qui les utilise.</li>
     <li><code>mount(App, { target })</code> : Svelte affiche le composant <code>App</code> dans la <code>&lt;div id="app"&gt;</code> de <code>index.html</code>. (Svelte 5 a remplacé l'ancien <code>new App()</code> par <code>mount</code>.)</li>
     <li>Le <code>!</code> après <code>getElementById('app')</code> dit à TypeScript : « cet élément existe, je le garantis ».</li>
   </ul>
@@ -2646,7 +2664,7 @@ control check: No 'Access-Control-Allow-Origin' header is present on the request
     <span class="t-kw">&lt;meta</span> charset=<span class="t-str">"UTF-8"</span> <span class="t-kw">/&gt;</span>
     <span class="t-kw">&lt;link</span> rel=<span class="t-str">"icon"</span> type=<span class="t-str">"image/svg+xml"</span> href=<span class="t-str">"/favicon.svg"</span> <span class="t-kw">/&gt;</span>
     <span class="t-kw">&lt;meta</span> name=<span class="t-str">"viewport"</span> content=<span class="t-str">"width=device-width, initial-scale=1.0"</span> <span class="t-kw">/&gt;</span>
-    <span class="t-kw">&lt;title</span><span class="t-kw">&gt;</span>Annuaire SOAP · Svelte<span class="t-kw">&lt;/title</span><span class="t-kw">&gt;</span>
+    <span class="t-kw">&lt;title</span><span class="t-kw">&gt;</span>Annuaire SOAP<span class="t-kw">&lt;/title</span><span class="t-kw">&gt;</span>
   <span class="t-kw">&lt;/head</span><span class="t-kw">&gt;</span>
   <span class="t-kw">&lt;body</span><span class="t-kw">&gt;</span>
     <span class="t-kw">&lt;div</span> id=<span class="t-str">"app"</span><span class="t-kw">&gt;</span><span class="t-kw">&lt;/div</span><span class="t-kw">&gt;</span>
@@ -2656,31 +2674,39 @@ control check: No 'Access-Control-Allow-Origin' header is present on the request
   <p>Deux changements par rapport au fichier généré : <code>lang="fr"</code> (le navigateur et les lecteurs d'écran savent que la page est en français) et un vrai <code>&lt;title&gt;</code>, celui de l'onglet. La <code>&lt;div id="app"&gt;</code> est l'endroit où <code>main.ts</code> affiche l'application ; <code>type="module"</code> permet les <code>import</code> dans le navigateur.</p>
 
   <h3>5. <code>src/app.css</code> : le style de toute l'application</h3>
-  <p>Remplacez tout le contenu du fichier généré. C'est du CSS classique : rien de spécifique à SOAP ni à Svelte.</p>
+  <p>Remplacez tout le contenu du fichier généré. C'est du CSS classique : rien de spécifique à SOAP ni à Svelte. Il est long, car il contient déjà le style des étapes 27 à 29 : vous le collez une fois, et vous n'y revenez plus.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-file">src/app.css</span><span class="code-lang">CSS</span><button class="copy" type="button" aria-label="Copier ce code"><svg class="ico" aria-hidden="true"><use href="#i-copy"/></svg><span>Copier</span></button></figcaption><pre><code class="lang-css"><span class="t-com">/* app.css : le style de toute l'application.
-   Importé une seule fois, dans main.ts ; il s'applique donc à tous les composants. */</span>
+   Importé une seule fois, dans main.ts ; il s'applique donc à tous les composants.
+   Le thème : le courrier « par avion ». SOAP transporte des enveloppes ;
+   l'inspecteur les dessine comme des lettres, avec un tampon pour le statut HTTP. */</span>
 
+<span class="t-com">/* ---------- Les couleurs et les polices, définies une seule fois */</span>
 :root {
-  <span class="t-key">--fond</span>: <span class="t-num">#f6f5fb</span>;
-  <span class="t-key">--carte</span>: <span class="t-num">#ffffff</span>;
-  <span class="t-key">--texte</span>: <span class="t-num">#1f1d2b</span>;
-  <span class="t-key">--discret</span>: <span class="t-num">#6b6880</span>;
-  <span class="t-key">--bord</span>: <span class="t-num">#e4e1ef</span>;
-  <span class="t-key">--accent</span>: <span class="t-num">#6d28d9</span>;
-  <span class="t-key">--accent-clair</span>: <span class="t-num">#ede9fe</span>;
-  <span class="t-key">--vert</span>: <span class="t-num">#047857</span>;
-  <span class="t-key">--vert-clair</span>: <span class="t-num">#d1fae5</span>;
-  <span class="t-key">--rouge</span>: <span class="t-num">#b91c1c</span>;
-  <span class="t-key">--rouge-clair</span>: <span class="t-num">#fee2e2</span>;
-  <span class="t-key">--mono</span>: ui-monospace, <span class="t-str">'Cascadia Code'</span>, Consolas, monospace;
+  <span class="t-key">--encre</span>: <span class="t-num">#17213a</span>; <span class="t-com">/* le texte */</span>
+  <span class="t-key">--discret</span>: <span class="t-num">#586278</span>; <span class="t-com">/* le texte secondaire */</span>
+  <span class="t-key">--papier</span>: <span class="t-num">#eef1f6</span>; <span class="t-com">/* le fond de la page */</span>
+  <span class="t-key">--feuille</span>: <span class="t-num">#ffffff</span>; <span class="t-com">/* les surfaces : formulaire, liste, enveloppes */</span>
+  <span class="t-key">--plateau</span>: <span class="t-num">#e2e7f0</span>; <span class="t-com">/* le fond du volet de l'inspecteur */</span>
+  <span class="t-key">--trait</span>: <span class="t-num">#d3d9e4</span>; <span class="t-com">/* les bordures et les filets */</span>
+  <span class="t-key">--bord-champ</span>: <span class="t-num">#868fa3</span>; <span class="t-com">/* le contour des champs, assez foncé pour se voir */</span>
+  <span class="t-key">--bleu</span>: <span class="t-num">#1f4e9c</span>; <span class="t-com">/* le bleu « par avion » : boutons, liens, focus */</span>
+  <span class="t-key">--bleu-fonce</span>: <span class="t-num">#173d7d</span>;
+  <span class="t-key">--rouge</span>: <span class="t-num">#c3283a</span>; <span class="t-com">/* le rouge « par avion » : suppression, erreurs */</span>
+  <span class="t-key">--vert</span>: <span class="t-num">#2c7a4b</span>; <span class="t-com">/* le tampon d'une réponse 200, les confirmations */</span>
 
-  <span class="t-key">font-family</span>: system-ui, <span class="t-str">'Segoe UI'</span>, Roboto, sans-serif;
-  <span class="t-key">color</span>: var(--texte);
-  <span class="t-key">background</span>: var(--fond);
+  <span class="t-key">--police</span>: <span class="t-str">'Atkinson Hyperlegible Next Variable'</span>, system-ui, sans-serif;
+  <span class="t-key">--mono</span>: <span class="t-str">'Atkinson Hyperlegible Mono Variable'</span>, ui-monospace, Consolas, monospace;
+
+  <span class="t-key">font-family</span>: var(--police);
+  <span class="t-key">line-height</span>: <span class="t-num">1.5</span>;
+  <span class="t-key">color</span>: var(--encre);
+  <span class="t-key">background</span>: var(--papier);
   <span class="t-key">color-scheme</span>: light;
 }
 
-* {
+*,
+*::before,
+*::after {
   <span class="t-key">box-sizing</span>: border-box;
 }
 
@@ -2688,306 +2714,488 @@ body {
   <span class="t-key">margin</span>: <span class="t-num">0</span>;
 }
 
-#app {
-  <span class="t-key">max-width</span>: <span class="t-num">1100px</span>;
-  <span class="t-key">margin</span>: <span class="t-num">0</span> auto;
-  <span class="t-key">padding</span>: <span class="t-num">32px</span> <span class="t-num">20px</span> <span class="t-num">64px</span>;
-}
-
 h1,
 h2,
-h3 {
+h3,
+p {
   <span class="t-key">margin</span>: <span class="t-num">0</span>;
-  <span class="t-key">line-height</span>: <span class="t-num">1.2</span>;
+  <span class="t-key">text-wrap</span>: pretty; <span class="t-com">/* évite un mot tout seul sur la dernière ligne */</span>
 }
 h1 {
-  <span class="t-key">font-size</span>: <span class="t-num">2rem</span>;
+  <span class="t-key">font-size</span>: clamp(<span class="t-num">2.4rem</span>, 5vw, <span class="t-num">3.4rem</span>);
+  <span class="t-key">font-weight</span>: <span class="t-num">800</span>;
+  <span class="t-key">line-height</span>: <span class="t-num">1.05</span>;
+  <span class="t-key">letter-spacing</span>: -<span class="t-num">0.03em</span>;
 }
 h2 {
-  <span class="t-key">font-size</span>: <span class="t-num">1.1rem</span>;
-  <span class="t-key">margin-bottom</span>: <span class="t-num">14px</span>;
+  <span class="t-key">font-size</span>: <span class="t-num">1.25rem</span>;
+  <span class="t-key">font-weight</span>: <span class="t-num">750</span>;
+  <span class="t-key">line-height</span>: <span class="t-num">1.2</span>;
+  <span class="t-key">letter-spacing</span>: -<span class="t-num">0.01em</span>;
 }
 h3 {
-  <span class="t-key">font-size</span>: <span class="t-num">0.8rem</span>;
+  <span class="t-key">font-size</span>: <span class="t-num">0.875rem</span>;
+  <span class="t-key">font-weight</span>: <span class="t-num">700</span>;
   <span class="t-key">color</span>: var(--discret);
-  <span class="t-key">margin-bottom</span>: <span class="t-num">6px</span>;
-  <span class="t-key">text-transform</span>: uppercase;
-  <span class="t-key">letter-spacing</span>: <span class="t-num">0.04em</span>;
 }
 
 code {
   <span class="t-key">font-family</span>: var(--mono);
   <span class="t-key">font-size</span>: <span class="t-num">0.9em</span>;
-  <span class="t-key">background</span>: var(--accent-clair);
-  <span class="t-key">color</span>: var(--accent);
-  <span class="t-key">padding</span>: <span class="t-num">1px</span> <span class="t-num">6px</span>;
-  <span class="t-key">border-radius</span>: <span class="t-num">6px</span>;
+  <span class="t-key">color</span>: var(--bleu);
+  <span class="t-key">background</span>: rgb(<span class="t-num">31</span> <span class="t-num">78</span> <span class="t-num">156</span> / <span class="t-num">0.08</span>);
+  <span class="t-key">padding</span>: <span class="t-num">0.05em</span> <span class="t-num">0.35em</span>;
+  <span class="t-key">border-radius</span>: <span class="t-num">4px</span>;
 }
 
-<span class="t-com">/* ---------- En-tête */</span>
-.entete {
-  <span class="t-key">display</span>: flex;
-  <span class="t-key">justify-content</span>: space-between;
-  <span class="t-key">align-items</span>: flex-end;
-  <span class="t-key">gap</span>: <span class="t-num">16px</span>;
-  <span class="t-key">margin-bottom</span>: <span class="t-num">24px</span>;
-}
-.surtitre {
-  <span class="t-key">margin</span>: <span class="t-num">0</span> <span class="t-num">0</span> <span class="t-num">4px</span>;
-  <span class="t-key">color</span>: var(--accent);
-  <span class="t-key">font-weight</span>: <span class="t-num">700</span>;
-  <span class="t-key">font-size</span>: <span class="t-num">0.8rem</span>;
-  <span class="t-key">text-transform</span>: uppercase;
-  <span class="t-key">letter-spacing</span>: <span class="t-num">0.06em</span>;
-}
 .discret {
   <span class="t-key">color</span>: var(--discret);
-  <span class="t-key">font-size</span>: <span class="t-num">0.9rem</span>;
-}
-.compteur {
-  <span class="t-key">background</span>: var(--accent);
-  <span class="t-key">color</span>: white;
-  <span class="t-key">padding</span>: <span class="t-num">6px</span> <span class="t-num">14px</span>;
-  <span class="t-key">border-radius</span>: <span class="t-num">999px</span>;
-  <span class="t-key">font-weight</span>: <span class="t-num">600</span>;
-  <span class="t-key">white-space</span>: nowrap;
 }
 
-<span class="t-com">/* ---------- La grille de cartes */</span>
-.grille {
+<span class="t-com">/* ---------- La mise en page */</span>
+.annuaire {
+  <span class="t-key">width</span>: <span class="t-num">100</span>%;
+  <span class="t-key">max-width</span>: <span class="t-num">52rem</span>;
+  <span class="t-key">margin</span>: <span class="t-num">0</span> auto;
+  <span class="t-key">padding</span>: <span class="t-num">3rem</span> clamp(<span class="t-num">1.25rem</span>, 4vw, <span class="t-num">3rem</span>) <span class="t-num">4rem</span>;
   <span class="t-key">display</span>: grid;
-  <span class="t-key">grid-template-columns</span>: <span class="t-num">1fr</span> <span class="t-num">1fr</span>;
-  <span class="t-key">gap</span>: <span class="t-num">20px</span>;
+  <span class="t-key">gap</span>: <span class="t-num">2.25rem</span>;
+  <span class="t-key">align-content</span>: start;
 }
-.carte {
-  <span class="t-key">background</span>: var(--carte);
-  <span class="t-key">border</span>: <span class="t-num">1px</span> solid var(--bord);
-  <span class="t-key">border-radius</span>: <span class="t-num">14px</span>;
-  <span class="t-key">padding</span>: <span class="t-num">20px</span>;
-  <span class="t-key">min-width</span>: <span class="t-num">0</span>;
+.entete {
+  <span class="t-key">display</span>: grid;
+  <span class="t-key">gap</span>: <span class="t-num">0.75rem</span>;
 }
-.large {
-  <span class="t-key">grid-column</span>: <span class="t-num">1</span> / -<span class="t-num">1</span>;
-}
-.titre-ligne {
-  <span class="t-key">display</span>: flex;
-  <span class="t-key">justify-content</span>: space-between;
-  <span class="t-key">align-items</span>: baseline;
-  <span class="t-key">gap</span>: <span class="t-num">12px</span>;
-  <span class="t-key">margin-bottom</span>: <span class="t-num">14px</span>;
-}
-.titre-ligne h2 {
-  <span class="t-key">margin</span>: <span class="t-num">0</span>;
-}
-.vide {
+.chapo {
+  <span class="t-key">max-width</span>: <span class="t-num">38rem</span>;
+  <span class="t-key">font-size</span>: <span class="t-num">1.0625rem</span>;
   <span class="t-key">color</span>: var(--discret);
-  <span class="t-key">text-align</span>: center;
-  <span class="t-key">padding</span>: <span class="t-num">18px</span> <span class="t-num">0</span>;
-  <span class="t-key">margin</span>: <span class="t-num">0</span>;
+}
+
+<span class="t-com">/* À partir de l'étape 29 : l'annuaire à gauche, l'inspecteur à droite.
+   Sur un grand écran, l'inspecteur reste visible pendant qu'on fait défiler la page. */</span>
+<span class="t-kw">@media</span> (min-width: <span class="t-num">1100px</span>) {
+  .deux-volets {
+    <span class="t-key">display</span>: grid;
+    <span class="t-key">grid-template-columns</span>: minmax(<span class="t-num">0</span>, <span class="t-num">1fr</span>) minmax(<span class="t-num">26rem</span>, <span class="t-num">38</span>%);
+  }
+  .deux-volets .inspecteur {
+    <span class="t-key">position</span>: sticky;
+    <span class="t-key">top</span>: <span class="t-num">0</span>;
+    <span class="t-key">height</span>: 100vh;
+    <span class="t-key">overflow-y</span>: auto;
+    <span class="t-key">border-top</span>: <span class="t-num">0</span>;
+    <span class="t-key">border-left</span>: <span class="t-num">1px</span> solid var(--trait);
+  }
 }
 
 <span class="t-com">/* ---------- Boutons et champs */</span>
 button {
   <span class="t-key">font</span>: inherit;
-  <span class="t-key">font-weight</span>: <span class="t-num">600</span>;
-  <span class="t-key">border</span>: <span class="t-num">1px</span> solid var(--accent);
-  <span class="t-key">background</span>: var(--accent);
-  <span class="t-key">color</span>: white;
-  <span class="t-key">padding</span>: <span class="t-num">8px</span> <span class="t-num">14px</span>;
+  <span class="t-key">font-size</span>: <span class="t-num">0.9375rem</span>;
+  <span class="t-key">font-weight</span>: <span class="t-num">700</span>;
+  <span class="t-key">padding</span>: <span class="t-num">0.55rem</span> <span class="t-num">1rem</span>;
+  <span class="t-key">border</span>: <span class="t-num">1px</span> solid var(--bleu);
   <span class="t-key">border-radius</span>: <span class="t-num">8px</span>;
+  <span class="t-key">background</span>: var(--bleu);
+  <span class="t-key">color</span>: white;
   <span class="t-key">cursor</span>: pointer;
+  <span class="t-key">transition</span>:
+    background-color <span class="t-num">120ms</span>,
+    border-color <span class="t-num">120ms</span>;
 }
 button:hover {
-  <span class="t-key">filter</span>: brightness(<span class="t-num">1.12</span>);
+  <span class="t-key">background</span>: var(--bleu-fonce);
+  <span class="t-key">border-color</span>: var(--bleu-fonce);
 }
 button:disabled {
-  <span class="t-key">opacity</span>: <span class="t-num">0.5</span>;
-  <span class="t-key">cursor</span>: wait;
+  <span class="t-key">opacity</span>: <span class="t-num">0.55</span>;
+  <span class="t-key">cursor</span>: progress;
 }
 button.secondaire {
-  <span class="t-key">background</span>: white;
-  <span class="t-key">color</span>: var(--accent);
+  <span class="t-key">background</span>: transparent;
+  <span class="t-key">color</span>: var(--encre);
+  <span class="t-key">border-color</span>: var(--trait);
+}
+button.secondaire:hover {
+  <span class="t-key">background</span>: var(--feuille);
+  <span class="t-key">border-color</span>: var(--bord-champ);
 }
 button.danger {
-  <span class="t-key">background</span>: white;
+  <span class="t-key">background</span>: transparent;
   <span class="t-key">color</span>: var(--rouge);
-  <span class="t-key">border-color</span>: var(--rouge);
+  <span class="t-key">border-color</span>: transparent;
 }
+button.danger:hover {
+  <span class="t-key">background</span>: <span class="t-num">#fbeaec</span>;
+}
+
+<span class="t-com">/* Le contour du focus : visible quand on navigue au clavier (touche Tab) */</span>
+:focus-visible {
+  <span class="t-key">outline</span>: <span class="t-num">3px</span> solid rgb(<span class="t-num">31</span> <span class="t-num">78</span> <span class="t-num">156</span> / <span class="t-num">0.45</span>);
+  <span class="t-key">outline-offset</span>: <span class="t-num">2px</span>;
+}
+
 input {
   <span class="t-key">font</span>: inherit;
   <span class="t-key">width</span>: <span class="t-num">100</span>%;
-  <span class="t-key">padding</span>: <span class="t-num">8px</span> <span class="t-num">10px</span>;
-  <span class="t-key">border</span>: <span class="t-num">1px</span> solid var(--bord);
+  <span class="t-key">padding</span>: <span class="t-num">0.6rem</span> <span class="t-num">0.75rem</span>;
+  <span class="t-key">border</span>: <span class="t-num">1px</span> solid var(--bord-champ);
   <span class="t-key">border-radius</span>: <span class="t-num">8px</span>;
-  <span class="t-key">background</span>: white;
-  <span class="t-key">color</span>: var(--texte);
+  <span class="t-key">background</span>: var(--feuille);
+  <span class="t-key">color</span>: var(--encre);
 }
 input:focus {
-  <span class="t-key">outline</span>: <span class="t-num">2px</span> solid var(--accent);
-  <span class="t-key">outline-offset</span>: <span class="t-num">1px</span>;
+  <span class="t-key">border-color</span>: var(--bleu);
+  <span class="t-key">outline</span>: <span class="t-num">3px</span> solid rgb(<span class="t-num">31</span> <span class="t-num">78</span> <span class="t-num">156</span> / <span class="t-num">0.25</span>);
+  <span class="t-key">outline-offset</span>: <span class="t-num">0</span>;
 }
 
-<span class="t-com">/* ---------- Formulaire et recherche */</span>
+<span class="t-com">/* ---------- La fiche : le formulaire d'ajout et de modification */</span>
+.fiche {
+  <span class="t-key">display</span>: grid;
+  <span class="t-key">gap</span>: <span class="t-num">1.25rem</span>;
+  <span class="t-key">padding</span>: <span class="t-num">1.5rem</span>;
+  <span class="t-key">background</span>: var(--feuille);
+  <span class="t-key">border</span>: <span class="t-num">1px</span> solid var(--trait);
+  <span class="t-key">border-top</span>: <span class="t-num">4px</span> solid var(--bleu);
+  <span class="t-key">border-radius</span>: <span class="t-num">6px</span> <span class="t-num">6px</span> <span class="t-num">14px</span> <span class="t-num">14px</span>;
+}
+.fiche.edition {
+  <span class="t-key">border-color</span>: var(--bleu);
+  <span class="t-key">box-shadow</span>: <span class="t-num">0</span> <span class="t-num">0</span> <span class="t-num">0</span> <span class="t-num">4px</span> rgb(<span class="t-num">31</span> <span class="t-num">78</span> <span class="t-num">156</span> / <span class="t-num">0.12</span>);
+}
 .formulaire {
   <span class="t-key">display</span>: grid;
-  <span class="t-key">gap</span>: <span class="t-num">10px</span>;
+  <span class="t-key">grid-template-columns</span>: <span class="t-num">1fr</span> <span class="t-num">1fr</span>;
+  <span class="t-key">gap</span>: <span class="t-num">1rem</span> <span class="t-num">1.25rem</span>;
 }
 .formulaire label {
   <span class="t-key">display</span>: grid;
-  <span class="t-key">gap</span>: <span class="t-num">4px</span>;
-  <span class="t-key">font-size</span>: <span class="t-num">0.85rem</span>;
-  <span class="t-key">font-weight</span>: <span class="t-num">600</span>;
-  <span class="t-key">color</span>: var(--discret);
+  <span class="t-key">gap</span>: <span class="t-num">0.35rem</span>;
+  <span class="t-key">font-size</span>: <span class="t-num">0.875rem</span>;
+  <span class="t-key">font-weight</span>: <span class="t-num">700</span>;
+}
+.formulaire input {
+  <span class="t-com">/* quand focus() fait défiler la page, on garde de la place pour le titre de la fiche */</span>
+  <span class="t-key">scroll-margin-top</span>: <span class="t-num">5rem</span>;
+}
+.formulaire .pleine-largeur,
+.boutons {
+  <span class="t-key">grid-column</span>: <span class="t-num">1</span> / -<span class="t-num">1</span>;
 }
 .boutons {
   <span class="t-key">display</span>: flex;
-  <span class="t-key">gap</span>: <span class="t-num">8px</span>;
-  <span class="t-key">margin-top</span>: <span class="t-num">6px</span>;
+  <span class="t-key">flex-wrap</span>: wrap;
+  <span class="t-key">gap</span>: <span class="t-num">0.5rem</span>;
+  <span class="t-key">margin-top</span>: <span class="t-num">0.25rem</span>;
 }
+
+<span class="t-com">/* ---------- La recherche */</span>
 .recherche {
-  <span class="t-key">display</span>: flex;
-  <span class="t-key">gap</span>: <span class="t-num">8px</span>;
-  <span class="t-key">margin-bottom</span>: <span class="t-num">12px</span>;
-}
-.trouvee {
   <span class="t-key">display</span>: grid;
-  <span class="t-key">gap</span>: <span class="t-num">6px</span>;
-  <span class="t-key">justify-items</span>: start;
-  <span class="t-key">padding</span>: <span class="t-num">12px</span>;
-  <span class="t-key">border-radius</span>: <span class="t-num">10px</span>;
-  <span class="t-key">background</span>: var(--accent-clair);
+  <span class="t-key">gap</span>: <span class="t-num">0.75rem</span>;
+}
+.recherche form {
+  <span class="t-key">display</span>: flex;
+  <span class="t-key">gap</span>: <span class="t-num">0.5rem</span>;
+  <span class="t-key">max-width</span>: <span class="t-num">26rem</span>;
+}
+.recherche input {
+  <span class="t-key">flex</span>: <span class="t-num">1</span>;
 }
 
 <span class="t-com">/* ---------- La liste des personnes */</span>
+.titre-ligne {
+  <span class="t-key">display</span>: flex;
+  <span class="t-key">justify-content</span>: space-between;
+  <span class="t-key">align-items</span>: center;
+  <span class="t-key">gap</span>: <span class="t-num">1rem</span>;
+}
+.registre {
+  <span class="t-key">display</span>: grid;
+  <span class="t-key">gap</span>: <span class="t-num">0.75rem</span>;
+}
+.nombre {
+  <span class="t-key">margin-left</span>: <span class="t-num">0.35rem</span>;
+  <span class="t-key">font-weight</span>: <span class="t-num">500</span>;
+  <span class="t-key">color</span>: var(--discret);
+}
 .liste {
   <span class="t-key">list-style</span>: none;
   <span class="t-key">margin</span>: <span class="t-num">0</span>;
   <span class="t-key">padding</span>: <span class="t-num">0</span>;
-  <span class="t-key">display</span>: grid;
-  <span class="t-key">gap</span>: <span class="t-num">10px</span>;
+  <span class="t-key">background</span>: var(--feuille);
+  <span class="t-key">border</span>: <span class="t-num">1px</span> solid var(--trait);
+  <span class="t-key">border-radius</span>: <span class="t-num">14px</span>;
 }
 .personne {
-  <span class="t-key">display</span>: flex;
+  <span class="t-key">display</span>: grid;
+  <span class="t-key">grid-template-columns</span>: <span class="t-num">2.25rem</span> minmax(<span class="t-num">0</span>, <span class="t-num">1fr</span>) auto auto;
   <span class="t-key">align-items</span>: center;
-  <span class="t-key">gap</span>: <span class="t-num">14px</span>;
-  <span class="t-key">padding</span>: <span class="t-num">12px</span> <span class="t-num">14px</span>;
-  <span class="t-key">border</span>: <span class="t-num">1px</span> solid var(--bord);
-  <span class="t-key">border-radius</span>: <span class="t-num">10px</span>;
+  <span class="t-key">gap</span>: <span class="t-num">0.25rem</span> <span class="t-num">1.25rem</span>;
+  <span class="t-key">padding</span>: <span class="t-num">0.9rem</span> <span class="t-num">1.25rem</span>;
+}
+.personne + .personne {
+  <span class="t-key">border-top</span>: <span class="t-num">1px</span> solid var(--trait);
 }
 .personne .id {
-  <span class="t-key">font-family</span>: var(--mono);
-  <span class="t-key">color</span>: var(--accent);
   <span class="t-key">font-weight</span>: <span class="t-num">700</span>;
-  <span class="t-key">min-width</span>: <span class="t-num">3ch</span>;
-}
-.personne .infos {
-  <span class="t-key">flex</span>: <span class="t-num">1</span>;
-  <span class="t-key">display</span>: grid;
-  <span class="t-key">gap</span>: <span class="t-num">2px</span>;
-}
-.personne .infos span {
   <span class="t-key">color</span>: var(--discret);
-  <span class="t-key">font-size</span>: <span class="t-num">0.9rem</span>;
+  <span class="t-key">font-variant-numeric</span>: tabular-nums;
 }
-.personne .actions {
+.identite,
+.contact {
+  <span class="t-key">display</span>: grid;
+  <span class="t-key">min-width</span>: <span class="t-num">0</span>;
+}
+.identite strong {
+  <span class="t-key">font-size</span>: <span class="t-num">1.0625rem</span>;
+}
+.identite span,
+.contact span:first-child {
+  <span class="t-key">color</span>: var(--discret);
+}
+.contact {
+  <span class="t-key">text-align</span>: right;
+  <span class="t-key">font-size</span>: <span class="t-num">0.9375rem</span>;
+  <span class="t-key">font-variant-numeric</span>: tabular-nums;
+}
+.actions {
   <span class="t-key">display</span>: flex;
-  <span class="t-key">gap</span>: <span class="t-num">6px</span>;
+  <span class="t-key">gap</span>: <span class="t-num">0.25rem</span>;
+}
+.vide {
+  <span class="t-key">padding</span>: <span class="t-num">2rem</span> <span class="t-num">1.25rem</span>;
+  <span class="t-key">text-align</span>: center;
+  <span class="t-key">color</span>: var(--discret);
+  <span class="t-key">border</span>: <span class="t-num">1px</span> dashed var(--bord-champ);
+  <span class="t-key">border-radius</span>: <span class="t-num">14px</span>;
 }
 
-<span class="t-com">/* ---------- Messages : erreur (rouge) et succès (vert) */</span>
+<span class="t-com">/* ---------- Les messages : erreur (rouge) et confirmation (vert) */</span>
 .alerte {
   <span class="t-key">display</span>: flex;
   <span class="t-key">justify-content</span>: space-between;
   <span class="t-key">align-items</span>: flex-start;
-  <span class="t-key">gap</span>: <span class="t-num">12px</span>;
-  <span class="t-key">padding</span>: <span class="t-num">14px</span> <span class="t-num">16px</span>;
-  <span class="t-key">border-radius</span>: <span class="t-num">12px</span>;
-  <span class="t-key">margin-bottom</span>: <span class="t-num">20px</span>;
-}
-.alerte ul {
-  <span class="t-key">margin</span>: <span class="t-num">8px</span> <span class="t-num">0</span> <span class="t-num">0</span>;
-  <span class="t-key">padding-left</span>: <span class="t-num">18px</span>;
-}
-.alerte code {
-  <span class="t-key">background</span>: white;
-  <span class="t-key">color</span>: inherit;
+  <span class="t-key">gap</span>: <span class="t-num">1rem</span>;
+  <span class="t-key">padding</span>: <span class="t-num">1rem</span> <span class="t-num">1.25rem</span>;
+  <span class="t-key">background</span>: var(--feuille);
+  <span class="t-key">border</span>: <span class="t-num">1px</span> solid;
+  <span class="t-key">border-left-width</span>: <span class="t-num">5px</span>;
+  <span class="t-key">border-radius</span>: <span class="t-num">10px</span>;
 }
 .alerte.erreur {
-  <span class="t-key">background</span>: var(--rouge-clair);
+  <span class="t-key">border-color</span>: <span class="t-num">#e7b3b9</span>;
+  <span class="t-key">border-left-color</span>: var(--rouge);
+}
+.alerte.erreur strong {
   <span class="t-key">color</span>: var(--rouge);
-  <span class="t-key">border</span>: <span class="t-num">1px</span> solid <span class="t-num">#fecaca</span>;
 }
 .alerte.succes {
-  <span class="t-key">background</span>: var(--vert-clair);
-  <span class="t-key">color</span>: var(--vert);
-  <span class="t-key">border</span>: <span class="t-num">1px</span> solid <span class="t-num">#a7f3d0</span>;
+  <span class="t-key">border-color</span>: <span class="t-num">#b5d6c1</span>;
+  <span class="t-key">border-left-color</span>: var(--vert);
+}
+.alerte ul {
+  <span class="t-key">margin</span>: <span class="t-num">0.5rem</span> <span class="t-num">0</span> <span class="t-num">0</span>;
+  <span class="t-key">padding-left</span>: <span class="t-num">1.1rem</span>;
+}
+.alerte code {
+  <span class="t-key">color</span>: var(--encre);
+  <span class="t-key">background</span>: var(--papier);
+}
+.statut {
+  <span class="t-key">margin-left</span>: <span class="t-num">0.5rem</span>;
+  <span class="t-key">padding</span>: <span class="t-num">0</span> <span class="t-num">0.35rem</span>;
+  <span class="t-key">font-size</span>: <span class="t-num">0.8125rem</span>;
+  <span class="t-key">font-weight</span>: <span class="t-num">700</span>;
+  <span class="t-key">color</span>: var(--rouge);
+  <span class="t-key">border</span>: <span class="t-num">1.5px</span> solid currentColor;
+  <span class="t-key">border-radius</span>: <span class="t-num">4px</span>;
+  <span class="t-key">white-space</span>: nowrap;
 }
 
-<span class="t-com">/* ---------- Inspecteur */</span>
-.badge {
-  <span class="t-key">display</span>: inline-block;
-  <span class="t-key">font-family</span>: var(--mono);
-  <span class="t-key">font-size</span>: <span class="t-num">0.8rem</span>;
-  <span class="t-key">font-weight</span>: <span class="t-num">700</span>;
-  <span class="t-key">padding</span>: <span class="t-num">2px</span> <span class="t-num">8px</span>;
-  <span class="t-key">border-radius</span>: <span class="t-num">999px</span>;
-}
-.badge.ok {
-  <span class="t-key">background</span>: var(--vert-clair);
-  <span class="t-key">color</span>: var(--vert);
-}
-.badge.ko {
-  <span class="t-key">background</span>: var(--rouge-clair);
-  <span class="t-key">color</span>: var(--rouge);
-}
-.echange {
-  <span class="t-key">border</span>: <span class="t-num">1px</span> solid var(--bord);
-  <span class="t-key">border-radius</span>: <span class="t-num">10px</span>;
-  <span class="t-key">margin-bottom</span>: <span class="t-num">10px</span>;
-}
-.echange summary {
-  <span class="t-key">display</span>: flex;
-  <span class="t-key">align-items</span>: center;
-  <span class="t-key">gap</span>: <span class="t-num">10px</span>;
-  <span class="t-key">padding</span>: <span class="t-num">10px</span> <span class="t-num">14px</span>;
-  <span class="t-key">cursor</span>: pointer;
-}
-.deux-colonnes {
+<span class="t-com">/* ---------- L'inspecteur : les enveloppes SOAP */</span>
+.inspecteur {
   <span class="t-key">display</span>: grid;
-  <span class="t-key">grid-template-columns</span>: <span class="t-num">1fr</span> <span class="t-num">1fr</span>;
-  <span class="t-key">gap</span>: <span class="t-num">12px</span>;
-  <span class="t-key">padding</span>: <span class="t-num">0</span> <span class="t-num">14px</span> <span class="t-num">14px</span>;
+  <span class="t-key">gap</span>: <span class="t-num">1.25rem</span>;
+  <span class="t-key">align-content</span>: start;
+  <span class="t-key">padding</span>: <span class="t-num">2.5rem</span> clamp(<span class="t-num">1.25rem</span>, 3vw, <span class="t-num">2rem</span>) <span class="t-num">3rem</span>;
+  <span class="t-key">background</span>: var(--plateau);
+  <span class="t-key">border-top</span>: <span class="t-num">1px</span> solid var(--trait);
 }
-.deux-colonnes &gt; div {
-  <span class="t-key">min-width</span>: <span class="t-num">0</span>; <span class="t-com">/* sinon un long &lt;pre&gt; élargirait la colonne */</span>
+.inspecteur .entete {
+  <span class="t-key">gap</span>: <span class="t-num">0.4rem</span>;
+}
+.inspecteur .vide {
+  <span class="t-key">border-color</span>: <span class="t-num">#aab3c4</span>;
+}
+.enveloppes {
+  <span class="t-key">list-style</span>: none;
+  <span class="t-key">margin</span>: <span class="t-num">0</span>;
+  <span class="t-key">padding</span>: <span class="t-num">0</span>;
+  <span class="t-key">display</span>: grid;
+  <span class="t-key">gap</span>: <span class="t-num">1rem</span>;
+}
+
+<span class="t-com">/* Le liseré rouge et bleu des lettres « par avion ». Deux fonds superposés :
+   un blanc qui s'arrête au bord intérieur (padding-box), et des rayures
+   qui remplissent aussi la bordure transparente (border-box). */</span>
+.enveloppe {
+  <span class="t-key">border</span>: <span class="t-num">7px</span> solid transparent;
+  <span class="t-key">border-radius</span>: <span class="t-num">10px</span>;
+  <span class="t-key">background</span>:
+    linear-gradient(var(--feuille), var(--feuille)) padding-box,
+    repeating-linear-gradient(
+        -45deg,
+        var(--rouge) <span class="t-num">0</span> <span class="t-num">12px</span>,
+        var(--feuille) <span class="t-num">12px</span> <span class="t-num">20px</span>,
+        var(--bleu) <span class="t-num">20px</span> <span class="t-num">32px</span>,
+        var(--feuille) <span class="t-num">32px</span> <span class="t-num">40px</span>
+      )
+      border-box;
+}
+.enveloppe summary {
+  <span class="t-key">display</span>: flex;
+  <span class="t-key">justify-content</span>: space-between;
+  <span class="t-key">align-items</span>: center;
+  <span class="t-key">gap</span>: <span class="t-num">1rem</span>;
+  <span class="t-key">padding</span>: <span class="t-num">0.9rem</span> <span class="t-num">1rem</span> <span class="t-num">0.9rem</span> <span class="t-num">1.1rem</span>;
+  <span class="t-key">cursor</span>: pointer;
+  <span class="t-key">list-style</span>: none; <span class="t-com">/* on cache le triangle par défaut... */</span>
+}
+.enveloppe summary::-webkit-details-marker {
+  <span class="t-key">display</span>: none;
+}
+.operation {
+  <span class="t-key">display</span>: grid;
+  <span class="t-key">gap</span>: <span class="t-num">0.1rem</span>;
+  <span class="t-key">min-width</span>: <span class="t-num">0</span>;
+}
+.operation strong {
+  <span class="t-key">display</span>: flex; <span class="t-com">/* la flèche reste à côté du nom, même s'il passe à la ligne */</span>
+  <span class="t-key">align-items</span>: baseline;
+  <span class="t-key">gap</span>: <span class="t-num">0.4rem</span>;
+  <span class="t-key">font-size</span>: <span class="t-num">1rem</span>;
+  <span class="t-key">overflow-wrap</span>: anywhere;
+}
+.operation strong::before {
+  <span class="t-key">content</span>: <span class="t-str">'▸'</span>; <span class="t-com">/* ... et on dessine le nôtre, qui tourne à l'ouverture */</span>
+  <span class="t-key">color</span>: var(--discret);
+  <span class="t-key">transition</span>: rotate <span class="t-num">150ms</span>;
+}
+.enveloppe[open] .operation strong::before {
+  <span class="t-key">rotate</span>: 90deg;
+}
+.operation span {
+  <span class="t-key">font-size</span>: <span class="t-num">0.875rem</span>;
+  <span class="t-key">color</span>: var(--discret);
+}
+
+<span class="t-com">/* Le tampon de la poste : le statut HTTP et la durée de l'échange */</span>
+.tampon {
+  <span class="t-key">flex</span>: none;
+  <span class="t-key">width</span>: <span class="t-num">4.5rem</span>;
+  <span class="t-key">aspect-ratio</span>: <span class="t-num">1</span>;
+  <span class="t-key">display</span>: grid;
+  <span class="t-key">place-content</span>: center;
+  <span class="t-key">text-align</span>: center;
+  <span class="t-key">line-height</span>: <span class="t-num">1.05</span>;
+  <span class="t-key">font-variant-numeric</span>: tabular-nums;
+  <span class="t-key">color</span>: var(--vert);
+  <span class="t-key">border</span>: <span class="t-num">2px</span> solid currentColor;
+  <span class="t-key">border-radius</span>: <span class="t-num">50</span>%;
+  <span class="t-key">box-shadow</span>:
+    inset <span class="t-num">0</span> <span class="t-num">0</span> <span class="t-num">0</span> <span class="t-num">3px</span> var(--feuille),
+    inset <span class="t-num">0</span> <span class="t-num">0</span> <span class="t-num">0</span> <span class="t-num">4.5px</span> currentColor;
+  <span class="t-key">rotate</span>: -12deg;
+}
+.tampon strong {
+  <span class="t-key">font-size</span>: <span class="t-num">1.25rem</span>;
+  <span class="t-key">font-weight</span>: <span class="t-num">800</span>;
+}
+.tampon small {
+  <span class="t-key">font-size</span>: <span class="t-num">0.7rem</span>;
+  <span class="t-key">font-weight</span>: <span class="t-num">700</span>;
+}
+.refusee .tampon {
+  <span class="t-key">color</span>: var(--rouge);
+  <span class="t-key">rotate</span>: 9deg;
+}
+
+.lettres {
+  <span class="t-key">display</span>: grid;
+  <span class="t-key">gap</span>: <span class="t-num">0.5rem</span>;
+  <span class="t-key">padding</span>: <span class="t-num">0</span> <span class="t-num">1.1rem</span> <span class="t-num">1.1rem</span>;
+}
+.lettres pre + h3 {
+  <span class="t-key">margin-top</span>: <span class="t-num">0.6rem</span>;
 }
 pre {
   <span class="t-key">margin</span>: <span class="t-num">0</span>;
-  <span class="t-key">padding</span>: <span class="t-num">12px</span>;
-  <span class="t-key">background</span>: <span class="t-num">#1e1b2e</span>;
-  <span class="t-key">color</span>: <span class="t-num">#e9e5ff</span>;
-  <span class="t-key">border-radius</span>: <span class="t-num">8px</span>;
+  <span class="t-key">padding</span>: <span class="t-num">0.85rem</span> <span class="t-num">1rem</span>;
+  <span class="t-key">max-height</span>: <span class="t-num">20rem</span>;
+  <span class="t-key">overflow-y</span>: auto;
+  <span class="t-key">white-space</span>: pre-wrap; <span class="t-com">/* les longues lignes passent à la ligne au lieu de déborder */</span>
+  <span class="t-key">overflow-wrap</span>: anywhere;
   <span class="t-key">font-family</span>: var(--mono);
-  <span class="t-key">font-size</span>: <span class="t-num">0.8rem</span>;
-  <span class="t-key">line-height</span>: <span class="t-num">1.5</span>;
-  <span class="t-key">overflow-x</span>: auto;
+  <span class="t-key">font-size</span>: <span class="t-num">0.8125rem</span>;
+  <span class="t-key">line-height</span>: <span class="t-num">1.55</span>;
+  <span class="t-key">color</span>: var(--encre);
+  <span class="t-key">background</span>: var(--papier);
+  <span class="t-key">border-radius</span>: <span class="t-num">6px</span>;
 }
 
-<span class="t-com">/* ---------- Petits écrans : une seule colonne */</span>
-<span class="t-kw">@media</span> (max-width: <span class="t-num">760px</span>) {
-  .grille,
-  .deux-colonnes {
+<span class="t-com">/* Une seule animation : la nouvelle enveloppe arrive, puis le tampon s'abat.
+   Elle ne joue que si le système n'a pas demandé de réduire les animations. */</span>
+<span class="t-kw">@media</span> (prefers-reduced-motion: no-preference) {
+  .enveloppes &gt; li {
+    <span class="t-key">animation</span>: arrivee <span class="t-num">380ms</span> cubic-bezier(<span class="t-num">0.2</span>, <span class="t-num">0.8</span>, <span class="t-num">0.2</span>, <span class="t-num">1</span>);
+  }
+  .enveloppes &gt; li .tampon {
+    <span class="t-key">animation</span>: coup-de-tampon <span class="t-num">360ms</span> <span class="t-num">200ms</span> cubic-bezier(<span class="t-num">0.3</span>, <span class="t-num">1.5</span>, <span class="t-num">0.5</span>, <span class="t-num">1</span>) backwards;
+  }
+}
+<span class="t-kw">@keyframes</span> arrivee {
+  from {
+    <span class="t-key">opacity</span>: <span class="t-num">0</span>;
+    <span class="t-key">translate</span>: <span class="t-num">0</span> -<span class="t-num">1.25rem</span>;
+  }
+}
+<span class="t-kw">@keyframes</span> coup-de-tampon {
+  from {
+    <span class="t-key">opacity</span>: <span class="t-num">0</span>;
+    <span class="t-key">scale</span>: <span class="t-num">1.7</span>;
+  }
+}
+
+<span class="t-com">/* ---------- Petits écrans : une seule colonne partout */</span>
+<span class="t-kw">@media</span> (max-width: <span class="t-num">720px</span>) {
+  .formulaire {
     <span class="t-key">grid-template-columns</span>: <span class="t-num">1fr</span>;
   }
-  .entete {
+  .personne {
+    <span class="t-key">grid-template-columns</span>: <span class="t-num">2rem</span> minmax(<span class="t-num">0</span>, <span class="t-num">1fr</span>);
+  }
+  .contact,
+  .actions {
+    <span class="t-key">grid-column</span>: <span class="t-num">2</span>;
+    <span class="t-key">text-align</span>: left;
+  }
+  .alerte {
     <span class="t-key">flex-direction</span>: column;
-    <span class="t-key">align-items</span>: flex-start;
   }
 }</code></pre></figure>
   <ul>
-    <li><code>:root { --accent: #6d28d9; … }</code> : des <strong>variables CSS</strong>. Les couleurs sont définies une fois, puis utilisées partout avec <code>var(--accent)</code>. Changez <code>--accent</code> et toute l'application change de couleur.</li>
-    <li>Les classes (<code>.carte</code>, <code>.grille</code>, <code>.alerte</code>, <code>.badge</code>, <code>.personne</code>…) seront utilisées par les composants des étapes 27 à 29. Comme <code>app.css</code> est importé dans <code>main.ts</code>, elles sont disponibles dans tous les composants.</li>
-    <li><code>@media (max-width: 760px)</code> : sur un petit écran, les cartes passent sur une seule colonne.</li>
+    <li><code>:root { --encre: #17213a; --bleu: #1f4e9c; … }</code> : des <strong>variables CSS</strong>. Les couleurs sont définies une fois, puis utilisées partout avec <code>var(--bleu)</code>. Changez <code>--bleu</code> et tous les boutons changent de couleur. Les noms viennent du thème : l'<em>encre</em> sur le <em>papier</em>, le <em>rouge</em> et le <em>bleu</em> des lettres par avion, le <em>vert</em> du tampon.</li>
+    <li><code>--police</code> et <code>--mono</code> : le nom exact déclaré par Fontsource, puis des polices de secours (<code>system-ui</code>, <code>Consolas</code>…) si le fichier ne se charge pas.</li>
+    <li>Les classes, rangées par étape : <code>.annuaire</code>, <code>.entete</code>, <code>.chapo</code> (étape 24) ; <code>.registre</code>, <code>.liste</code>, <code>.personne</code>, <code>.alerte</code>, <code>.vide</code> (27) ; <code>.fiche</code>, <code>.formulaire</code>, <code>.recherche</code> (28) ; <code>.deux-volets</code>, <code>.inspecteur</code>, <code>.enveloppe</code>, <code>.tampon</code> (29). Comme <code>app.css</code> est importé dans <code>main.ts</code>, elles sont disponibles dans tous les composants.</li>
+    <li><strong>Le liseré « par avion »</strong> (<code>.enveloppe</code>) : une bordure transparente de 7 px et deux fonds superposés. Le blanc s'arrête au bord intérieur (<code>padding-box</code>) ; les rayures rouges et bleues (<code>repeating-linear-gradient</code> à -45°) remplissent aussi la bordure (<code>border-box</code>). Résultat : les rayures ne se voient que dans la bordure.</li>
+    <li><strong>Le tampon</strong> (<code>.tampon</code>) : un cercle (<code>border-radius: 50%</code>) avec deux anneaux (<code>border</code> et une <code>box-shadow</code> intérieure), penché avec <code>rotate</code>. Vert pour une réponse 200 ; rouge et penché de l'autre côté (<code>.refusee</code>) sinon.</li>
+    <li><code>.deux-volets</code> et <code>@media (min-width: 1100px)</code> : sur un grand écran, la page a deux colonnes. <code>position: sticky</code>, <code>height: 100vh</code> et <code>overflow-y: auto</code> gardent l'inspecteur à l'écran : il défile seul, pendant que l'annuaire défile à gauche.</li>
+    <li><code>:focus-visible</code> : un contour bleu autour de l'élément actif quand on navigue au clavier (touche <kbd>Tab</kbd>). Ne le supprimez jamais : sans lui, on ne sait plus où l'on est.</li>
+    <li><code>@media (prefers-reduced-motion: no-preference)</code> : la seule animation (une enveloppe qui arrive, puis le tampon qui s'abat) ne joue que si le système n'a pas demandé moins d'animations (Windows : Paramètres → Accessibilité → Effets visuels).</li>
+    <li><code>@media (max-width: 720px)</code> : sur un téléphone, le formulaire et les lignes de la liste passent sur une seule colonne.</li>
   </ul>
 
   <h3>6. Faire le ménage, puis un premier <code>App.svelte</code></h3>
@@ -2995,27 +3203,26 @@ pre {
 <span class="t-kw">Remove-Item</span> -Recurse src\assets</code></pre></figure>
   <p>Puis remplacez tout le contenu de <code>App.svelte</code> :</p>
 <figure class="code"><figcaption class="code-head"><span class="code-file">src/App.svelte (version de l'étape 24)</span><span class="code-lang">Svelte</span><button class="copy" type="button" aria-label="Copier ce code"><svg class="ico" aria-hidden="true"><use href="#i-copy"/></svg><span>Copier</span></button></figcaption><pre><code class="lang-svelte"><span class="t-kw">&lt;script lang="ts"&gt;</span>
-  <span class="t-com">// Pour l'instant, un simple titre : on vérifie que le projet et le style marchent.</span>
+  <span class="t-com">// Pour l'instant, un simple titre : on vérifie que le projet, le style et les polices marchent.</span>
   <span class="t-kw">const</span> titre = <span class="t-str">'Annuaire SOAP'</span>
 <span class="t-kw">&lt;/script&gt;</span>
 
-<span class="t-kw">&lt;header</span> class=<span class="t-str">"entete"</span><span class="t-kw">&gt;</span>
-  <span class="t-kw">&lt;div</span><span class="t-kw">&gt;</span>
-    <span class="t-kw">&lt;p</span> class=<span class="t-str">"surtitre"</span><span class="t-kw">&gt;</span>TP 4 · SOAP · Spring-WS<span class="t-kw">&lt;/p</span><span class="t-kw">&gt;</span>
+<span class="t-kw">&lt;main</span> class=<span class="t-str">"annuaire"</span><span class="t-kw">&gt;</span>
+  <span class="t-kw">&lt;header</span> class=<span class="t-str">"entete"</span><span class="t-kw">&gt;</span>
     <span class="t-kw">&lt;h1</span><span class="t-kw">&gt;</span>{titre}<span class="t-kw">&lt;/h1</span><span class="t-kw">&gt;</span>
-    <span class="t-kw">&lt;p</span> class=<span class="t-str">"discret"</span><span class="t-kw">&gt;</span>Le projet Svelte tourne. Prochaine étape : parler SOAP.<span class="t-kw">&lt;/p</span><span class="t-kw">&gt;</span>
-  <span class="t-kw">&lt;/div</span><span class="t-kw">&gt;</span>
-<span class="t-kw">&lt;/header</span><span class="t-kw">&gt;</span></code></pre></figure>
+    <span class="t-kw">&lt;p</span> class=<span class="t-str">"chapo"</span><span class="t-kw">&gt;</span>Le projet Svelte tourne. Prochaine étape : parler SOAP.<span class="t-kw">&lt;/p</span><span class="t-kw">&gt;</span>
+  <span class="t-kw">&lt;/header</span><span class="t-kw">&gt;</span>
+<span class="t-kw">&lt;/main</span><span class="t-kw">&gt;</span></code></pre></figure>
   <ul>
     <li><code>&lt;script lang="ts"&gt;</code> : le <code>lang="ts"</code> permet d'écrire du TypeScript dans le composant. Le modèle généré l'avait oublié.</li>
     <li><code>{titre}</code> : les accolades affichent la valeur d'une variable du script dans le HTML.</li>
-    <li><code>class="entete"</code>, <code>class="surtitre"</code> : des classes définies dans <code>app.css</code>.</li>
+    <li><code>&lt;main class="annuaire"&gt;</code> : la zone principale de la page. <code>annuaire</code>, <code>entete</code> et <code>chapo</code> (le texte d'introduction) sont des classes définies dans <code>app.css</code>.</li>
   </ul>
 
   <h3>7. Lancer et vérifier, sans écrire de client</h3>
 <figure class="code"><figcaption class="code-head"><span class="code-file">Terminal, dans 04-soap/frontend (le backend tourne dans IntelliJ)</span><span class="code-lang">PowerShell</span><button class="copy" type="button" aria-label="Copier ce code"><svg class="ico" aria-hidden="true"><use href="#i-copy"/></svg><span>Copier</span></button></figcaption><pre><code class="lang-powershell"><span class="t-kw">npm</span> run dev</code></pre></figure>
   <ol class="steps-list">
-    <li>Ouvrez <code>http://localhost:5175</code> : le titre « Annuaire SOAP » s'affiche, avec le style violet.</li>
+    <li>Ouvrez <code>http://localhost:5175</code> : le titre « Annuaire SOAP » s'affiche en grand, sur un fond gris-bleu. <kbd>F12</kbd> → <strong>Réseau</strong>, filtre <strong>Police</strong> (<em>Font</em>) : les deux fichiers <code>.woff2</code> viennent de <code>localhost:5175</code>.</li>
     <li>Ouvrez <code>http://localhost:5175/ws/personnes.wsdl</code> : le WSDL s'affiche, alors que vous êtes sur le port de Vite. Le proxy marche.</li>
     <li>Sur <code>localhost:5175</code>, ouvrez la console (<kbd>F12</kbd> → <strong>Console</strong>) et collez ce code. La première fois, Chrome refuse le collage : tapez la phrase qu'il demande (<code>allow pasting</code>), puis recollez.</li>
   </ol>
@@ -3473,23 +3680,29 @@ ListePersonnes.svelte  (affiche ; n'appelle jamais le service)</code></pre></fig
   }
   <span class="t-kw">let</span> { personnes, onModifier, onSupprimer }: <span class="t-ty">Props</span> = $props()
 
-  <span class="t-com">// "2000-05-15" (format xs:date) devient "15/05/2000", pour l'affichage seulement</span>
+  <span class="t-com">// "2000-05-15" (format xs:date) devient "15 mai 2000", pour l'affichage seulement.</span>
+  <span class="t-com">// Intl.DateTimeFormat est fourni par le navigateur : rien à installer.</span>
+  <span class="t-kw">const</span> formatDate = <span class="t-kw">new</span> <span class="t-ty">Intl</span>.<span class="t-ty">DateTimeFormat</span>(<span class="t-str">'fr-FR'</span>, { dateStyle: <span class="t-str">'long'</span> })
   <span class="t-kw">function</span> dateFr(iso: <span class="t-kw">string</span>): <span class="t-kw">string</span> {
-    <span class="t-kw">const</span> [annee, mois, jour] = iso.split(<span class="t-str">'-'</span>)
-    <span class="t-kw">return</span> <span class="t-str">`${jour}/${mois}/${annee}`</span>
+    <span class="t-com">// "T00:00" : minuit à l'heure locale, sinon le jour pourrait glisser d'un fuseau à l'autre</span>
+    <span class="t-kw">return</span> formatDate.format(<span class="t-kw">new</span> <span class="t-ty">Date</span>(<span class="t-str">`${iso}T00:00`</span>))
   }
 <span class="t-kw">&lt;/script&gt;</span>
 
 <span class="t-ann">{#if personnes.length === 0}</span>
-  <span class="t-kw">&lt;p</span> class=<span class="t-str">"vide"</span><span class="t-kw">&gt;</span>Aucune personne pour l'instant. Ajoutez-en une avec le formulaire.<span class="t-kw">&lt;/p</span><span class="t-kw">&gt;</span>
+  <span class="t-kw">&lt;p</span> class=<span class="t-str">"vide"</span><span class="t-kw">&gt;</span>Aucune personne pour l'instant. Remplissez le formulaire pour ajouter la première.<span class="t-kw">&lt;/p</span><span class="t-kw">&gt;</span>
 <span class="t-ann">{:else}</span>
   <span class="t-kw">&lt;ul</span> class=<span class="t-str">"liste"</span><span class="t-kw">&gt;</span>
     <span class="t-ann">{#each personnes as p (p.id)}</span>
       <span class="t-kw">&lt;li</span> class=<span class="t-str">"personne"</span><span class="t-kw">&gt;</span>
-        <span class="t-kw">&lt;span</span> class=<span class="t-str">"id"</span><span class="t-kw">&gt;</span>#{p.id}<span class="t-kw">&lt;/span</span><span class="t-kw">&gt;</span>
-        <span class="t-kw">&lt;div</span> class=<span class="t-str">"infos"</span><span class="t-kw">&gt;</span>
+        <span class="t-kw">&lt;span</span> class=<span class="t-str">"id"</span><span class="t-kw">&gt;</span>{p.id}<span class="t-kw">&lt;/span</span><span class="t-kw">&gt;</span>
+        <span class="t-kw">&lt;div</span> class=<span class="t-str">"identite"</span><span class="t-kw">&gt;</span>
           <span class="t-kw">&lt;strong</span><span class="t-kw">&gt;</span>{p.prenom} {p.nom}<span class="t-kw">&lt;/strong</span><span class="t-kw">&gt;</span>
-          <span class="t-kw">&lt;span</span><span class="t-kw">&gt;</span>né(e) le {dateFr(p.dateNaissance)} · {p.adresse} · {p.telephone}<span class="t-kw">&lt;/span</span><span class="t-kw">&gt;</span>
+          <span class="t-kw">&lt;span</span><span class="t-kw">&gt;</span>{p.adresse}<span class="t-kw">&lt;/span</span><span class="t-kw">&gt;</span>
+        <span class="t-kw">&lt;/div</span><span class="t-kw">&gt;</span>
+        <span class="t-kw">&lt;div</span> class=<span class="t-str">"contact"</span><span class="t-kw">&gt;</span>
+          <span class="t-kw">&lt;span</span><span class="t-kw">&gt;</span>Né(e) le {dateFr(p.dateNaissance)}<span class="t-kw">&lt;/span</span><span class="t-kw">&gt;</span>
+          <span class="t-kw">&lt;span</span><span class="t-kw">&gt;</span>{p.telephone}<span class="t-kw">&lt;/span</span><span class="t-kw">&gt;</span>
         <span class="t-kw">&lt;/div</span><span class="t-kw">&gt;</span>
         <span class="t-kw">&lt;div</span> class=<span class="t-str">"actions"</span><span class="t-kw">&gt;</span>
           <span class="t-kw">&lt;button</span> class=<span class="t-str">"secondaire"</span> onclick={() =&gt; onModifier(p)}<span class="t-kw">&gt;</span>Modifier<span class="t-kw">&lt;/button</span><span class="t-kw">&gt;</span>
@@ -3502,8 +3715,9 @@ ListePersonnes.svelte  (affiche ; n'appelle jamais le service)</code></pre></fig
   <ul>
     <li><code>interface Props</code>, puis <code>let { … }: Props = $props()</code> : les paramètres du composant, et leur type. <code>App</code> devra fournir les trois, sinon TypeScript le signale.</li>
     <li><code>onModifier</code> et <code>onSupprimer</code> sont des <strong>fonctions</strong> reçues d'<code>App</code>. Le composant ne sait pas ce qu'elles font : il les appelle quand on clique.</li>
-    <li><code>dateFr()</code> ne sert qu'à l'affichage : les données restent au format <code>AAAA-MM-JJ</code>. <code>const [annee, mois, jour] = iso.split('-')</code> range les trois morceaux dans trois variables (c'est la <em>décomposition</em> d'un tableau).</li>
+    <li><code>dateFr()</code> ne sert qu'à l'affichage : les données restent au format <code>AAAA-MM-JJ</code>. <code>Intl.DateTimeFormat('fr-FR', { dateStyle: 'long' })</code> est fourni par le navigateur et écrit « 15 mai 2000 ». On le crée une seule fois, hors de la fonction. <code>T00:00</code> fixe minuit à l'heure locale : sans lui, <code>new Date('2000-05-15')</code> serait minuit à Londres, et la date pourrait reculer d'un jour sur un ordinateur réglé sur un autre fuseau.</li>
     <li><code>{#if personnes.length === 0}…{:else}…{/if}</code> : un message quand la liste est vide, plutôt qu'une zone blanche.</li>
+    <li>Chaque ligne a quatre parties, que <code>app.css</code> place en colonnes avec une grille : l'id, l'<code>identite</code> (nom en gras, adresse dessous), le <code>contact</code> (date de naissance, téléphone) et les <code>actions</code>. Sur un téléphone, elles passent les unes sous les autres.</li>
     <li><code>{#each personnes as p (p.id)}</code> : répète le <code>&lt;li&gt;</code> pour chaque personne. <code>(p.id)</code> est la <strong>clé</strong> : quand la liste change, Svelte sait quelle ligne correspond à quelle personne, au lieu de tout redessiner.</li>
     <li><code>onclick={() =&gt; onModifier(p)}</code> : une fonction fléchée. Écrire <code>onclick={onModifier(p)}</code> appellerait la fonction <strong>tout de suite</strong>, à l'affichage, et non au clic.</li>
   </ul>
@@ -3545,36 +3759,34 @@ ListePersonnes.svelte  (affiche ; n'appelle jamais le service)</code></pre></fig
   onMount(charger)
 <span class="t-kw">&lt;/script&gt;</span>
 
-<span class="t-kw">&lt;header</span> class=<span class="t-str">"entete"</span><span class="t-kw">&gt;</span>
-  <span class="t-kw">&lt;div</span><span class="t-kw">&gt;</span>
-    <span class="t-kw">&lt;p</span> class=<span class="t-str">"surtitre"</span><span class="t-kw">&gt;</span>TP 4 · SOAP · Spring-WS<span class="t-kw">&lt;/p</span><span class="t-kw">&gt;</span>
+<span class="t-kw">&lt;main</span> class=<span class="t-str">"annuaire"</span><span class="t-kw">&gt;</span>
+  <span class="t-kw">&lt;header</span> class=<span class="t-str">"entete"</span><span class="t-kw">&gt;</span>
     <span class="t-kw">&lt;h1</span><span class="t-kw">&gt;</span>Annuaire SOAP<span class="t-kw">&lt;/h1</span><span class="t-kw">&gt;</span>
-    <span class="t-kw">&lt;p</span> class=<span class="t-str">"discret"</span><span class="t-kw">&gt;</span>Chaque action envoie une enveloppe SOAP à <span class="t-kw">&lt;code</span><span class="t-kw">&gt;</span>/ws<span class="t-kw">&lt;/code</span><span class="t-kw">&gt;</span>, relayée par Vite vers le port 8083.<span class="t-kw">&lt;/p</span><span class="t-kw">&gt;</span>
-  <span class="t-kw">&lt;/div</span><span class="t-kw">&gt;</span>
-  <span class="t-kw">&lt;span</span> class=<span class="t-str">"compteur"</span><span class="t-kw">&gt;</span>{nombre} {nombre &gt; <span class="t-num">1</span> ? <span class="t-str">'personnes'</span> : <span class="t-str">'personne'</span>}<span class="t-kw">&lt;/span</span><span class="t-kw">&gt;</span>
-<span class="t-kw">&lt;/header</span><span class="t-kw">&gt;</span>
+    <span class="t-kw">&lt;p</span> class=<span class="t-str">"chapo"</span><span class="t-kw">&gt;</span>
+      Chaque action envoie une enveloppe SOAP à <span class="t-kw">&lt;code</span><span class="t-kw">&gt;</span>/ws<span class="t-kw">&lt;/code</span><span class="t-kw">&gt;</span> ; Vite la relaie vers Spring-WS, sur le port 8083.
+    <span class="t-kw">&lt;/p</span><span class="t-kw">&gt;</span>
+  <span class="t-kw">&lt;/header</span><span class="t-kw">&gt;</span>
 
-<span class="t-ann">{#if erreur}</span>
-  <span class="t-kw">&lt;div</span> class=<span class="t-str">"alerte erreur"</span> role=<span class="t-str">"alert"</span><span class="t-kw">&gt;</span>
-    <span class="t-kw">&lt;div</span><span class="t-kw">&gt;</span>
-      <span class="t-kw">&lt;strong</span><span class="t-kw">&gt;</span>{erreur.message}<span class="t-kw">&lt;/strong</span><span class="t-kw">&gt;</span>
-      <span class="t-ann">{#if erreur.statut}</span><span class="t-kw">&lt;span</span> class=<span class="t-str">"badge ko"</span><span class="t-kw">&gt;</span>HTTP {erreur.statut}<span class="t-kw">&lt;/span</span><span class="t-kw">&gt;</span><span class="t-ann">{/if}</span>
-      <span class="t-ann">{#if erreur.details.length &gt; 0}</span>
-        <span class="t-kw">&lt;ul</span><span class="t-kw">&gt;</span>
-          <span class="t-ann">{#each erreur.details as detail}</span>
-            <span class="t-kw">&lt;li</span><span class="t-kw">&gt;</span><span class="t-kw">&lt;code</span><span class="t-kw">&gt;</span>{detail}<span class="t-kw">&lt;/code</span><span class="t-kw">&gt;</span><span class="t-kw">&lt;/li</span><span class="t-kw">&gt;</span>
-          <span class="t-ann">{/each}</span>
-        <span class="t-kw">&lt;/ul</span><span class="t-kw">&gt;</span>
-      <span class="t-ann">{/if}</span>
+  <span class="t-ann">{#if erreur}</span>
+    <span class="t-kw">&lt;div</span> class=<span class="t-str">"alerte erreur"</span> role=<span class="t-str">"alert"</span><span class="t-kw">&gt;</span>
+      <span class="t-kw">&lt;div</span><span class="t-kw">&gt;</span>
+        <span class="t-kw">&lt;strong</span><span class="t-kw">&gt;</span>{erreur.message}<span class="t-kw">&lt;/strong</span><span class="t-kw">&gt;</span>
+        <span class="t-ann">{#if erreur.statut}</span><span class="t-kw">&lt;span</span> class=<span class="t-str">"statut"</span><span class="t-kw">&gt;</span>HTTP {erreur.statut}<span class="t-kw">&lt;/span</span><span class="t-kw">&gt;</span><span class="t-ann">{/if}</span>
+        <span class="t-ann">{#if erreur.details.length &gt; 0}</span>
+          <span class="t-kw">&lt;ul</span><span class="t-kw">&gt;</span>
+            <span class="t-ann">{#each erreur.details as detail}</span>
+              <span class="t-kw">&lt;li</span><span class="t-kw">&gt;</span><span class="t-kw">&lt;code</span><span class="t-kw">&gt;</span>{detail}<span class="t-kw">&lt;/code</span><span class="t-kw">&gt;</span><span class="t-kw">&lt;/li</span><span class="t-kw">&gt;</span>
+            <span class="t-ann">{/each}</span>
+          <span class="t-kw">&lt;/ul</span><span class="t-kw">&gt;</span>
+        <span class="t-ann">{/if}</span>
+      <span class="t-kw">&lt;/div</span><span class="t-kw">&gt;</span>
+      <span class="t-kw">&lt;button</span> class=<span class="t-str">"secondaire"</span> onclick={() =&gt; (erreur = <span class="t-kw">null</span>)}<span class="t-kw">&gt;</span>Fermer<span class="t-kw">&lt;/button</span><span class="t-kw">&gt;</span>
     <span class="t-kw">&lt;/div</span><span class="t-kw">&gt;</span>
-    <span class="t-kw">&lt;button</span> class=<span class="t-str">"secondaire"</span> onclick={() =&gt; (erreur = <span class="t-kw">null</span>)}<span class="t-kw">&gt;</span>Fermer<span class="t-kw">&lt;/button</span><span class="t-kw">&gt;</span>
-  <span class="t-kw">&lt;/div</span><span class="t-kw">&gt;</span>
-<span class="t-ann">{/if}</span>
+  <span class="t-ann">{/if}</span>
 
-<span class="t-kw">&lt;main</span> class=<span class="t-str">"grille"</span><span class="t-kw">&gt;</span>
-  <span class="t-kw">&lt;section</span> class=<span class="t-str">"carte large"</span><span class="t-kw">&gt;</span>
+  <span class="t-kw">&lt;section</span> class=<span class="t-str">"registre"</span><span class="t-kw">&gt;</span>
     <span class="t-kw">&lt;div</span> class=<span class="t-str">"titre-ligne"</span><span class="t-kw">&gt;</span>
-      <span class="t-kw">&lt;h2</span><span class="t-kw">&gt;</span>Personnes<span class="t-kw">&lt;/h2</span><span class="t-kw">&gt;</span>
+      <span class="t-kw">&lt;h2</span><span class="t-kw">&gt;</span>Personnes <span class="t-kw">&lt;span</span> class=<span class="t-str">"nombre"</span><span class="t-kw">&gt;</span>{nombre}<span class="t-kw">&lt;/span</span><span class="t-kw">&gt;</span><span class="t-kw">&lt;/h2</span><span class="t-kw">&gt;</span>
       <span class="t-kw">&lt;button</span> class=<span class="t-str">"secondaire"</span> onclick={charger}<span class="t-kw">&gt;</span>Actualiser<span class="t-kw">&lt;/button</span><span class="t-kw">&gt;</span>
     <span class="t-kw">&lt;/div</span><span class="t-kw">&gt;</span>
     <span class="t-ann">{#if chargement}</span>
@@ -3591,10 +3803,10 @@ ListePersonnes.svelte  (affiche ; n'appelle jamais le service)</code></pre></fig
   <ul>
     <li><code>$state(…)</code> : trois variables réactives. Quand <code>charger()</code> leur donne une nouvelle valeur, Svelte met à jour l'affichage, sans autre code.</li>
     <li><code>$state&lt;Personne[]&gt;([])</code> : le type entre chevrons dit ce que contiendra la variable (un tableau de <code>Personne</code>) ; <code>[]</code> est la valeur de départ.</li>
-    <li><code>$derived(personnes.length)</code> : le nombre affiché dans le badge. Il se recalcule tout seul quand <code>personnes</code> change.</li>
+    <li><code>$derived(personnes.length)</code> : le nombre affiché à côté du titre « Personnes » (<code>&lt;span class="nombre"&gt;</code>). Il se recalcule tout seul quand <code>personnes</code> change.</li>
     <li><code>charger()</code> : <code>try</code> appelle le service ; <code>catch</code> garde l'erreur pour l'afficher (une <code>ErreurSoap</code> telle quelle, toute autre erreur emballée dans une <code>ErreurSoap</code>) ; <code>finally</code> s'exécute dans tous les cas et arrête le « Chargement… ».</li>
     <li><code>onMount(charger)</code> : <code>charger</code> est appelée une fois, quand le composant apparaît dans la page. Le bouton <strong>Actualiser</strong> la rappelle.</li>
-    <li>Le bandeau d'erreur affiche le message, le statut HTTP s'il existe, et la liste des détails (<code>{#each erreur.details as detail}</code>). <code>onclick={() =&gt; (erreur = null)}</code> le ferme.</li>
+    <li>Le bandeau d'erreur affiche le message, le statut HTTP s'il existe (<code>&lt;span class="statut"&gt;</code>), et la liste des détails (<code>{#each erreur.details as detail}</code>). <code>onclick={() =&gt; (erreur = null)}</code> le ferme.</li>
     <li><code>&lt;ListePersonnes {personnes} … /&gt;</code> : <code>{personnes}</code> est un raccourci pour <code>personnes={personnes}</code>. Pour l'instant, les deux actions écrivent seulement dans la console : elles seront branchées à l'étape 28.</li>
   </ul>
   <p>Une page qui charge des données a <strong>quatre états</strong>, et chacun affiche quelque chose : jamais une page blanche.</p>
@@ -3610,7 +3822,7 @@ ListePersonnes.svelte  (affiche ; n'appelle jamais le service)</code></pre></fig
 
   <h3>Vérifier</h3>
   <ol class="steps-list">
-    <li>La page affiche « Aucune personne pour l'instant » et le badge « 0 personne ».</li>
+    <li>La page affiche « Personnes 0 » et, dans un cadre en pointillés, « Aucune personne pour l'instant ».</li>
     <li>Ajoutez deux personnes depuis Postman, puis cliquez sur <strong>Actualiser</strong> : elles apparaissent.</li>
     <li>Cliquez sur <strong>Modifier</strong> : la console affiche <code>modifier {id: 1, …}</code>.</li>
     <li>Arrêtez le backend et cliquez sur <strong>Actualiser</strong> : le bandeau « Backend injoignable : Spring tourne-t-il sur le port 8083 ? » s'affiche, avec <code>HTTP 502</code>. Relancez le backend.</li>
@@ -3658,6 +3870,8 @@ ListePersonnes.svelte  (affiche ; n'appelle jamais le service)</code></pre></fig
   <span class="t-com">// La valeur des cinq champs. Grâce à bind:value, chaque frappe met f à jour.</span>
   <span class="t-kw">let</span> f = $state&lt;<span class="t-ty">NouvellePersonne</span>&gt;(vide())
   <span class="t-kw">let</span> envoiEnCours = $state(<span class="t-kw">false</span>)
+  <span class="t-com">// L'élément &lt;input&gt; du nom, relié par bind:this plus bas</span>
+  <span class="t-kw">let</span> champNom: <span class="t-ty">HTMLInputElement</span> | <span class="t-kw">undefined</span>
 
   <span class="t-com">// $effect se relance chaque fois que ce qu'il lit change : ici, initiale.</span>
   <span class="t-com">// Un clic sur « Modifier » dans la liste remplit donc le formulaire.</span>
@@ -3671,6 +3885,9 @@ ListePersonnes.svelte  (affiche ; n'appelle jamais le service)</code></pre></fig
           telephone: initiale.telephone,
         }
       : vide()
+    <span class="t-com">// En modification, on place le curseur dans le premier champ :</span>
+    <span class="t-com">// le navigateur fait alors défiler la page jusqu'au formulaire.</span>
+    <span class="t-kw">if</span> (initiale) champNom?.focus()
   })
 
   <span class="t-kw">async</span> <span class="t-kw">function</span> envoyer(e: <span class="t-ty">SubmitEvent</span>) {
@@ -3684,16 +3901,16 @@ ListePersonnes.svelte  (affiche ; n'appelle jamais le service)</code></pre></fig
 <span class="t-kw">&lt;/script&gt;</span>
 
 <span class="t-kw">&lt;form</span> class=<span class="t-str">"formulaire"</span> onsubmit={envoyer}<span class="t-kw">&gt;</span>
-  <span class="t-kw">&lt;label</span><span class="t-kw">&gt;</span>Nom <span class="t-kw">&lt;input</span> bind:value={f.nom} required <span class="t-kw">/&gt;</span><span class="t-kw">&lt;/label</span><span class="t-kw">&gt;</span>
+  <span class="t-kw">&lt;label</span><span class="t-kw">&gt;</span>Nom <span class="t-kw">&lt;input</span> bind:this={champNom} bind:value={f.nom} required <span class="t-kw">/&gt;</span><span class="t-kw">&lt;/label</span><span class="t-kw">&gt;</span>
   <span class="t-kw">&lt;label</span><span class="t-kw">&gt;</span>Prénom <span class="t-kw">&lt;input</span> bind:value={f.prenom} required <span class="t-kw">/&gt;</span><span class="t-kw">&lt;/label</span><span class="t-kw">&gt;</span>
   <span class="t-com">&lt;!-- type="date" donne "AAAA-MM-JJ" : exactement le format xs:date du XSD --&gt;</span>
   <span class="t-kw">&lt;label</span><span class="t-kw">&gt;</span>Date de naissance <span class="t-kw">&lt;input</span> type=<span class="t-str">"date"</span> bind:value={f.dateNaissance} required <span class="t-kw">/&gt;</span><span class="t-kw">&lt;/label</span><span class="t-kw">&gt;</span>
-  <span class="t-kw">&lt;label</span><span class="t-kw">&gt;</span>Adresse <span class="t-kw">&lt;input</span> bind:value={f.adresse} required <span class="t-kw">/&gt;</span><span class="t-kw">&lt;/label</span><span class="t-kw">&gt;</span>
   <span class="t-kw">&lt;label</span><span class="t-kw">&gt;</span>Téléphone <span class="t-kw">&lt;input</span> type=<span class="t-str">"tel"</span> bind:value={f.telephone} required <span class="t-kw">/&gt;</span><span class="t-kw">&lt;/label</span><span class="t-kw">&gt;</span>
+  <span class="t-kw">&lt;label</span> class=<span class="t-str">"pleine-largeur"</span><span class="t-kw">&gt;</span>Adresse <span class="t-kw">&lt;input</span> bind:value={f.adresse} required <span class="t-kw">/&gt;</span><span class="t-kw">&lt;/label</span><span class="t-kw">&gt;</span>
 
   <span class="t-kw">&lt;div</span> class=<span class="t-str">"boutons"</span><span class="t-kw">&gt;</span>
     <span class="t-kw">&lt;button</span> type=<span class="t-str">"submit"</span> disabled={envoiEnCours}<span class="t-kw">&gt;</span>
-      {initiale ? <span class="t-str">'Enregistrer les modifications'</span> : <span class="t-str">'Ajouter'</span>}
+      {initiale ? <span class="t-str">'Enregistrer les modifications'</span> : <span class="t-str">'Ajouter la personne'</span>}
     <span class="t-kw">&lt;/button</span><span class="t-kw">&gt;</span>
     <span class="t-ann">{#if initiale}</span>
       <span class="t-kw">&lt;button</span> type=<span class="t-str">"button"</span> class=<span class="t-str">"secondaire"</span> onclick={onAnnuler}<span class="t-kw">&gt;</span>Annuler<span class="t-kw">&lt;/button</span><span class="t-kw">&gt;</span>
@@ -3705,11 +3922,13 @@ ListePersonnes.svelte  (affiche ; n'appelle jamais le service)</code></pre></fig
     <li><code>onEnregistrer</code> renvoie une <code>Promise&lt;boolean&gt;</code> : le formulaire attend la réponse du serveur avec <code>await</code>, et ne se vide que si elle vaut <code>true</code>. En cas d'erreur, la saisie est gardée : l'utilisateur corrige au lieu de tout retaper.</li>
     <li><code>let f = $state&lt;NouvellePersonne&gt;(vide())</code> et <code>bind:value={f.nom}</code> : un lien dans les deux sens. Chaque frappe met <code>f.nom</code> à jour ; et changer <code>f</code> dans le code change ce qui est affiché dans les champs.</li>
     <li><code>$effect(() =&gt; { … })</code> se relance chaque fois que ce qu'il lit change : ici, <code>initiale</code>. Un clic sur « Modifier » change <code>initiale</code>, donc remplit le formulaire. On recopie champ par champ, sans <code>id</code> : le formulaire ne manipule qu'une <code>NouvellePersonne</code>.</li>
+    <li><code>bind:this={champNom}</code> range l'élément <code>&lt;input&gt;</code> du nom dans la variable <code>champNom</code>. En modification, l'effet appelle <code>champNom?.focus()</code> : le curseur va dans le champ, et le navigateur fait défiler la page jusqu'au formulaire, même si l'on a cliqué tout en bas de la liste. Dans <code>app.css</code>, <code>scroll-margin-top</code> garde de la place au-dessus pour le titre de la fiche. Le <code>?.</code> ne fait rien si l'élément n'existe pas encore.</li>
     <li><code>e.preventDefault()</code> : par défaut, envoyer un formulaire recharge la page. En Svelte 5, on écrit <code>onsubmit={envoyer}</code> et on bloque ce comportement soi-même.</li>
     <li><code>$state.snapshot(f)</code> : <code>f</code> est surveillé par Svelte à travers un <em>proxy</em>. On envoie une copie simple, qui ne changera plus pendant que la requête part.</li>
     <li><code>initiale?.id ?? null</code> : l'id de la personne modifiée, ou <code>null</code> pour un ajout.</li>
     <li><code>&lt;input type="date"&gt;</code> donne la chaîne <code>2000-05-15</code> : exactement le format <code>xs:date</code>. Aucune conversion à écrire, et l'erreur <code>15/05/2000</code> de l'étape 23 devient impossible depuis l'interface.</li>
     <li><code>required</code> : le navigateur refuse d'envoyer un champ vide. C'est un confort ; la vraie validation reste celle du backend, vous allez le vérifier.</li>
+    <li>À l'écran, l'adresse vient en dernier, sur toute la largeur (<code>class="pleine-largeur"</code>). L'ordre des champs à l'écran n'a aucune importance pour le serveur : c'est <code>champs()</code>, dans <code>personneService.ts</code>, qui écrit les éléments dans l'ordre du XSD.</li>
   </ul>
 
   <h3>2. <code>src/App.svelte</code> : les quatre actions</h3>
@@ -3812,41 +4031,39 @@ ListePersonnes.svelte  (affiche ; n'appelle jamais le service)</code></pre></fig
   onMount(charger)
 <span class="t-kw">&lt;/script&gt;</span>
 
-<span class="t-kw">&lt;header</span> class=<span class="t-str">"entete"</span><span class="t-kw">&gt;</span>
-  <span class="t-kw">&lt;div</span><span class="t-kw">&gt;</span>
-    <span class="t-kw">&lt;p</span> class=<span class="t-str">"surtitre"</span><span class="t-kw">&gt;</span>TP 4 · SOAP · Spring-WS<span class="t-kw">&lt;/p</span><span class="t-kw">&gt;</span>
+<span class="t-kw">&lt;main</span> class=<span class="t-str">"annuaire"</span><span class="t-kw">&gt;</span>
+  <span class="t-kw">&lt;header</span> class=<span class="t-str">"entete"</span><span class="t-kw">&gt;</span>
     <span class="t-kw">&lt;h1</span><span class="t-kw">&gt;</span>Annuaire SOAP<span class="t-kw">&lt;/h1</span><span class="t-kw">&gt;</span>
-    <span class="t-kw">&lt;p</span> class=<span class="t-str">"discret"</span><span class="t-kw">&gt;</span>Chaque action envoie une enveloppe SOAP à <span class="t-kw">&lt;code</span><span class="t-kw">&gt;</span>/ws<span class="t-kw">&lt;/code</span><span class="t-kw">&gt;</span>, relayée par Vite vers le port 8083.<span class="t-kw">&lt;/p</span><span class="t-kw">&gt;</span>
-  <span class="t-kw">&lt;/div</span><span class="t-kw">&gt;</span>
-  <span class="t-kw">&lt;span</span> class=<span class="t-str">"compteur"</span><span class="t-kw">&gt;</span>{nombre} {nombre &gt; <span class="t-num">1</span> ? <span class="t-str">'personnes'</span> : <span class="t-str">'personne'</span>}<span class="t-kw">&lt;/span</span><span class="t-kw">&gt;</span>
-<span class="t-kw">&lt;/header</span><span class="t-kw">&gt;</span>
+    <span class="t-kw">&lt;p</span> class=<span class="t-str">"chapo"</span><span class="t-kw">&gt;</span>
+      Chaque action envoie une enveloppe SOAP à <span class="t-kw">&lt;code</span><span class="t-kw">&gt;</span>/ws<span class="t-kw">&lt;/code</span><span class="t-kw">&gt;</span> ; Vite la relaie vers Spring-WS, sur le port 8083.
+    <span class="t-kw">&lt;/p</span><span class="t-kw">&gt;</span>
+  <span class="t-kw">&lt;/header</span><span class="t-kw">&gt;</span>
 
-<span class="t-ann">{#if erreur}</span>
-  <span class="t-kw">&lt;div</span> class=<span class="t-str">"alerte erreur"</span> role=<span class="t-str">"alert"</span><span class="t-kw">&gt;</span>
-    <span class="t-kw">&lt;div</span><span class="t-kw">&gt;</span>
-      <span class="t-kw">&lt;strong</span><span class="t-kw">&gt;</span>{erreur.message}<span class="t-kw">&lt;/strong</span><span class="t-kw">&gt;</span>
-      <span class="t-ann">{#if erreur.statut}</span><span class="t-kw">&lt;span</span> class=<span class="t-str">"badge ko"</span><span class="t-kw">&gt;</span>HTTP {erreur.statut}<span class="t-kw">&lt;/span</span><span class="t-kw">&gt;</span><span class="t-ann">{/if}</span>
-      <span class="t-ann">{#if erreur.details.length &gt; 0}</span>
-        <span class="t-kw">&lt;ul</span><span class="t-kw">&gt;</span>
-          <span class="t-ann">{#each erreur.details as detail}</span>
-            <span class="t-kw">&lt;li</span><span class="t-kw">&gt;</span><span class="t-kw">&lt;code</span><span class="t-kw">&gt;</span>{detail}<span class="t-kw">&lt;/code</span><span class="t-kw">&gt;</span><span class="t-kw">&lt;/li</span><span class="t-kw">&gt;</span>
-          <span class="t-ann">{/each}</span>
-        <span class="t-kw">&lt;/ul</span><span class="t-kw">&gt;</span>
-      <span class="t-ann">{/if}</span>
+  <span class="t-ann">{#if erreur}</span>
+    <span class="t-kw">&lt;div</span> class=<span class="t-str">"alerte erreur"</span> role=<span class="t-str">"alert"</span><span class="t-kw">&gt;</span>
+      <span class="t-kw">&lt;div</span><span class="t-kw">&gt;</span>
+        <span class="t-kw">&lt;strong</span><span class="t-kw">&gt;</span>{erreur.message}<span class="t-kw">&lt;/strong</span><span class="t-kw">&gt;</span>
+        <span class="t-ann">{#if erreur.statut}</span><span class="t-kw">&lt;span</span> class=<span class="t-str">"statut"</span><span class="t-kw">&gt;</span>HTTP {erreur.statut}<span class="t-kw">&lt;/span</span><span class="t-kw">&gt;</span><span class="t-ann">{/if}</span>
+        <span class="t-ann">{#if erreur.details.length &gt; 0}</span>
+          <span class="t-kw">&lt;ul</span><span class="t-kw">&gt;</span>
+            <span class="t-ann">{#each erreur.details as detail}</span>
+              <span class="t-kw">&lt;li</span><span class="t-kw">&gt;</span><span class="t-kw">&lt;code</span><span class="t-kw">&gt;</span>{detail}<span class="t-kw">&lt;/code</span><span class="t-kw">&gt;</span><span class="t-kw">&lt;/li</span><span class="t-kw">&gt;</span>
+            <span class="t-ann">{/each}</span>
+          <span class="t-kw">&lt;/ul</span><span class="t-kw">&gt;</span>
+        <span class="t-ann">{/if}</span>
+      <span class="t-kw">&lt;/div</span><span class="t-kw">&gt;</span>
+      <span class="t-kw">&lt;button</span> class=<span class="t-str">"secondaire"</span> onclick={() =&gt; (erreur = <span class="t-kw">null</span>)}<span class="t-kw">&gt;</span>Fermer<span class="t-kw">&lt;/button</span><span class="t-kw">&gt;</span>
     <span class="t-kw">&lt;/div</span><span class="t-kw">&gt;</span>
-    <span class="t-kw">&lt;button</span> class=<span class="t-str">"secondaire"</span> onclick={() =&gt; (erreur = <span class="t-kw">null</span>)}<span class="t-kw">&gt;</span>Fermer<span class="t-kw">&lt;/button</span><span class="t-kw">&gt;</span>
-  <span class="t-kw">&lt;/div</span><span class="t-kw">&gt;</span>
-<span class="t-ann">{/if}</span>
+  <span class="t-ann">{/if}</span>
 
-<span class="t-ann">{#if message}</span>
-  <span class="t-kw">&lt;div</span> class=<span class="t-str">"alerte succes"</span> role=<span class="t-str">"status"</span><span class="t-kw">&gt;</span>
-    <span class="t-kw">&lt;span</span><span class="t-kw">&gt;</span>{message}<span class="t-kw">&lt;/span</span><span class="t-kw">&gt;</span>
-    <span class="t-kw">&lt;button</span> class=<span class="t-str">"secondaire"</span> onclick={() =&gt; (message = <span class="t-str">''</span>)}<span class="t-kw">&gt;</span>Fermer<span class="t-kw">&lt;/button</span><span class="t-kw">&gt;</span>
-  <span class="t-kw">&lt;/div</span><span class="t-kw">&gt;</span>
-<span class="t-ann">{/if}</span>
+  <span class="t-ann">{#if message}</span>
+    <span class="t-kw">&lt;div</span> class=<span class="t-str">"alerte succes"</span> role=<span class="t-str">"status"</span><span class="t-kw">&gt;</span>
+      <span class="t-kw">&lt;span</span><span class="t-kw">&gt;</span>{message}<span class="t-kw">&lt;/span</span><span class="t-kw">&gt;</span>
+      <span class="t-kw">&lt;button</span> class=<span class="t-str">"secondaire"</span> onclick={() =&gt; (message = <span class="t-str">''</span>)}<span class="t-kw">&gt;</span>Fermer<span class="t-kw">&lt;/button</span><span class="t-kw">&gt;</span>
+    <span class="t-kw">&lt;/div</span><span class="t-kw">&gt;</span>
+  <span class="t-ann">{/if}</span>
 
-<span class="t-kw">&lt;main</span> class=<span class="t-str">"grille"</span><span class="t-kw">&gt;</span>
-  <span class="t-kw">&lt;section</span> class=<span class="t-str">"carte"</span><span class="t-kw">&gt;</span>
+  <span class="t-kw">&lt;section</span> class=<span class="t-str">"fiche"</span> class:edition={enEdition !== <span class="t-kw">null</span>}<span class="t-kw">&gt;</span>
     <span class="t-kw">&lt;h2</span><span class="t-kw">&gt;</span>{enEdition ? `<span class="t-ty">Modifier</span> la personne ${enEdition.id}` : 'Ajouter une personne'}<span class="t-kw">&lt;/h2</span><span class="t-kw">&gt;</span>
     <span class="t-kw">&lt;FormulairePersonne</span>
       initiale={enEdition}
@@ -3855,26 +4072,25 @@ ListePersonnes.svelte  (affiche ; n'appelle jamais le service)</code></pre></fig
     <span class="t-kw">/&gt;</span>
   <span class="t-kw">&lt;/section</span><span class="t-kw">&gt;</span>
 
-  <span class="t-kw">&lt;section</span> class=<span class="t-str">"carte"</span><span class="t-kw">&gt;</span>
+  <span class="t-kw">&lt;section</span> class=<span class="t-str">"recherche"</span><span class="t-kw">&gt;</span>
     <span class="t-kw">&lt;h2</span><span class="t-kw">&gt;</span>Rechercher par id<span class="t-kw">&lt;/h2</span><span class="t-kw">&gt;</span>
-    <span class="t-kw">&lt;form</span> class=<span class="t-str">"recherche"</span> onsubmit={rechercher}<span class="t-kw">&gt;</span>
-      <span class="t-kw">&lt;input</span> type=<span class="t-str">"number"</span> min=<span class="t-str">"1"</span> placeholder=<span class="t-str">"par exemple 1"</span> bind:value={idRecherche} <span class="t-kw">/&gt;</span>
+    <span class="t-kw">&lt;form</span> onsubmit={rechercher}<span class="t-kw">&gt;</span>
+      <span class="t-kw">&lt;input</span> type=<span class="t-str">"number"</span> min=<span class="t-str">"1"</span> placeholder=<span class="t-str">"par exemple 1"</span> aria-label=<span class="t-str">"Id de la personne"</span> bind:value={idRecherche} <span class="t-kw">/&gt;</span>
       <span class="t-kw">&lt;button</span> type=<span class="t-str">"submit"</span><span class="t-kw">&gt;</span>Rechercher<span class="t-kw">&lt;/button</span><span class="t-kw">&gt;</span>
     <span class="t-kw">&lt;/form</span><span class="t-kw">&gt;</span>
     <span class="t-ann">{#if trouvee}</span>
-      <span class="t-kw">&lt;div</span> class=<span class="t-str">"trouvee"</span><span class="t-kw">&gt;</span>
-        <span class="t-kw">&lt;strong</span><span class="t-kw">&gt;</span>#{trouvee.id} · {trouvee.prenom} {trouvee.nom}<span class="t-kw">&lt;/strong</span><span class="t-kw">&gt;</span>
-        <span class="t-kw">&lt;span</span><span class="t-kw">&gt;</span>{trouvee.dateNaissance} · {trouvee.adresse} · {trouvee.telephone}<span class="t-kw">&lt;/span</span><span class="t-kw">&gt;</span>
-        <span class="t-kw">&lt;button</span> class=<span class="t-str">"secondaire"</span> onclick={() =&gt; (enEdition = trouvee)}<span class="t-kw">&gt;</span>Modifier<span class="t-kw">&lt;/button</span><span class="t-kw">&gt;</span>
-      <span class="t-kw">&lt;/div</span><span class="t-kw">&gt;</span>
+      <span class="t-com">&lt;!-- On réutilise la liste, avec une seule personne dedans --&gt;</span>
+      <span class="t-kw">&lt;ListePersonnes</span> personnes={[trouvee]} onModifier={(p) =&gt; (enEdition = p)} onSupprimer={supprimer} <span class="t-kw">/&gt;</span>
     <span class="t-ann">{:else}</span>
-      <span class="t-kw">&lt;p</span> class=<span class="t-str">"discret"</span><span class="t-kw">&gt;</span>Essayez aussi un id qui n'existe pas, 9999 : le Fault s'affiche en haut de la page.<span class="t-kw">&lt;/p</span><span class="t-kw">&gt;</span>
+      <span class="t-kw">&lt;p</span> class=<span class="t-str">"discret"</span><span class="t-kw">&gt;</span>
+        Essayez aussi 9999, un id qui n'existe pas : le serveur répond par un Fault, affiché en haut de la page.
+      <span class="t-kw">&lt;/p</span><span class="t-kw">&gt;</span>
     <span class="t-ann">{/if}</span>
   <span class="t-kw">&lt;/section</span><span class="t-kw">&gt;</span>
 
-  <span class="t-kw">&lt;section</span> class=<span class="t-str">"carte large"</span><span class="t-kw">&gt;</span>
+  <span class="t-kw">&lt;section</span> class=<span class="t-str">"registre"</span><span class="t-kw">&gt;</span>
     <span class="t-kw">&lt;div</span> class=<span class="t-str">"titre-ligne"</span><span class="t-kw">&gt;</span>
-      <span class="t-kw">&lt;h2</span><span class="t-kw">&gt;</span>Personnes<span class="t-kw">&lt;/h2</span><span class="t-kw">&gt;</span>
+      <span class="t-kw">&lt;h2</span><span class="t-kw">&gt;</span>Personnes <span class="t-kw">&lt;span</span> class=<span class="t-str">"nombre"</span><span class="t-kw">&gt;</span>{nombre}<span class="t-kw">&lt;/span</span><span class="t-kw">&gt;</span><span class="t-kw">&lt;/h2</span><span class="t-kw">&gt;</span>
       <span class="t-kw">&lt;button</span> class=<span class="t-str">"secondaire"</span> onclick={charger}<span class="t-kw">&gt;</span>Actualiser<span class="t-kw">&lt;/button</span><span class="t-kw">&gt;</span>
     <span class="t-kw">&lt;/div</span><span class="t-kw">&gt;</span>
     <span class="t-ann">{#if chargement}</span>
@@ -3891,14 +4107,17 @@ ListePersonnes.svelte  (affiche ; n'appelle jamais le service)</code></pre></fig
     <li><strong><code>enregistrer(p, id)</code></strong> : <code>id === null</code> → <code>ajouterPersonne(p)</code> ; sinon <code>modifierPersonne({ ...p, id })</code>, qui ajoute l'id aux champs du formulaire. Si c'est réussi : formulaire fermé, liste rechargée. Elle renvoie <code>ok</code>, que le formulaire attend.</li>
     <li><strong><code>supprimer(p)</code></strong> : <code>confirm(…)</code> ouvre la boîte de confirmation du navigateur ; <strong>Annuler</strong> renvoie <code>false</code> et l'on s'arrête là.</li>
     <li><strong><code>rechercher(e)</code></strong> : champ vide, on ne dérange pas le serveur. <code>const id = idRecherche</code> fige la valeur : à l'intérieur de la fonction fléchée, TypeScript ne peut pas être sûr qu'une variable <code>let</code> n'a pas changé entre-temps, alors qu'une <code>const</code> ne change pas.</li>
-    <li><strong>Le HTML</strong> : un bandeau vert pour <code>message</code>, la carte du formulaire (<code>initiale={enEdition}</code>), la carte de recherche, et la liste, enfin branchée : <code>onModifier={(p) =&gt; (enEdition = p)}</code> remplit le formulaire, <code>onSupprimer={supprimer}</code> passe la fonction elle-même.</li>
+    <li><strong>Le HTML</strong> : un bandeau vert pour <code>message</code>, la fiche du formulaire (<code>initiale={enEdition}</code>), la recherche, et la liste, enfin branchée : <code>onModifier={(p) =&gt; (enEdition = p)}</code> remplit le formulaire, <code>onSupprimer={supprimer}</code> passe la fonction elle-même.</li>
+    <li><code>class:edition={enEdition !== null}</code> : ajoute la classe <code>edition</code> à la fiche tant que la condition est vraie. En modification, la fiche s'entoure d'un halo bleu : on voit tout de suite qu'on ne crée pas une nouvelle personne.</li>
+    <li><strong>Le résultat de la recherche réutilise <code>ListePersonnes</code></strong>, avec une liste d'une seule personne : <code>personnes={[trouvee]}</code>. Même apparence que la liste, et les boutons <strong>Modifier</strong> et <strong>Supprimer</strong> sans une ligne de plus. C'est l'intérêt d'un composant qui ne fait qu'afficher ce qu'on lui donne.</li>
+    <li><code>aria-label="Id de la personne"</code> : le champ de recherche n'a pas d'étiquette visible ; cet attribut lui donne un nom, lu par les lecteurs d'écran.</li>
   </ul>
 
   <h3>Vérifier, et provoquer les erreurs depuis l'interface</h3>
   <ol class="steps-list">
     <li>Ajoutez une personne : le message vert donne son id, la liste se met à jour, le formulaire se vide.</li>
-    <li>Cliquez sur <strong>Modifier</strong> : le formulaire se remplit et son titre devient « Modifier la personne 1 ». Changez le prénom, enregistrez.</li>
-    <li>Recherchez l'id de cette personne, puis <code>9999</code> : « Personne introuvable : 9999 » s'affiche, avec <code>HTTP 500</code>.</li>
+    <li>Cliquez sur <strong>Modifier</strong> : la page remonte jusqu'au formulaire, le curseur est dans le champ Nom, la fiche s'entoure de bleu et son titre devient « Modifier la personne 1 ». Changez le prénom, enregistrez.</li>
+    <li>Recherchez l'id de cette personne : elle s'affiche sous le champ, comme une ligne de la liste. Puis <code>9999</code> : « Personne introuvable : 9999 » s'affiche, avec <code>HTTP 500</code>.</li>
     <li>Ajoutez une personne dont le nom n'est fait que d'<strong>espaces</strong>. L'attribut <code>required</code> laisse passer (le champ n'est pas vide), mais le backend refuse : « Validation error », avec le détail <code>cvc-pattern-valid</code>. La saisie est gardée. C'est la preuve que la validation du backend reste indispensable.</li>
     <li>Ajoutez une adresse avec <code>&amp;</code> et <code>&lt;</code> : grâce à <code>echapper()</code>, tout se passe bien, et elle s'affiche intacte.</li>
     <li>Supprimez une personne : la confirmation s'ouvre, puis la liste se met à jour.</li>
@@ -3917,7 +4136,7 @@ ListePersonnes.svelte  (affiche ; n'appelle jamais le service)</code></pre></fig
 <section class="step" data-step="29" data-part="soap" data-title="L'inspecteur d'enveloppes" data-min="25" hidden>
   <p class="eyebrow">Étape 29 <span class="pill">25 min</span> <span class="pill yellow">code complet</span> <span class="pill tag-violet">TP 4 · SOAP</span></p>
   <h2>L'inspecteur d'enveloppes</h2>
-  <p>Chaque client du dépôt montre les messages réellement échangés : la console XML du client React, l'inspecteur JSON du client Vue, le laboratoire Protobuf du client Angular. C'est le support de la démonstration. Pour SOAP : un panneau qui affiche les dernières enveloppes envoyées et reçues, avec le statut et la durée.</p>
+  <p>Chaque client du dépôt montre les messages réellement échangés : la console XML du client React, l'inspecteur JSON du client Vue, le laboratoire Protobuf du client Angular. C'est le support de la démonstration. Pour SOAP : un panneau qui affiche les dernières enveloppes envoyées et reçues. Chacune est dessinée comme une lettre par avion, avec un tampon de la poste qui donne le statut HTTP et la durée : vert pour 200, rouge pour un <code>Fault</code>.</p>
 
   <h3>1. Dans <code>soap.ts</code> : rien à ajouter</h3>
   <p>La partie « 2. Les abonnés » est déjà là depuis l'étape 25 : <code>appelerSoap</code> prévient les abonnés après chaque échange, réussi ou non. Il suffit maintenant que <code>App</code> s'abonne. C'est tout l'intérêt de ce mécanisme : <code>soap.ts</code> ne connaît ni Svelte, ni l'inspecteur.</p>
@@ -3962,40 +4181,52 @@ ListePersonnes.svelte  (affiche ; n'appelle jamais le service)</code></pre></fig
   }
 <span class="t-kw">&lt;/script&gt;</span>
 
-<span class="t-kw">&lt;div</span> class=<span class="t-str">"titre-ligne"</span><span class="t-kw">&gt;</span>
+<span class="t-kw">&lt;header</span> class=<span class="t-str">"entete"</span><span class="t-kw">&gt;</span>
   <span class="t-kw">&lt;h2</span><span class="t-kw">&gt;</span>Inspecteur SOAP<span class="t-kw">&lt;/h2</span><span class="t-kw">&gt;</span>
-  <span class="t-kw">&lt;span</span> class=<span class="t-str">"discret"</span><span class="t-kw">&gt;</span>les derniers échanges, le plus récent en haut<span class="t-kw">&lt;/span</span><span class="t-kw">&gt;</span>
-<span class="t-kw">&lt;/div</span><span class="t-kw">&gt;</span>
+  <span class="t-kw">&lt;p</span> class=<span class="t-str">"discret"</span><span class="t-kw">&gt;</span>
+    Les dernières enveloppes échangées avec Spring-WS, la plus récente en haut. Le tampon donne le statut
+    HTTP et la durée.
+  <span class="t-kw">&lt;/p</span><span class="t-kw">&gt;</span>
+<span class="t-kw">&lt;/header</span><span class="t-kw">&gt;</span>
 
 <span class="t-ann">{#if echanges.length === 0}</span>
-  <span class="t-kw">&lt;p</span> class=<span class="t-str">"vide"</span><span class="t-kw">&gt;</span>Aucun échange pour l'instant.<span class="t-kw">&lt;/p</span><span class="t-kw">&gt;</span>
+  <span class="t-kw">&lt;p</span> class=<span class="t-str">"vide"</span><span class="t-kw">&gt;</span>Aucune enveloppe pour l'instant : chaque action de l'annuaire en enverra une.<span class="t-kw">&lt;/p</span><span class="t-kw">&gt;</span>
 <span class="t-ann">{:else}</span>
-  <span class="t-ann">{#each echanges as e, i}</span>
-    <span class="t-kw">&lt;details</span> class=<span class="t-str">"echange"</span> open={i === <span class="t-num">0</span>}<span class="t-kw">&gt;</span>
-      <span class="t-kw">&lt;summary</span><span class="t-kw">&gt;</span>
-        <span class="t-kw">&lt;span</span> class=<span class="t-str">"badge {e.statut === 200 ? 'ok' : 'ko'}"</span><span class="t-kw">&gt;</span>{e.statut ?? <span class="t-str">'aucune réponse'</span>}<span class="t-kw">&lt;/span</span><span class="t-kw">&gt;</span>
-        <span class="t-kw">&lt;code</span><span class="t-kw">&gt;</span>{operation(e.requete)}<span class="t-kw">&lt;/code</span><span class="t-kw">&gt;</span>
-        <span class="t-kw">&lt;span</span> class=<span class="t-str">"discret"</span><span class="t-kw">&gt;</span>{<span class="t-ty">Math</span>.round(e.duree)} ms<span class="t-kw">&lt;/span</span><span class="t-kw">&gt;</span>
-      <span class="t-kw">&lt;/summary</span><span class="t-kw">&gt;</span>
-      <span class="t-kw">&lt;div</span> class=<span class="t-str">"deux-colonnes"</span><span class="t-kw">&gt;</span>
-        <span class="t-kw">&lt;div</span><span class="t-kw">&gt;</span>
-          <span class="t-kw">&lt;h3</span><span class="t-kw">&gt;</span>Requête envoyée<span class="t-kw">&lt;/h3</span><span class="t-kw">&gt;</span>
-          <span class="t-kw">&lt;pre</span><span class="t-kw">&gt;</span>{joli(e.requete)}<span class="t-kw">&lt;/pre</span><span class="t-kw">&gt;</span>
-        <span class="t-kw">&lt;/div</span><span class="t-kw">&gt;</span>
-        <span class="t-kw">&lt;div</span><span class="t-kw">&gt;</span>
-          <span class="t-kw">&lt;h3</span><span class="t-kw">&gt;</span>Réponse reçue<span class="t-kw">&lt;/h3</span><span class="t-kw">&gt;</span>
-          <span class="t-kw">&lt;pre</span><span class="t-kw">&gt;</span>{joli(e.reponse)}<span class="t-kw">&lt;/pre</span><span class="t-kw">&gt;</span>
-        <span class="t-kw">&lt;/div</span><span class="t-kw">&gt;</span>
-      <span class="t-kw">&lt;/div</span><span class="t-kw">&gt;</span>
-    <span class="t-kw">&lt;/details</span><span class="t-kw">&gt;</span>
-  <span class="t-ann">{/each}</span>
+  <span class="t-kw">&lt;ol</span> class=<span class="t-str">"enveloppes"</span><span class="t-kw">&gt;</span>
+    <span class="t-com">&lt;!-- (e) : la clé. Svelte reconnaît chaque échange et n'ajoute que le nouveau,
+         ce qui permet à l'animation de ne jouer que sur lui. --&gt;</span>
+    <span class="t-ann">{#each echanges as e, i (e)}</span>
+      <span class="t-kw">&lt;li</span><span class="t-kw">&gt;</span>
+        <span class="t-kw">&lt;details</span> class=<span class="t-str">"enveloppe"</span> class:refusee={e.statut !== <span class="t-num">200</span>} open={i === <span class="t-num">0</span>}<span class="t-kw">&gt;</span>
+          <span class="t-kw">&lt;summary</span><span class="t-kw">&gt;</span>
+            <span class="t-kw">&lt;span</span> class=<span class="t-str">"operation"</span><span class="t-kw">&gt;</span>
+              <span class="t-kw">&lt;strong</span><span class="t-kw">&gt;</span>{operation(e.requete)}<span class="t-kw">&lt;/strong</span><span class="t-kw">&gt;</span>
+              <span class="t-kw">&lt;span</span><span class="t-kw">&gt;</span>POST /ws<span class="t-kw">&lt;/span</span><span class="t-kw">&gt;</span>
+            <span class="t-kw">&lt;/span</span><span class="t-kw">&gt;</span>
+            <span class="t-kw">&lt;span</span> class=<span class="t-str">"tampon"</span><span class="t-kw">&gt;</span>
+              <span class="t-kw">&lt;strong</span><span class="t-kw">&gt;</span>{e.statut ?? <span class="t-str">'—'</span>}<span class="t-kw">&lt;/strong</span><span class="t-kw">&gt;</span>
+              <span class="t-kw">&lt;small</span><span class="t-kw">&gt;</span>{<span class="t-ty">Math</span>.round(e.duree)} ms<span class="t-kw">&lt;/small</span><span class="t-kw">&gt;</span>
+            <span class="t-kw">&lt;/span</span><span class="t-kw">&gt;</span>
+          <span class="t-kw">&lt;/summary</span><span class="t-kw">&gt;</span>
+          <span class="t-kw">&lt;div</span> class=<span class="t-str">"lettres"</span><span class="t-kw">&gt;</span>
+            <span class="t-kw">&lt;h3</span><span class="t-kw">&gt;</span>Requête envoyée<span class="t-kw">&lt;/h3</span><span class="t-kw">&gt;</span>
+            <span class="t-kw">&lt;pre</span><span class="t-kw">&gt;</span>{joli(e.requete)}<span class="t-kw">&lt;/pre</span><span class="t-kw">&gt;</span>
+            <span class="t-kw">&lt;h3</span><span class="t-kw">&gt;</span>Réponse reçue<span class="t-kw">&lt;/h3</span><span class="t-kw">&gt;</span>
+            <span class="t-kw">&lt;pre</span><span class="t-kw">&gt;</span>{joli(e.reponse)}<span class="t-kw">&lt;/pre</span><span class="t-kw">&gt;</span>
+          <span class="t-kw">&lt;/div</span><span class="t-kw">&gt;</span>
+        <span class="t-kw">&lt;/details</span><span class="t-kw">&gt;</span>
+      <span class="t-kw">&lt;/li</span><span class="t-kw">&gt;</span>
+    <span class="t-ann">{/each}</span>
+  <span class="t-kw">&lt;/ol</span><span class="t-kw">&gt;</span>
 <span class="t-ann">{/if}</span></code></pre></figure>
   <ul>
     <li><code>import type { Echange } from '../api/soap'</code> : le composant n'importe qu'un <strong>type</strong> de <code>soap.ts</code>, jamais ses fonctions. Il affiche ce qu'on lui donne.</li>
     <li><code>operation()</code> retrouve le nom de l'opération dans la requête avec une expression régulière : <code>&lt;soapenv:Body&gt;&lt;p:(\w+)</code> capture le mot qui suit <code>&lt;p:</code>. <code>?.[1]</code> prend ce mot s'il a été trouvé.</li>
     <li><code>joli()</code> rend le XML lisible. <code>replace(/&gt;\s*&lt;/g, '&gt;\n&lt;')</code> passe à la ligne entre deux balises ; puis chaque ligne est décalée selon sa profondeur : une balise fermante remonte d'un cran, une balise ouvrante seule descend d'un cran. Les lignes comme <code>&lt;ns2:id&gt;1&lt;/ns2:id&gt;</code> ne changent rien.</li>
-    <li><code>{#each echanges as e, i}</code> : <code>i</code> est la position. <code>open={i === 0}</code> déplie seulement l'échange le plus récent.</li>
-    <li><code>class="badge {e.statut === 200 ? 'ok' : 'ko'}"</code> : la classe dépend du statut, vert pour 200, rouge sinon. <code>{e.statut ?? 'aucune réponse'}</code> remplace <code>null</code> par un texte.</li>
+    <li><code>&lt;ol class="enveloppes"&gt;</code> : une liste <strong>ordonnée</strong>, car l'ordre a un sens : la plus récente en haut.</li>
+    <li><code>{#each echanges as e, i (e)}</code> : <code>i</code> est la position ; <code>open={i === 0}</code> déplie seulement l'échange le plus récent. <code>(e)</code> est la clé : l'échange lui-même. Quand un nouvel échange arrive, Svelte garde les enveloppes déjà affichées et n'ajoute que la nouvelle. L'animation CSS, qui joue quand un élément apparaît, ne joue donc que sur elle.</li>
+    <li><code>class:refusee={e.statut !== 200}</code> : la classe <code>refusee</code> passe le tampon en rouge. <code>{e.statut ?? '—'}</code> remplace <code>null</code> (aucune réponse) par un tiret.</li>
+    <li>Le <code>&lt;summary&gt;</code> montre le nom de l'opération, « POST /ws » (toutes les enveloppes prennent le même chemin : seul le <code>Body</code> change) et le tampon, avec la durée arrondie (<code>Math.round</code>).</li>
     <li><code>&lt;details&gt;</code> et <code>&lt;summary&gt;</code> sont du HTML standard : un bloc qui se replie et se déplie au clic, sans une ligne de JavaScript.</li>
   </ul>
 
@@ -4109,89 +4340,88 @@ ListePersonnes.svelte  (affiche ; n'appelle jamais le service)</code></pre></fig
   })
 <span class="t-kw">&lt;/script&gt;</span>
 
-<span class="t-kw">&lt;header</span> class=<span class="t-str">"entete"</span><span class="t-kw">&gt;</span>
-  <span class="t-kw">&lt;div</span><span class="t-kw">&gt;</span>
-    <span class="t-kw">&lt;p</span> class=<span class="t-str">"surtitre"</span><span class="t-kw">&gt;</span>TP 4 · SOAP · Spring-WS<span class="t-kw">&lt;/p</span><span class="t-kw">&gt;</span>
-    <span class="t-kw">&lt;h1</span><span class="t-kw">&gt;</span>Annuaire SOAP<span class="t-kw">&lt;/h1</span><span class="t-kw">&gt;</span>
-    <span class="t-kw">&lt;p</span> class=<span class="t-str">"discret"</span><span class="t-kw">&gt;</span>Chaque action envoie une enveloppe SOAP à <span class="t-kw">&lt;code</span><span class="t-kw">&gt;</span>/ws<span class="t-kw">&lt;/code</span><span class="t-kw">&gt;</span>, relayée par Vite vers le port 8083.<span class="t-kw">&lt;/p</span><span class="t-kw">&gt;</span>
-  <span class="t-kw">&lt;/div</span><span class="t-kw">&gt;</span>
-  <span class="t-kw">&lt;span</span> class=<span class="t-str">"compteur"</span><span class="t-kw">&gt;</span>{nombre} {nombre &gt; <span class="t-num">1</span> ? <span class="t-str">'personnes'</span> : <span class="t-str">'personne'</span>}<span class="t-kw">&lt;/span</span><span class="t-kw">&gt;</span>
-<span class="t-kw">&lt;/header</span><span class="t-kw">&gt;</span>
+<span class="t-kw">&lt;div</span> class=<span class="t-str">"deux-volets"</span><span class="t-kw">&gt;</span>
+  <span class="t-kw">&lt;main</span> class=<span class="t-str">"annuaire"</span><span class="t-kw">&gt;</span>
+    <span class="t-kw">&lt;header</span> class=<span class="t-str">"entete"</span><span class="t-kw">&gt;</span>
+      <span class="t-kw">&lt;h1</span><span class="t-kw">&gt;</span>Annuaire SOAP<span class="t-kw">&lt;/h1</span><span class="t-kw">&gt;</span>
+      <span class="t-kw">&lt;p</span> class=<span class="t-str">"chapo"</span><span class="t-kw">&gt;</span>
+        Chaque action envoie une enveloppe SOAP à <span class="t-kw">&lt;code</span><span class="t-kw">&gt;</span>/ws<span class="t-kw">&lt;/code</span><span class="t-kw">&gt;</span> ; Vite la relaie vers Spring-WS, sur le port 8083.
+      <span class="t-kw">&lt;/p</span><span class="t-kw">&gt;</span>
+    <span class="t-kw">&lt;/header</span><span class="t-kw">&gt;</span>
 
-<span class="t-ann">{#if erreur}</span>
-  <span class="t-kw">&lt;div</span> class=<span class="t-str">"alerte erreur"</span> role=<span class="t-str">"alert"</span><span class="t-kw">&gt;</span>
-    <span class="t-kw">&lt;div</span><span class="t-kw">&gt;</span>
-      <span class="t-kw">&lt;strong</span><span class="t-kw">&gt;</span>{erreur.message}<span class="t-kw">&lt;/strong</span><span class="t-kw">&gt;</span>
-      <span class="t-ann">{#if erreur.statut}</span><span class="t-kw">&lt;span</span> class=<span class="t-str">"badge ko"</span><span class="t-kw">&gt;</span>HTTP {erreur.statut}<span class="t-kw">&lt;/span</span><span class="t-kw">&gt;</span><span class="t-ann">{/if}</span>
-      <span class="t-ann">{#if erreur.details.length &gt; 0}</span>
-        <span class="t-kw">&lt;ul</span><span class="t-kw">&gt;</span>
-          <span class="t-ann">{#each erreur.details as detail}</span>
-            <span class="t-kw">&lt;li</span><span class="t-kw">&gt;</span><span class="t-kw">&lt;code</span><span class="t-kw">&gt;</span>{detail}<span class="t-kw">&lt;/code</span><span class="t-kw">&gt;</span><span class="t-kw">&lt;/li</span><span class="t-kw">&gt;</span>
-          <span class="t-ann">{/each}</span>
-        <span class="t-kw">&lt;/ul</span><span class="t-kw">&gt;</span>
-      <span class="t-ann">{/if}</span>
-    <span class="t-kw">&lt;/div</span><span class="t-kw">&gt;</span>
-    <span class="t-kw">&lt;button</span> class=<span class="t-str">"secondaire"</span> onclick={() =&gt; (erreur = <span class="t-kw">null</span>)}<span class="t-kw">&gt;</span>Fermer<span class="t-kw">&lt;/button</span><span class="t-kw">&gt;</span>
-  <span class="t-kw">&lt;/div</span><span class="t-kw">&gt;</span>
-<span class="t-ann">{/if}</span>
-
-<span class="t-ann">{#if message}</span>
-  <span class="t-kw">&lt;div</span> class=<span class="t-str">"alerte succes"</span> role=<span class="t-str">"status"</span><span class="t-kw">&gt;</span>
-    <span class="t-kw">&lt;span</span><span class="t-kw">&gt;</span>{message}<span class="t-kw">&lt;/span</span><span class="t-kw">&gt;</span>
-    <span class="t-kw">&lt;button</span> class=<span class="t-str">"secondaire"</span> onclick={() =&gt; (message = <span class="t-str">''</span>)}<span class="t-kw">&gt;</span>Fermer<span class="t-kw">&lt;/button</span><span class="t-kw">&gt;</span>
-  <span class="t-kw">&lt;/div</span><span class="t-kw">&gt;</span>
-<span class="t-ann">{/if}</span>
-
-<span class="t-kw">&lt;main</span> class=<span class="t-str">"grille"</span><span class="t-kw">&gt;</span>
-  <span class="t-kw">&lt;section</span> class=<span class="t-str">"carte"</span><span class="t-kw">&gt;</span>
-    <span class="t-kw">&lt;h2</span><span class="t-kw">&gt;</span>{enEdition ? `<span class="t-ty">Modifier</span> la personne ${enEdition.id}` : 'Ajouter une personne'}<span class="t-kw">&lt;/h2</span><span class="t-kw">&gt;</span>
-    <span class="t-kw">&lt;FormulairePersonne</span>
-      initiale={enEdition}
-      onEnregistrer={enregistrer}
-      onAnnuler={() =&gt; (enEdition = <span class="t-kw">null</span>)}
-    <span class="t-kw">/&gt;</span>
-  <span class="t-kw">&lt;/section</span><span class="t-kw">&gt;</span>
-
-  <span class="t-kw">&lt;section</span> class=<span class="t-str">"carte"</span><span class="t-kw">&gt;</span>
-    <span class="t-kw">&lt;h2</span><span class="t-kw">&gt;</span>Rechercher par id<span class="t-kw">&lt;/h2</span><span class="t-kw">&gt;</span>
-    <span class="t-kw">&lt;form</span> class=<span class="t-str">"recherche"</span> onsubmit={rechercher}<span class="t-kw">&gt;</span>
-      <span class="t-kw">&lt;input</span> type=<span class="t-str">"number"</span> min=<span class="t-str">"1"</span> placeholder=<span class="t-str">"par exemple 1"</span> bind:value={idRecherche} <span class="t-kw">/&gt;</span>
-      <span class="t-kw">&lt;button</span> type=<span class="t-str">"submit"</span><span class="t-kw">&gt;</span>Rechercher<span class="t-kw">&lt;/button</span><span class="t-kw">&gt;</span>
-    <span class="t-kw">&lt;/form</span><span class="t-kw">&gt;</span>
-    <span class="t-ann">{#if trouvee}</span>
-      <span class="t-kw">&lt;div</span> class=<span class="t-str">"trouvee"</span><span class="t-kw">&gt;</span>
-        <span class="t-kw">&lt;strong</span><span class="t-kw">&gt;</span>#{trouvee.id} · {trouvee.prenom} {trouvee.nom}<span class="t-kw">&lt;/strong</span><span class="t-kw">&gt;</span>
-        <span class="t-kw">&lt;span</span><span class="t-kw">&gt;</span>{trouvee.dateNaissance} · {trouvee.adresse} · {trouvee.telephone}<span class="t-kw">&lt;/span</span><span class="t-kw">&gt;</span>
-        <span class="t-kw">&lt;button</span> class=<span class="t-str">"secondaire"</span> onclick={() =&gt; (enEdition = trouvee)}<span class="t-kw">&gt;</span>Modifier<span class="t-kw">&lt;/button</span><span class="t-kw">&gt;</span>
+    <span class="t-ann">{#if erreur}</span>
+      <span class="t-kw">&lt;div</span> class=<span class="t-str">"alerte erreur"</span> role=<span class="t-str">"alert"</span><span class="t-kw">&gt;</span>
+        <span class="t-kw">&lt;div</span><span class="t-kw">&gt;</span>
+          <span class="t-kw">&lt;strong</span><span class="t-kw">&gt;</span>{erreur.message}<span class="t-kw">&lt;/strong</span><span class="t-kw">&gt;</span>
+          <span class="t-ann">{#if erreur.statut}</span><span class="t-kw">&lt;span</span> class=<span class="t-str">"statut"</span><span class="t-kw">&gt;</span>HTTP {erreur.statut}<span class="t-kw">&lt;/span</span><span class="t-kw">&gt;</span><span class="t-ann">{/if}</span>
+          <span class="t-ann">{#if erreur.details.length &gt; 0}</span>
+            <span class="t-kw">&lt;ul</span><span class="t-kw">&gt;</span>
+              <span class="t-ann">{#each erreur.details as detail}</span>
+                <span class="t-kw">&lt;li</span><span class="t-kw">&gt;</span><span class="t-kw">&lt;code</span><span class="t-kw">&gt;</span>{detail}<span class="t-kw">&lt;/code</span><span class="t-kw">&gt;</span><span class="t-kw">&lt;/li</span><span class="t-kw">&gt;</span>
+              <span class="t-ann">{/each}</span>
+            <span class="t-kw">&lt;/ul</span><span class="t-kw">&gt;</span>
+          <span class="t-ann">{/if}</span>
+        <span class="t-kw">&lt;/div</span><span class="t-kw">&gt;</span>
+        <span class="t-kw">&lt;button</span> class=<span class="t-str">"secondaire"</span> onclick={() =&gt; (erreur = <span class="t-kw">null</span>)}<span class="t-kw">&gt;</span>Fermer<span class="t-kw">&lt;/button</span><span class="t-kw">&gt;</span>
       <span class="t-kw">&lt;/div</span><span class="t-kw">&gt;</span>
-    <span class="t-ann">{:else}</span>
-      <span class="t-kw">&lt;p</span> class=<span class="t-str">"discret"</span><span class="t-kw">&gt;</span>Essayez aussi un id qui n'existe pas, 9999 : le Fault s'affiche en haut de la page.<span class="t-kw">&lt;/p</span><span class="t-kw">&gt;</span>
     <span class="t-ann">{/if}</span>
-  <span class="t-kw">&lt;/section</span><span class="t-kw">&gt;</span>
 
-  <span class="t-kw">&lt;section</span> class=<span class="t-str">"carte large"</span><span class="t-kw">&gt;</span>
-    <span class="t-kw">&lt;div</span> class=<span class="t-str">"titre-ligne"</span><span class="t-kw">&gt;</span>
-      <span class="t-kw">&lt;h2</span><span class="t-kw">&gt;</span>Personnes<span class="t-kw">&lt;/h2</span><span class="t-kw">&gt;</span>
-      <span class="t-kw">&lt;button</span> class=<span class="t-str">"secondaire"</span> onclick={charger}<span class="t-kw">&gt;</span>Actualiser<span class="t-kw">&lt;/button</span><span class="t-kw">&gt;</span>
-    <span class="t-kw">&lt;/div</span><span class="t-kw">&gt;</span>
-    <span class="t-ann">{#if chargement}</span>
-      <span class="t-kw">&lt;p</span> class=<span class="t-str">"vide"</span><span class="t-kw">&gt;</span>Chargement…<span class="t-kw">&lt;/p</span><span class="t-kw">&gt;</span>
-    <span class="t-ann">{:else}</span>
-      <span class="t-kw">&lt;ListePersonnes</span> {personnes} onModifier={(p) =&gt; (enEdition = p)} onSupprimer={supprimer} <span class="t-kw">/&gt;</span>
+    <span class="t-ann">{#if message}</span>
+      <span class="t-kw">&lt;div</span> class=<span class="t-str">"alerte succes"</span> role=<span class="t-str">"status"</span><span class="t-kw">&gt;</span>
+        <span class="t-kw">&lt;span</span><span class="t-kw">&gt;</span>{message}<span class="t-kw">&lt;/span</span><span class="t-kw">&gt;</span>
+        <span class="t-kw">&lt;button</span> class=<span class="t-str">"secondaire"</span> onclick={() =&gt; (message = <span class="t-str">''</span>)}<span class="t-kw">&gt;</span>Fermer<span class="t-kw">&lt;/button</span><span class="t-kw">&gt;</span>
+      <span class="t-kw">&lt;/div</span><span class="t-kw">&gt;</span>
     <span class="t-ann">{/if}</span>
-  <span class="t-kw">&lt;/section</span><span class="t-kw">&gt;</span>
 
-  <span class="t-kw">&lt;section</span> class=<span class="t-str">"carte large"</span><span class="t-kw">&gt;</span>
+    <span class="t-kw">&lt;section</span> class=<span class="t-str">"fiche"</span> class:edition={enEdition !== <span class="t-kw">null</span>}<span class="t-kw">&gt;</span>
+      <span class="t-kw">&lt;h2</span><span class="t-kw">&gt;</span>{enEdition ? `<span class="t-ty">Modifier</span> la personne ${enEdition.id}` : 'Ajouter une personne'}<span class="t-kw">&lt;/h2</span><span class="t-kw">&gt;</span>
+      <span class="t-kw">&lt;FormulairePersonne</span>
+        initiale={enEdition}
+        onEnregistrer={enregistrer}
+        onAnnuler={() =&gt; (enEdition = <span class="t-kw">null</span>)}
+      <span class="t-kw">/&gt;</span>
+    <span class="t-kw">&lt;/section</span><span class="t-kw">&gt;</span>
+
+    <span class="t-kw">&lt;section</span> class=<span class="t-str">"recherche"</span><span class="t-kw">&gt;</span>
+      <span class="t-kw">&lt;h2</span><span class="t-kw">&gt;</span>Rechercher par id<span class="t-kw">&lt;/h2</span><span class="t-kw">&gt;</span>
+      <span class="t-kw">&lt;form</span> onsubmit={rechercher}<span class="t-kw">&gt;</span>
+        <span class="t-kw">&lt;input</span> type=<span class="t-str">"number"</span> min=<span class="t-str">"1"</span> placeholder=<span class="t-str">"par exemple 1"</span> aria-label=<span class="t-str">"Id de la personne"</span> bind:value={idRecherche} <span class="t-kw">/&gt;</span>
+        <span class="t-kw">&lt;button</span> type=<span class="t-str">"submit"</span><span class="t-kw">&gt;</span>Rechercher<span class="t-kw">&lt;/button</span><span class="t-kw">&gt;</span>
+      <span class="t-kw">&lt;/form</span><span class="t-kw">&gt;</span>
+      <span class="t-ann">{#if trouvee}</span>
+        <span class="t-com">&lt;!-- On réutilise la liste, avec une seule personne dedans --&gt;</span>
+        <span class="t-kw">&lt;ListePersonnes</span> personnes={[trouvee]} onModifier={(p) =&gt; (enEdition = p)} onSupprimer={supprimer} <span class="t-kw">/&gt;</span>
+      <span class="t-ann">{:else}</span>
+        <span class="t-kw">&lt;p</span> class=<span class="t-str">"discret"</span><span class="t-kw">&gt;</span>
+          Essayez aussi 9999, un id qui n'existe pas : le serveur répond par un Fault, affiché en haut de la page.
+        <span class="t-kw">&lt;/p</span><span class="t-kw">&gt;</span>
+      <span class="t-ann">{/if}</span>
+    <span class="t-kw">&lt;/section</span><span class="t-kw">&gt;</span>
+
+    <span class="t-kw">&lt;section</span> class=<span class="t-str">"registre"</span><span class="t-kw">&gt;</span>
+      <span class="t-kw">&lt;div</span> class=<span class="t-str">"titre-ligne"</span><span class="t-kw">&gt;</span>
+        <span class="t-kw">&lt;h2</span><span class="t-kw">&gt;</span>Personnes <span class="t-kw">&lt;span</span> class=<span class="t-str">"nombre"</span><span class="t-kw">&gt;</span>{nombre}<span class="t-kw">&lt;/span</span><span class="t-kw">&gt;</span><span class="t-kw">&lt;/h2</span><span class="t-kw">&gt;</span>
+        <span class="t-kw">&lt;button</span> class=<span class="t-str">"secondaire"</span> onclick={charger}<span class="t-kw">&gt;</span>Actualiser<span class="t-kw">&lt;/button</span><span class="t-kw">&gt;</span>
+      <span class="t-kw">&lt;/div</span><span class="t-kw">&gt;</span>
+      <span class="t-ann">{#if chargement}</span>
+        <span class="t-kw">&lt;p</span> class=<span class="t-str">"vide"</span><span class="t-kw">&gt;</span>Chargement…<span class="t-kw">&lt;/p</span><span class="t-kw">&gt;</span>
+      <span class="t-ann">{:else}</span>
+        <span class="t-kw">&lt;ListePersonnes</span> {personnes} onModifier={(p) =&gt; (enEdition = p)} onSupprimer={supprimer} <span class="t-kw">/&gt;</span>
+      <span class="t-ann">{/if}</span>
+    <span class="t-kw">&lt;/section</span><span class="t-kw">&gt;</span>
+  <span class="t-kw">&lt;/main</span><span class="t-kw">&gt;</span>
+
+  <span class="t-kw">&lt;aside</span> class=<span class="t-str">"inspecteur"</span><span class="t-kw">&gt;</span>
     <span class="t-kw">&lt;Inspecteur</span> {echanges} <span class="t-kw">/&gt;</span>
-  <span class="t-kw">&lt;/section</span><span class="t-kw">&gt;</span>
-<span class="t-kw">&lt;/main</span><span class="t-kw">&gt;</span></code></pre></figure>
+  <span class="t-kw">&lt;/aside</span><span class="t-kw">&gt;</span>
+<span class="t-kw">&lt;/div</span><span class="t-kw">&gt;</span></code></pre></figure>
   <p>Par rapport à l'étape 28, seules cinq choses ont changé :</p>
   <ol class="steps-list">
     <li>L'import de <code>soap.ts</code> ajoute <code>surEchange</code> et le type <code>Echange</code> (<code>type</code> devant un nom importé : un import de type, effacé à la compilation).</li>
     <li>L'import du composant <code>Inspecteur</code>.</li>
     <li>Un état de plus : <code>let echanges = $state&lt;Echange[]&gt;([])</code>.</li>
     <li><code>onMount</code> s'abonne aux échanges : chaque nouvel échange est placé en tête (<code>[e, ...echanges]</code>), et l'on garde les huit derniers (<code>slice(0, 8)</code>). On s'abonne <strong>avant</strong> <code>charger()</code>, pour voir aussi le tout premier appel.</li>
-    <li>Une dernière carte, en bas de la page : <code>&lt;Inspecteur {echanges} /&gt;</code>.</li>
+    <li>La page passe en <strong>deux volets</strong> : <code>&lt;div class="deux-volets"&gt;</code> contient l'annuaire (<code>&lt;main&gt;</code>) et un <code>&lt;aside class="inspecteur"&gt;</code> avec <code>&lt;Inspecteur {echanges} /&gt;</code>. Sur un grand écran, l'inspecteur reste à droite ; sur un petit, il passe sous l'annuaire. <code>&lt;aside&gt;</code> signale un contenu à côté du sujet principal.</li>
   </ol>
   <div class="callout tip"><svg class="ico" aria-hidden="true"><use href="#i-bulb"/></svg><div>
     <p class="lbl">Pourquoi s'abonner dans onMount, et renvoyer desabonner ?</p>
@@ -4200,10 +4430,10 @@ ListePersonnes.svelte  (affiche ; n'appelle jamais le service)</code></pre></fig
   <h3>Testez-vous</h3>
   <div class="quiz">
     <details><summary>Pourquoi écrire <code>echanges = [e, ...echanges]</code> plutôt que <code>echanges.unshift(e)</code> ?</summary><p>Les deux marchent avec Svelte 5, qui suit aussi les modifications d'un tableau <code>$state</code>. Mais créer un nouveau tableau rend l'intention évidente (« la liste devient… ») et permet d'enchaîner <code>.slice(0, 8)</code> pour limiter sa taille.</p></details>
-    <details><summary>L'onglet Réseau de <kbd>F12</kbd> montre déjà les échanges. À quoi sert l'inspecteur ?</summary><p>Il reste visible pendant la démonstration, remet le XML en forme, nomme l'opération, et montre aussi les appels qui n'ont jamais abouti (statut « aucune réponse »). Comparez les deux : ce sont exactement les mêmes textes.</p></details>
+    <details><summary>L'onglet Réseau de <kbd>F12</kbd> montre déjà les échanges. À quoi sert l'inspecteur ?</summary><p>Il reste visible pendant la démonstration, remet le XML en forme, nomme l'opération, et montre aussi les appels qui n'ont jamais abouti (tampon « — »). Comparez les deux : ce sont exactement les mêmes textes.</p></details>
   </div>
   <div class="checkpoint"><p class="cp-t"><svg class="ico" aria-hidden="true"><use href="#i-flag"/></svg>Point de contrôle</p>
-    <p>Chaque action fait apparaître son échange, une seule fois. Le <code>Fault</code> de l'id 9999 s'affiche en rouge avec le statut 500. Comparez avec <kbd>F12</kbd> → Réseau → <code>ws</code> → Charge utile et Réponse : ce sont les mêmes textes. Et <code>npm run check</code> répond <code>0 errors and 0 warnings</code>.</p>
+    <p>Chaque action fait apparaître son échange, une seule fois. Le <code>Fault</code> de l'id 9999 arrive avec un tampon rouge « 500 ». Comparez avec <kbd>F12</kbd> → Réseau → <code>ws</code> → Charge utile et Réponse : ce sont les mêmes textes. Et <code>npm run check</code> répond <code>0 errors and 0 warnings</code>.</p>
   </div>
 </section>
 
