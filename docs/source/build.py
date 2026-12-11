@@ -27,6 +27,7 @@ PARTS = {
     "jsonrpc": ("TP 2",              "JSON-RPC · client Vue",             "blue"),
     "grpc":    ("TP 3 · notre exposé", "gRPC · client Angular",           "green"),
     "soap":    ("TP 4 · pas à pas", "SOAP · client Svelte, tout le code expliqué", "violet"),
+    "rest":    ("TP 5 · pas à pas", "REST · client Solid, tout le code expliqué", "red"),
 }
 
 # Captures : nom dans le site -> fichier source dans le dépôt (converti en JPEG si Pillow est installé)
@@ -278,6 +279,35 @@ def hl_svelte(src):
     return "".join(out)
 
 
+PY_KW = set("""and as assert async await break class continue def del elif else except False finally for from
+global if import in is lambda None nonlocal not or pass raise return True try while with yield self""".split())
+
+TOK_PY = re.compile(r'''
+ (?P<tb>[rRbBfF]?"""[\s\S]*?"""|[rRbBfF]?\'\'\'[\s\S]*?\'\'\')
+|(?P<com>\#[^\n]*)
+|(?P<str>[rRbBfF]?"(?:\\.|[^"\\\n])*"|[rRbBfF]?'(?:\\.|[^'\\\n])*')
+|(?P<ann>@[A-Za-z_][\w.]*)
+|(?P<num>\b\d+(?:\.\d+)?\b)
+|(?P<id>[A-Za-z_]\w*)
+|(?P<other>[\s\S])
+''', re.X)
+
+
+def hl_python(src):
+    out = []
+    for m in TOK_PY.finditer(src):
+        k, t = m.lastgroup, m.group()
+        if k in ("tb", "str"):
+            out.append(span("str", t))
+        elif k in ("com", "ann", "num"):
+            out.append(span(k, t))
+        elif k == "id":
+            out.append(span("kw", t) if t in PY_KW else span("ty", t) if t[0].isupper() else esc(t))
+        else:
+            out.append(esc(t))
+    return "".join(out)
+
+
 def hl_md(src):
     lines = []
     for line in src.split("\n"):
@@ -302,11 +332,12 @@ def hl_inline_code(t):
 
 HIGHLIGHT = {"java": hl_java, "ts": hl_ts, "proto": hl_proto, "properties": hl_props, "yaml": hl_yaml,
              "json": hl_json, "xml": hl_xml, "shell": hl_shell, "powershell": hl_shell, "http": hl_http,
-             "log": hl_log, "text": esc, "svelte": hl_svelte, "html": hl_markup, "css": hl_css, "md": hl_md}
+             "log": hl_log, "text": esc, "svelte": hl_svelte, "html": hl_markup, "css": hl_css, "md": hl_md,
+             "python": hl_python, "tsx": hl_ts, "env": hl_props}
 LANG_LABEL = {"java": "Java", "ts": "TypeScript", "proto": "Protobuf", "properties": "Properties", "yaml": "YAML",
               "json": "JSON", "xml": "XML", "shell": "Terminal", "powershell": "PowerShell", "http": "HTTP",
               "log": "Console", "text": "Texte", "svelte": "Svelte", "html": "HTML", "css": "CSS",
-              "md": "Markdown"}
+              "md": "Markdown", "python": "Python", "tsx": "TSX", "env": ".env"}
 
 
 def code_block(code, lang, title):
@@ -409,10 +440,12 @@ def diagram_archi(prefix):
         ("Vue", ":5174 · TP 2", "blue", "JSON-RPC · application/json", "POST /jsonrpc via le proxy Vite", "Spring MVC", ":8082"),
         ("Angular", ":4200 · TP 3", "green", "gRPC-Web · Protobuf", "direct : le serveur autorise CORS", "Armeria gRPC", ":9090"),
         ("Svelte", ":5175 · TP 4", "violet", "SOAP · text/xml", "POST /ws via le proxy Vite", "Spring-WS", ":8083"),
+        ("Solid", ":5176 · TP 5", "red", "REST · application/json", "direct : le serveur autorise CORS", "Django REST", ":8000"),
     ]
     b.append(r.text(22, 36, "frontend (navigateur)", "sv-hand sv-blue", 23, "start"))
-    b.append(r.text(582, 36, "backend (Spring Boot)", "sv-hand sv-blue", 23, "start"))
+    b.append(r.text(582, 36, "backend (Spring Boot, Django)", "sv-hand sv-blue", 23, "start"))
     for i, (front, fsous, c, proto, comment, back, port) in enumerate(lignes):
+        base = "SQLite" if back == "Django REST" else "H2"
         y = 56 + i * 104
         b.append(r.rect(20, y, 210, 76, c))
         b.append(r.text(125, y + 36, front, "sv-hand", fit(front, 190, 28), weight=700))
@@ -425,10 +458,10 @@ def diagram_archi(prefix):
         b.append(r.text(685, y + 60, port, "sv-mono", 13))
         b.append(r.arrow(796, y + 38, 846, y + 38))
         b.append(r.rect(852, y + 12, 128, 52, "gray"))
-        b.append(r.text(916, y + 45, "H2", "sv-hand", 24, weight=700))
-    b.append(r.text(990, 488, "même ressource Personne partout : ajouter, lister, rechercher, modifier, supprimer",
+        b.append(r.text(916, y + 45, base, "sv-hand", fit(base, 110, 24), weight=700))
+    b.append(r.text(990, 592, "même ressource Personne partout : ajouter, lister, rechercher, modifier, supprimer",
                     "sv-hand sv-green", 20, "end"))
-    return svg("0 0 1000 500", "".join(b), "Quatre frontends, quatre services web, la même ressource Personne")
+    return svg("0 0 1000 604", "".join(b), "Cinq frontends, cinq services web, la même ressource Personne")
 
 
 def diagram_http(prefix):
@@ -560,6 +593,17 @@ def diagram_trajet_soap(prefix):
         "Trajet d'un appel SOAP, de la page jusqu'à l'endpoint")
 
 
+def diagram_trajet_rest(prefix):
+    return chain(prefix, 39, [
+        ("Page Solid", "localhost:5176", "blue", "fetch + JSON"),
+        ("CORS", "CorsMiddleware", "yellow", "ajoute Allow-Origin"),
+        ("Routeur DRF", "DefaultRouter", "gray", "méthode + URL"),
+        ("ViewSet", "PersonneViewSet", "green", "list, create, update…"),
+        ("Sérialiseur", "+ SQLite", "red", "valide, lit, écrit"),
+    ], ["GET /api/…", "vers :8000", "list()", "save()"], "la réponse JSON et son statut (200, 201, 204, 400, 404) reviennent par le même chemin",
+        "Trajet d'une requête REST, de la page Solid jusqu'à la base")
+
+
 def diagram_grpc3(prefix):
     r = Rough(41, prefix)
     b = [r.rect(640, 40, 340, 210, "green"), r.text(810, 120, "Armeria · :9090", "sv-hand", 32, weight=700),
@@ -580,7 +624,7 @@ def diagram_grpc3(prefix):
 DIAGRAMS = {"archi": diagram_archi, "http": diagram_http, "couches": diagram_couches,
             "cors_bloque": diagram_cors_bloque, "cors_serveur": diagram_cors_serveur, "cors_proxy": diagram_cors_proxy,
             "trajet_xmlrpc": diagram_trajet_xmlrpc, "trajet_jsonrpc": diagram_trajet_jsonrpc,
-            "trajet_grpc": diagram_trajet_grpc, "trajet_soap": diagram_trajet_soap, "grpc3": diagram_grpc3}
+            "trajet_grpc": diagram_trajet_grpc, "trajet_soap": diagram_trajet_soap, "trajet_rest": diagram_trajet_rest, "grpc3": diagram_grpc3}
 
 
 # ---------------------------------------------------------------------------

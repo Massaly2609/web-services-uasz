@@ -198,6 +198,7 @@
   .fill-violet { fill: var(--violet-soft); } .hatch-violet { stroke: var(--violet); opacity: .38; }
   .fill-orange { fill: var(--orange-soft); } .hatch-orange { stroke: var(--orange); opacity: .38; }
   .fill-yellow { fill: var(--yellow-soft); } .hatch-yellow { stroke: var(--yellow-hatch); opacity: .45; }
+  .fill-red { fill: var(--red-soft); } .hatch-red { stroke: var(--red); opacity: .38; }
   .sv-hand { font-family: var(--font-hand); fill: var(--ink); } .sv-ui { font-family: var(--font-body); fill: var(--muted); }
   .sv-mono { font-family: var(--font-mono); fill: var(--ink-2); }
   .sv-blue { fill: var(--blue); } .sv-green { fill: var(--green); } .sv-orange { fill: var(--orange); } .sv-violet { fill: var(--violet); }
@@ -218,12 +219,12 @@
   .part-head:first-child { margin-top: 0; }
   .part-head h3 { font: 800 1.35rem/1.2 var(--font-head); margin: 0; text-wrap: balance; }
   .pill.tag-blue { background: var(--blue-soft); } .pill.tag-orange { background: var(--orange-soft); }
-  .pill.tag-green { background: var(--green-soft); } .pill.tag-violet { background: var(--violet-soft); }
+  .pill.tag-green { background: var(--green-soft); } .pill.tag-violet { background: var(--violet-soft); } .pill.tag-red { background: var(--red-soft); }
   .side-part { display: flex; align-items: center; gap: 9px; margin: 18px 8px 4px; font: 700 22px/1.1 var(--font-hand); color: var(--blue); }
   .side-part:first-child { margin-top: 2px; }
   .dot { width: 13px; height: 13px; border: 2px solid var(--line); border-radius: 50%; flex: none; }
   .dot-blue { background: var(--blue-soft); } .dot-orange { background: var(--orange-soft); }
-  .dot-green { background: var(--green-soft); } .dot-violet { background: var(--violet-soft); }
+  .dot-green { background: var(--green-soft); } .dot-violet { background: var(--violet-soft); } .dot-red { background: var(--red-soft); }
   .verb.wide { min-width: 6.6em; }
   .verb.vio { color: var(--violet); background: var(--violet-soft); }
   .routes .small { margin-left: auto; white-space: nowrap; }
@@ -231,9 +232,9 @@
   .goal b { display: block; font-family: var(--font-head); font-weight: 800; }
   .quiz { display: grid; gap: 12px; margin: 18px 0 8px; }
   .quiz details { background: var(--card); border: 2px solid var(--line); border-radius: var(--r-sm); box-shadow: 3px 3px 0 var(--shadow); padding: 12px 16px; }
-  .quiz summary { cursor: pointer; font-weight: 650; list-style: none; display: flex; gap: 12px; align-items: center; }
+  .quiz summary { cursor: pointer; font-weight: 650; list-style: none; display: block; position: relative; padding-left: 40px; min-height: 28px; }
   .quiz summary::-webkit-details-marker { display: none; }
-  .quiz summary::before { content: "?"; display: grid; place-items: center; flex: none; width: 28px; height: 28px; border: 2px solid var(--line); border-radius: 50%; background: var(--yellow); color: #1E1E1E; font: 800 14px/1 var(--font-body); }
+  .quiz summary::before { content: "?"; position: absolute; left: 0; top: -2px; display: grid; place-items: center; flex: none; width: 28px; height: 28px; border: 2px solid var(--line); border-radius: 50%; background: var(--yellow); color: #1E1E1E; font: 800 14px/1 var(--font-body); }
   .quiz details[open] summary::before { content: "\2713"; background: var(--green-soft); color: var(--green); border-color: var(--green); }
   .quiz details p { margin: 10px 0 2px 40px; color: var(--ink-2); max-width: 70ch; }
 </style>
@@ -273,12 +274,12 @@
     <div class="hero">
       <div>
         <p class="hand">Cours et TP guidés · Web Services · UASZ</p>
-        <h1>Branchez un frontend sur quatre services web</h1>
-        <p class="lede">D'abord le cours : ce qui circule entre un frontend et un backend, pourquoi le navigateur bloque parfois, quels fichiers régler. Ensuite les TP pas à pas : XML-RPC avec React, JSON-RPC avec Vue, gRPC avec Angular, puis SOAP avec Svelte, construit fichier par fichier avec tout le code expliqué. Le code affiché est celui du dépôt, testé avec Postman.</p>
+        <h1>Branchez un frontend sur cinq services web</h1>
+        <p class="lede">D'abord le cours : ce qui circule entre un frontend et un backend, pourquoi le navigateur bloque parfois, quels fichiers régler. Ensuite les TP pas à pas : XML-RPC avec React, JSON-RPC avec Vue, gRPC avec Angular, puis SOAP avec Svelte et REST avec Solid, construits fichier par fichier avec tout le code expliqué. Le code affiché est celui du dépôt, testé avec Postman.</p>
         <div class="pills">
           <span class="pill yellow"><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg><!--NB_ETAPES--> étapes · environ <!--DUREE--></span>
-          <span class="pill">Spring Boot 4.1 · Java 21</span>
-          <span class="pill">React · Vue · Angular</span>
+          <span class="pill">Spring Boot 4.1 · Django 6.1</span>
+          <span class="pill">React · Vue · Angular · Svelte · Solid</span>
           <span class="pill">Testé avec Postman</span>
         </div>
         <div class="cta">
@@ -287,15 +288,16 @@
         </div>
       </div>
       <aside class="card result">
-        <h2>Les quatre services</h2>
-        <p>Une même ressource <code>Personne</code>, quatre façons de l'exposer :</p>
+        <h2>Les cinq services</h2>
+        <p>Une même ressource <code>Personne</code>, cinq façons de l'exposer :</p>
         <ul class="routes">
           <li><span class="verb put wide">XML-RPC</span><code>:8081/RPC2</code><span class="small">client React</span></li>
           <li><span class="verb get wide">JSON-RPC</span><code>:8082/jsonrpc</code><span class="small">client Vue</span></li>
           <li><span class="verb post wide">gRPC</span><code>:9090</code><span class="small">client Angular</span></li>
           <li><span class="verb vio wide">SOAP</span><code>:8083/ws</code><span class="small">Svelte, pas à pas</span></li>
+          <li><span class="verb del wide">REST</span><code>:8000/api</code><span class="small">Solid, pas à pas</span></li>
         </ul>
-        <p class="small">Partout les mêmes méthodes : ajouter, lister, rechercher, modifier, supprimer. Base H2 en mémoire : rien à installer.</p>
+        <p class="small">Partout les mêmes opérations : ajouter, lister, rechercher, modifier, supprimer. Bases H2 en mémoire, et SQLite (un simple fichier) pour REST : rien à installer.</p>
       </aside>
     </div>
   </div>
@@ -308,7 +310,7 @@
         <div class="goal"><span class="chk"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span><span>Comprendre l'origine et CORS, et choisir entre une configuration CORS et un proxy.</span></div>
         <div class="goal"><span class="chk"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span><span>Ranger le code de connexion en couches : composant, store, service, client.</span></div>
         <div class="goal"><span class="chk"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span><span>Tester un service web avec Postman avant d'écrire la moindre ligne de frontend.</span></div>
-        <div class="goal"><span class="chk"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span><span>Écrire un client XML-RPC, JSON-RPC et gRPC-Web, en sachant ce que fait chaque ligne.</span></div>
+        <div class="goal"><span class="chk"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span><span>Écrire un client XML-RPC, JSON-RPC, gRPC-Web, SOAP et REST, en sachant ce que fait chaque ligne.</span></div>
         <div class="goal"><span class="chk"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span><span>Trouver pourquoi une connexion ne marche pas, en cinq vérifications.</span></div>
       </div>
     </div>
@@ -339,7 +341,7 @@
 <section class="step" data-step="1" data-part="cours" data-title="Avant de commencer" data-min="5" hidden>
   <p class="eyebrow">Étape 1 <span class="pill">5 min</span></p>
   <h2>Avant de commencer</h2>
-  <p>Ce guide a deux moitiés. <strong>Le cours</strong> (étapes 1 à 9) explique la mécanique : ce qui circule entre un frontend et un backend, pourquoi le navigateur bloque parfois la réponse, et quels fichiers régler. <strong>Les TP</strong> (étapes 10 à 24) appliquent ce cours à chaque service web du semestre, avec le vrai code du dépôt <code>web-services-uasz</code>.</p>
+  <p>Ce guide a deux moitiés. <strong>Le cours</strong> (étapes 1 à 9) explique la mécanique : ce qui circule entre un frontend et un backend, pourquoi le navigateur bloque parfois la réponse, et quels fichiers régler. <strong>Les TP</strong> (étapes 10 à 38) appliquent ce cours à chaque service web du semestre, avec le vrai code du dépôt <code>web-services-uasz</code>.</p>
   <p>L'objectif n'est pas de recopier : c'est de pouvoir réexpliquer chaque connexion à un camarade, sans l'ordinateur.</p>
 
   <h3>Ce que vous allez relier</h3>
@@ -351,6 +353,7 @@
       <tr><td>2</td><td>JSON-RPC 2.0 (TP du professeur)</td><td>Spring Boot MVC, port <code>8082</code></td><td>Vue 3, port <code>5174</code></td><td>14 à 17</td></tr>
       <tr><td>3</td><td>gRPC (notre exposé)</td><td>Spring Boot + Armeria, port <code>9090</code></td><td>Angular 21, port <code>4200</code></td><td>18 à 22</td></tr>
       <tr><td>4</td><td>SOAP</td><td>Spring Web Services, port <code>8083</code></td><td>Svelte 5, port <code>5175</code> (vous le codez)</td><td>23 à 30</td></tr>
+      <tr><td>5</td><td>REST</td><td>Django REST Framework, port <code>8000</code></td><td>SolidJS 2, port <code>5176</code> (vous le codez)</td><td>31 à 38</td></tr>
     </tbody>
   </table></div>
 
@@ -358,6 +361,7 @@
   <ul>
     <li>Un <strong>JDK 21</strong>. Dans IntelliJ : <strong>File → Project Structure → SDK</strong>.</li>
     <li><strong>Node.js 20.19</strong> ou plus récent. Vérifiez avec <code>node -v</code> dans un terminal.</li>
+    <li><strong>Python 3.12</strong> ou plus récent, pour le backend REST (TP 5). Vérifiez avec <code>python --version</code>.</li>
     <li><strong>IntelliJ IDEA</strong> pour les backends, <strong>VS Code</strong> ou IntelliJ pour les frontends.</li>
     <li><strong>Postman</strong>, version de bureau : la version web ne sait pas faire de gRPC vers <code>localhost</code>.</li>
     <li>Environ <strong>1 h 15</strong> pour le cours, puis 30 à 45 minutes par TP.</li>
@@ -370,6 +374,7 @@ web-services-uasz/
 ├── 02-json-rpc/   backend/ (Spring Boot)    frontend/ (Vue)       postman/
 ├── 03-grpc/       proto/   backend/ (Armeria)   frontend/ (Angular)   docs/   expose/
 ├── 04-soap/       SOAP/ (le backend fourni)   frontend/ (Svelte, étapes 24 à 29)   postman/
+├── 05-rest/       backend/ (Django, fourni)   frontend/ (Solid, étapes 32 à 36)    postman/
 └── docs/          ce site : source/guide.html (le texte) et source/build.py (le générateur)
 <!--/SNIP-->
   <div class="callout warn"><svg class="ico" aria-hidden="true"><use href="#i-alert"/></svg><div>
@@ -464,9 +469,9 @@ Content-Type: application/json
   <p>L'en-tête <code>Content-Type</code> annonce ce qu'il y a dans le corps : <code>application/json</code>, <code>text/xml</code>, <code>application/grpc-web+proto</code>… Le serveur s'en sert pour choisir comment lire le corps. Un mauvais type donne souvent une erreur <code>415 Unsupported Media Type</code>.</p>
 
   <h3>3. Le contrat</h3>
-  <p>Les noms exacts des méthodes et des champs, et leurs types. <code>Personne.ajouter</code> et non <code>ajouter</code> ; <code>dateNaissance</code> et non <code>dateNaissancee</code> (la coquille du sujet de TP JSON-RPC, étape 15) ; une date au format <code>2000-05-15</code> et non <code>15/05/2000</code>. Selon le service, le contrat est écrit dans la documentation (XML-RPC, JSON-RPC), dans un fichier <code>.proto</code> (gRPC) ou dans un WSDL (SOAP).</p>
+  <p>Les noms exacts des méthodes et des champs, et leurs types. <code>Personne.ajouter</code> et non <code>ajouter</code> ; <code>dateNaissance</code> et non <code>dateNaissancee</code> (la coquille du sujet de TP JSON-RPC, étape 15) ; une date au format <code>2000-05-15</code> et non <code>15/05/2000</code>. Selon le service, le contrat est écrit dans la documentation (XML-RPC, JSON-RPC), dans un fichier <code>.proto</code> (gRPC), dans un WSDL (SOAP) ou dans un document OpenAPI (REST).</p>
 
-  <h3>Vos quatre projets, côte à côte</h3>
+  <h3>Vos cinq projets, côte à côte</h3>
   <div class="table-wrap"><table>
     <thead><tr><th>Projet</th><th>Le backend écoute</th><th>Chemin</th><th>Content-Type</th><th>Corps</th><th>Client</th></tr></thead>
     <tbody>
@@ -474,6 +479,7 @@ Content-Type: application/json
       <tr><td>JSON-RPC</td><td><code>:8082</code></td><td><code>/jsonrpc</code></td><td><code>application/json</code></td><td>enveloppe JSON-RPC</td><td>Vue <code>:5174</code></td></tr>
       <tr><td>gRPC</td><td><code>:9090</code></td><td><code>/uasz.personne.v1.PersonneService/Lister</code></td><td><code>application/grpc-web+proto</code></td><td>Protobuf binaire</td><td>Angular <code>:4200</code></td></tr>
       <tr><td>SOAP</td><td><code>:8083</code></td><td><code>/ws</code></td><td><code>text/xml</code></td><td><code>&lt;soapenv:Envelope&gt;</code></td><td>Svelte <code>:5175</code></td></tr>
+      <tr><td>REST</td><td><code>:8000</code></td><td><code>/api/personnes</code>, <code>/api/personnes/3</code></td><td><code>application/json</code></td><td>la ressource en JSON (aucun pour GET et DELETE)</td><td>Solid <code>:5176</code></td></tr>
     </tbody>
   </table></div>
   <div class="callout info"><svg class="ico" aria-hidden="true"><use href="#i-info"/></svg><div>
@@ -481,7 +487,7 @@ Content-Type: application/json
     <p>Le serveur Apache XML-RPC accepte n'importe quel chemin. <code>/RPC2</code> est une convention héritée des premiers serveurs XML-RPC ; le client React l'utilise pour que le proxy (étape 6) sache quelles requêtes relayer.</p>
   </div></div>
   <div class="checkpoint"><p class="cp-t"><svg class="ico" aria-hidden="true"><use href="#i-flag"/></svg>Point de contrôle</p>
-    <p>Pour chacun des quatre projets, vous savez dire sur quel port écoute le backend, quel chemin il attend et quel <code>Content-Type</code> il comprend.</p>
+    <p>Pour chacun des cinq projets, vous savez dire sur quel port écoute le backend, quel chemin il attend et quel <code>Content-Type</code> il comprend.</p>
   </div>
 </section>
 
@@ -3742,6 +3748,1903 @@ git push
   </div>
   <div class="checkpoint"><p class="cp-t"><svg class="ico" aria-hidden="true"><use href="#i-flag"/></svg>Point de contrôle final</p>
     <p>La consigne du TP est remplie : le serveur expose la ressource <code>Personne</code>, la collection Postman passe ses tests, et un client écrit dans une autre technologie que le serveur (Svelte et TypeScript, pas Java) fait les cinq opérations. Vous savez réexpliquer chaque partie de <code>soap.ts</code>.</p>
+  </div>
+</section>
+
+<!-- ------------------------------------------------------------------ 31 -->
+<section class="step" data-step="31" data-part="rest" data-title="Le backend REST fourni" data-min="30" hidden>
+  <p class="eyebrow">Étape 31 <span class="pill">30 min</span> <span class="pill tag-red">TP 5 · REST</span></p>
+  <h2>Le backend REST fourni</h2>
+  <p>Le backend est dans <code>05-rest/backend</code>. Pour la première fois, il n'est pas écrit en Java : c'est du <strong>Python</strong>, avec <strong>Django</strong> et <strong>Django REST Framework</strong> (DRF). La méthode ne change pas : on lit l'adresse, le format et le contrat, on teste avec Postman, et seulement ensuite on écrit le client.</p>
+  <div class="callout info"><svg class="ico" aria-hidden="true"><use href="#i-info"/></svg><div>
+    <p class="lbl">Comment suivre ce TP (étapes 31 à 38)</p>
+    <p>Comme pour SOAP, tout le code est donné, fichier par fichier, et il a été testé tel quel contre ce backend. Pour chaque fichier : <strong>1.</strong> créez-le à l'emplacement écrit en haut du bloc ; <strong>2.</strong> cliquez sur <strong>Copier</strong>, collez, enregistrez ; <strong>3.</strong> lisez l'explication qui suit, c'est elle qui vous permettra de présenter le TP ; <strong>4.</strong> faites la vérification avant de passer à la suite. Les questions « Testez-vous » vérifient que vous savez réexpliquer ce que vous avez copié.</p>
+  </div></div>
+  <!--DIAGRAM name="trajet_rest"-->
+
+  <h3>REST en une idée : une ressource, une adresse</h3>
+  <p>Dans les quatre TP précédents, toutes les requêtes partaient vers <strong>une seule URL</strong> (<code>/RPC2</code>, <code>/jsonrpc</code>, <code>/ws</code>) et c'était le corps qui disait quoi faire : <code>Personne.ajouter</code>, <code>&lt;p:ajouterPersonneRequest&gt;</code>… REST fait l'inverse. <strong>Chaque personne a sa propre URL</strong> (c'est une <em>ressource</em>), et c'est la <strong>méthode HTTP</strong> qui dit ce qu'on veut en faire. Le corps ne contient que les données.</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Opération</th><th>Requête</th><th>Corps envoyé</th><th>Réponse si tout va bien</th></tr></thead>
+    <tbody>
+      <tr><td>Lister</td><td><span class="verb get">GET</span> <code>/api/personnes</code></td><td>aucun</td><td><code>200 OK</code>, un tableau JSON</td></tr>
+      <tr><td>Rechercher (texte)</td><td><span class="verb get">GET</span> <code>/api/personnes?search=zig</code></td><td>aucun</td><td><code>200 OK</code>, le tableau filtré</td></tr>
+      <tr><td>Rechercher (id)</td><td><span class="verb get">GET</span> <code>/api/personnes/3</code></td><td>aucun</td><td><code>200 OK</code>, un objet (<code>404</code> s'il n'existe pas)</td></tr>
+      <tr><td>Ajouter</td><td><span class="verb post">POST</span> <code>/api/personnes</code></td><td>les cinq champs</td><td><code>201 Created</code>, l'objet créé, avec son <code>id</code></td></tr>
+      <tr><td>Modifier (tout)</td><td><span class="verb put">PUT</span> <code>/api/personnes/3</code></td><td>les cinq champs</td><td><code>200 OK</code>, l'objet modifié</td></tr>
+      <tr><td>Modifier (une partie)</td><td><span class="verb put">PATCH</span> <code>/api/personnes/3</code></td><td>les champs à changer</td><td><code>200 OK</code>, l'objet modifié</td></tr>
+      <tr><td>Supprimer</td><td><span class="verb del">DELETE</span> <code>/api/personnes/3</code></td><td>aucun</td><td><code>204 No Content</code>, corps vide</td></tr>
+    </tbody>
+  </table></div>
+  <p>Deux adresses suffisent : la <strong>collection</strong> <code>/api/personnes</code> et l'<strong>élément</strong> <code>/api/personnes/{id}</code>. Et le statut HTTP n'est plus toujours 200 : il fait partie de la réponse (<code>201</code> « créé », <code>204</code> « rien à renvoyer », <code>404</code> « cette ressource n'existe pas »).</p>
+
+  <h3>1. Lancer le backend</h3>
+  <p>Il faut <strong>Python 3.12</strong> ou plus récent (Django 6.1 l'exige). Vérifiez dans un terminal : <code>python --version</code>. Si la commande ouvre le Microsoft Store, Python n'est pas installé : prenez-le sur <a href="https://www.python.org/downloads/">python.org</a> en cochant <strong>Add python.exe to PATH</strong>.</p>
+  <p>Une seule chose manque à ce backend : la liste de ses dépendances. Créez <code>05-rest/backend/requirements.txt</code> :</p>
+<!--SNIP lang="text" title="05-rest/backend/requirements.txt"-->
+Django==6.1.4
+djangorestframework==3.18.3
+django-cors-headers==4.9.0
+drf-spectacular==0.30.0
+<!--/SNIP-->
+  <ul>
+    <li><strong>Django</strong> : le framework web (URLs, base de données, administration). <strong>djangorestframework</strong> (DRF) : ce qui transforme Django en API REST (JSON, sérialiseurs, routeur, codes HTTP).</li>
+    <li><strong>django-cors-headers</strong> : ajoute les en-têtes CORS aux réponses. C'est lui qui permettra au navigateur d'appeler le backend sans proxy (étape 32). <strong>drf-spectacular</strong> : génère le contrat OpenAPI et la page Swagger.</li>
+    <li><code>==6.1.4</code> fige la version : tout le monde installe exactement ce qui a été testé. C'est le rôle que joue <code>pom.xml</code> pour Maven, ou <code>package-lock.json</code> pour npm.</li>
+  </ul>
+  <p>Puis, dans un terminal ouvert dans <code>web-services-uasz</code> :</p>
+<!--SNIP lang="powershell" title="Terminal, dans web-services-uasz"-->
+cd 05-rest\backend
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe manage.py migrate
+.\.venv\Scripts\python.exe manage.py runserver
+<!--/SNIP-->
+  <ul>
+    <li><code>python -m venv .venv</code> crée un <strong>environnement virtuel</strong> : un dossier <code>.venv</code> qui contient un Python à part, avec ses propres paquets. Les bibliothèques de ce TP n'iront pas se mélanger avec celles d'un autre projet. C'est l'équivalent de <code>node_modules/</code>. <em>Le dossier <code>.venv</code> existe déjà ? Sautez seulement cette ligne : la suivante répondra <code>Requirement already satisfied</code> pour ce qui est déjà installé.</em></li>
+    <li><code>.\.venv\Scripts\python.exe -m pip install -r requirements.txt</code> : le <code>pip</code> <strong>de l'environnement</strong> télécharge les quatre paquets (et ce dont ils dépendent). On appelle directement <code>.\.venv\Scripts\python.exe</code> : pas besoin d'« activer » l'environnement avec <code>Activate.ps1</code>, que PowerShell bloque souvent (« l'exécution de scripts est désactivée »).</li>
+    <li><code>manage.py migrate</code> crée la base <strong>SQLite</strong> (<code>db.sqlite3</code>, un simple fichier) et sa table des personnes. Si le fichier existe déjà, la commande ne fait rien de plus : vos données restent. À la différence des TP précédents (H2 en mémoire), <strong>les données survivent à un redémarrage</strong>.</li>
+    <li><code>manage.py runserver</code> démarre le serveur de développement sur <code>http://127.0.0.1:8000</code>. Laissez ce terminal ouvert ; <kbd>Ctrl</kbd> + <kbd>C</kbd> l'arrête.</li>
+  </ul>
+<!--SNIP lang="log" title="Terminal : le serveur est prêt"-->
+Watching for file changes with StatReloader
+Performing system checks...
+
+System check identified no issues (0 silenced).
+Django version 6.1.4, using settings 'config.settings'
+Starting WSGI development server at http://127.0.0.1:8000/
+Quit the server with CTRL-BREAK.
+
+WARNING: This is a development server. Do not use it in a production setting.
+<!--/SNIP-->
+  <p>Le serveur écoute sur <code>127.0.0.1</code>, l'adresse IPv4 de votre machine. Retenez-la : c'est elle que le client utilisera. Le <code>WARNING</code> est normal : ce serveur est fait pour développer, pas pour la production. <code>StatReloader</code> : il redémarre seul quand vous modifiez un fichier <code>.py</code>.</p>
+  <p>Dans un <strong>second</strong> terminal, lancez les tests du backend :</p>
+<!--SNIP lang="powershell" title="Second terminal, dans 05-rest/backend"-->
+.\.venv\Scripts\python.exe manage.py test
+<!--/SNIP-->
+  <p>Résultat attendu : <code>Found 6 test(s).</code>, puis <code>Ran 6 tests</code> et <code>OK</code>. Ces tests créent leur propre base temporaire : ils ne touchent pas à vos données.</p>
+
+  <h3>2. Le code, du modèle jusqu'à l'URL</h3>
+  <p>Cinq petits fichiers, dans l'ordre où une donnée les traverse. Ouvrez <code>05-rest/backend</code> dans VS Code ou PyCharm pour les suivre.</p>
+<!--CODE path="05-rest/backend/personnes/models.py" lines="4-16" lang="python" title="05-rest/backend/personnes/models.py (extrait)"-->
+  <p>Le <strong>modèle</strong> : une classe Python = une table SQLite. Chaque attribut est une colonne, avec son type (<code>CharField</code> = texte limité, <code>DateField</code> = date). L'<code>id</code> n'est pas écrit : Django l'ajoute tout seul, en nombre auto-incrémenté. <code>ordering = ['id']</code> : la liste sort toujours dans l'ordre de création.</p>
+<!--CODE path="05-rest/backend/personnes/serializers.py" lines="6-12" lang="python" title="05-rest/backend/personnes/serializers.py (extrait)"-->
+  <p>Le <strong>sérialiseur</strong> fait le pont entre un objet <code>Personne</code> et du JSON, dans les deux sens. Il <strong>valide</strong> aussi ce qui arrive, à partir du modèle : texte vide refusé, plus de 100 caractères refusés (<code>max_length=100</code>), date qui n'est pas au format <code>AAAA-MM-JJ</code> refusée. Ses messages sont en français, car <code>settings.py</code> contient <code>LANGUAGE_CODE = 'fr-fr'</code>. <code>read_only_fields = ['id']</code> : un <code>id</code> envoyé par le client est ignoré, c'est le serveur qui décide.</p>
+<!--CODE path="05-rest/backend/personnes/views.py" lines="28-51" lang="python" title="05-rest/backend/personnes/views.py (extrait)"-->
+  <ul>
+    <li><code>ModelViewSet</code> fournit d'un coup <strong>six actions</strong> : <code>list</code>, <code>create</code>, <code>retrieve</code>, <code>update</code>, <code>partial_update</code> et <code>destroy</code>. Le fichier n'en écrit aucune : il dit seulement quel sérialiseur utiliser et quelles personnes on manipule.</li>
+    <li><code>get_queryset()</code> ajoute la recherche : avec <code>?search=zig</code> (ou <code>?q=zig</code>), on garde les personnes dont le nom, le prénom, l'adresse <strong>ou</strong> le téléphone contient « zig », sans tenir compte des majuscules (<code>icontains</code>). Si le terme est un nombre, on garde aussi la personne de cet <code>id</code>.</li>
+    <li>Au-dessus de la classe (lignes 9 à 27, non montrées), <code>@extend_schema_view</code> ne change pas le comportement : il donne un titre à chaque action dans la page Swagger.</li>
+  </ul>
+<!--CODE path="05-rest/backend/personnes/urls.py" lines="1-8" lang="python" title="05-rest/backend/personnes/urls.py"-->
+  <p>Le <strong>routeur</strong> fabrique les URL et les associe aux actions, selon la méthode HTTP :</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>URL</th><th>GET</th><th>POST</th><th>PUT</th><th>PATCH</th><th>DELETE</th></tr></thead>
+    <tbody>
+      <tr><td><code>personnes</code> (la collection)</td><td><code>list</code></td><td><code>create</code></td><td>405</td><td>405</td><td>405</td></tr>
+      <tr><td><code>personnes/&lt;id&gt;</code> (un élément)</td><td><code>retrieve</code></td><td>405</td><td><code>update</code></td><td><code>partial_update</code></td><td><code>destroy</code></td></tr>
+    </tbody>
+  </table></div>
+  <p><code>trailing_slash=False</code> : les URL n'ont <strong>pas</strong> de barre oblique finale. <code>/api/personnes/</code> n'existe pas et répond 404. C'est le piège le plus fréquent avec ce backend.</p>
+<!--CODE path="05-rest/backend/config/urls.py" lines="5-10" lang="python" title="05-rest/backend/config/urls.py (extrait)"-->
+  <p>Les URL du routeur sont montées sous <code>api/</code> : d'où <code>/api/personnes</code>. Les deux dernières lignes publient le contrat <strong>OpenAPI</strong> (<code>/api/schema/</code>) et la page <strong>Swagger</strong> qui le rend cliquable (<code>/api/docs/</code>).</p>
+<!--CODE path="05-rest/backend/config/settings.py" lines="126-130" lang="python" title="05-rest/backend/config/settings.py (extrait)"-->
+  <p><code>CORS_ALLOW_ALL_ORIGINS = True</code> : le backend répond à toute page web, quelle que soit son origine, avec l'en-tête <code>Access-Control-Allow-Origin: *</code>. Avec <code>'corsheaders'</code> dans <code>INSTALLED_APPS</code> et <code>CorsMiddleware</code> en tête de <code>MIDDLEWARE</code> (lignes 41 et 47), c'est tout ce qu'il faut pour que le navigateur accepte les réponses (étape 6 du cours). On le vérifiera à l'étape 32, et on le cassera exprès à l'étape 37.</p>
+
+  <h3>3. Trois façons de regarder l'API dans le navigateur</h3>
+  <ol class="steps-list">
+    <li><code>http://127.0.0.1:8000/api/personnes</code> : une page HTML s'affiche, avec la liste et un formulaire en bas. C'est l'<strong>API navigable</strong> de DRF : le navigateur envoie <code>Accept: text/html</code>, alors DRF habille la même réponse en page web. Le formulaire du bas envoie un vrai <code>POST</code>.</li>
+    <li><code>http://127.0.0.1:8000/api/personnes?format=json</code> : le JSON brut, tel que le client le recevra.</li>
+    <li><code>http://127.0.0.1:8000/api/docs/</code> : la page <strong>Swagger</strong>. Chaque route y est décrite ; <strong>Try it out</strong> puis <strong>Execute</strong> envoie la requête et montre la réponse. Le contrat qu'elle affiche est sur <code>/api/schema/</code>.</li>
+  </ol>
+  <div class="table-wrap"><table>
+    <thead><tr><th></th><th>SOAP</th><th>gRPC</th><th>REST (ce backend)</th></tr></thead>
+    <tbody>
+      <tr><td>Le contrat</td><td>WSDL (XML), à partir d'un XSD</td><td><code>.proto</code></td><td><strong>OpenAPI</strong> (YAML ou JSON), facultatif</td></tr>
+      <tr><td>Qui l'écrit</td><td>le développeur (XSD)</td><td>le développeur</td><td>généré à partir du code par drf-spectacular</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>4. Tester avec Postman : la collection toute prête</h3>
+  <p>La collection du TP contient seize requêtes, avec des tests automatiques. Elle a été rejouée sur ce backend : <strong>16 requêtes, 39 tests réussis</strong>.</p>
+  <p><a class="btn" href="postman/REST_Gestion_Personnes.postman_collection.json" download>Télécharger la collection Postman</a></p>
+  <ol class="steps-list">
+    <li>Dans Postman : <strong>Import</strong>, puis glissez le fichier téléchargé. Ou bien <strong>Import → Link</strong> et collez l'adresse <code>https://massaly2609.github.io/web-services-uasz/postman/REST_Gestion_Personnes.postman_collection.json</code>.</li>
+    <li>La collection apparaît avec deux dossiers : <strong>1. Scénario CRUD</strong> et <strong>2. Erreurs</strong>. Ouvrez « Ajouter une personne » : méthode <code>POST</code>, URL <code>{{baseUrl}}/api/personnes</code>, onglet <strong>Body</strong> → <strong>raw</strong> → <strong>JSON</strong>. Cliquez sur <strong>Send</strong>.</li>
+    <li>Puis lancez toute la collection : clic droit → <strong>Run collection</strong> → <strong>Run</strong>. Tout doit être vert.</li>
+    <li>Gardez le fichier : à l'étape 38, vous le rangerez dans <code>05-rest/postman/</code>.</li>
+  </ol>
+
+  <h3>5. Les échanges, à lire de près</h3>
+  <p>Voici l'ajout, puis la réponse réelle du serveur (en-têtes de sécurité de Django retirés) :</p>
+<!--SNIP lang="http" title="Requête : ajouter une personne"-->
+POST /api/personnes HTTP/1.1
+Host: 127.0.0.1:8000
+Content-Type: application/json
+Accept: application/json
+
+{
+  "nom": "Diop",
+  "prenom": "Amadou",
+  "dateNaissance": "2000-05-15",
+  "adresse": "Ziguinchor, Boucotte",
+  "telephone": "771234567"
+}
+<!--/SNIP-->
+<!--SNIP lang="http" title="Réponse réelle du serveur (201)"-->
+HTTP/1.1 201 Created
+Content-Type: application/json
+Allow: GET, POST, HEAD, OPTIONS
+Vary: Accept, Cookie, origin
+
+{"id":12,"nom":"Diop","prenom":"Amadou","dateNaissance":"2000-05-15","adresse":"Ziguinchor, Boucotte","telephone":"771234567"}
+<!--/SNIP-->
+  <ul>
+    <li><code>201 Created</code>, et non 200 : une ressource a été créée. Le corps la renvoie <strong>entière</strong>, avec l'<code>id</code> choisi par le serveur. Le client n'a pas besoin de la relire.</li>
+    <li><code>Allow</code> : les méthodes acceptées sur cette URL. Sur <code>/api/personnes/12</code>, ce serait <code>GET, PUT, PATCH, DELETE, HEAD, OPTIONS</code>.</li>
+    <li><code>Vary: Accept, …</code> : la réponse dépend de l'en-tête <code>Accept</code> (JSON pour Postman, HTML pour le navigateur). C'est l'API navigable du point 3.</li>
+  </ul>
+  <p>Les autres opérations changent la méthode et l'URL, et presque rien d'autre :</p>
+<!--SNIP lang="http" title="Les quatre autres opérations, et leur réponse"-->
+GET /api/personnes                → 200  [{"id":1,"nom":"Diallo",…}, {"id":2,…}]
+GET /api/personnes?search=zig     → 200  [{"id":1,…,"adresse":"Ziguinchor",…}, …]
+GET /api/personnes/12             → 200  {"id":12,"nom":"Diop",…}
+PUT /api/personnes/12  {5 champs} → 200  {"id":12,"nom":"Diop","prenom":"Amadou Lamine",…}
+DELETE /api/personnes/12          → 204  (corps vide, Content-Length: 0)
+<!--/SNIP-->
+
+  <h3>6. Les erreurs : c'est le statut qui parle</h3>
+  <p>En XML-RPC et JSON-RPC, une erreur arrivait avec un <code>200</code> ; en SOAP, avec un <code>500</code> et un <code>Fault</code>. En REST, <strong>chaque sorte d'erreur a son code HTTP</strong>, et DRF met une explication dans le corps. Toutes ces lignes sont dans le dossier « 2. Erreurs » de la collection :</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Cause</th><th>Statut</th><th>Corps reçu</th></tr></thead>
+    <tbody>
+      <tr><td>id inconnu (GET, PUT, PATCH, DELETE)</td><td><code>404</code></td><td><code>{"detail":"Aucun objet Personne ne correspond à cette requête."}</code></td></tr>
+      <tr><td>id qui n'est pas un nombre : <code>/api/personnes/abc</code></td><td><code>404</code></td><td><code>{"detail":"Non trouvé."}</code></td></tr>
+      <tr><td>champ vide, champ absent, date <code>15/05/2000</code>, texte trop long</td><td><code>400</code></td><td>un tableau de messages <strong>par champ</strong> : <code>{"nom":["Ce champ ne peut être vide."], "dateNaissance":["La date n'a pas le bon format. Utilisez un des formats suivants : YYYY-MM-DD."]}</code></td></tr>
+      <tr><td><code>PUT</code> avec un seul champ</td><td><code>400</code></td><td>les quatre autres : <code>"Ce champ est obligatoire."</code> (avec <code>PATCH</code>, c'est accepté)</td></tr>
+      <tr><td>JSON mal formé</td><td><code>400</code></td><td><code>{"detail":"JSON parse error - Expecting property name enclosed in double quotes: …"}</code></td></tr>
+      <tr><td><code>Content-Type: text/plain</code></td><td><code>415</code></td><td><code>{"detail":"Type de média « text/plain » non supporté."}</code></td></tr>
+      <tr><td><code>DELETE /api/personnes</code> (toute la collection)</td><td><code>405</code></td><td><code>{"detail":"Méthode « DELETE » non autorisée."}</code></td></tr>
+      <tr><td><code>/api/personnes/</code> (barre oblique finale)</td><td><code>404</code></td><td>une page <strong>HTML</strong> de Django, pas du JSON</td></tr>
+    </tbody>
+  </table></div>
+  <p>Deux formes de corps à retenir pour le client : <code>{"detail": "…"}</code> (une phrase) et <code>{"champ": ["…"], …}</code> (une liste de messages par champ). Le fichier <code>http.ts</code> de l'étape 33 saura lire les deux.</p>
+
+  <h3>Testez-vous</h3>
+  <p>Répondez avant d'ouvrir les réponses : ce sont les idées sur lesquelles repose le code des étapes suivantes.</p>
+  <div class="quiz">
+    <details><summary>En SOAP, c'était le premier élément du <code>Body</code> qui choisissait l'opération. En REST, qu'est-ce qui la choisit ?</summary><p>Le couple <strong>méthode + URL</strong>. <code>GET /api/personnes/3</code> lit, <code>PUT /api/personnes/3</code> remplace, <code>DELETE /api/personnes/3</code> supprime : même URL, trois opérations. Le routeur de DRF fait l'aiguillage, comme <code>@PayloadRoot</code> en SOAP.</p></details>
+    <details><summary>Quelle différence entre <code>PUT</code> et <code>PATCH</code> ?</summary><p><code>PUT</code> <strong>remplace</strong> toute la ressource : il faut envoyer les cinq champs, sinon 400. <code>PATCH</code> ne modifie que les champs envoyés. Le formulaire du client enverra toujours les cinq : il utilisera <code>PUT</code>.</p></details>
+    <details><summary>Pourquoi <code>201</code> pour un ajout et <code>204</code> pour une suppression, et pas <code>200</code> partout ?</summary><p>Le statut porte du sens : 201 dit « une ressource a été créée », 204 dit « réussi, et il n'y a rien à renvoyer ». Le client sait donc qu'il ne doit pas lire de JSON après un DELETE : il n'y en a pas.</p></details>
+    <details><summary>Vous ouvrez <code>http://127.0.0.1:8000/api/personnes</code> dans le navigateur et vous voyez une page HTML. Le client recevra-t-il du HTML ?</summary><p>Non. DRF choisit le format selon l'en-tête <code>Accept</code> de la requête. Le navigateur, qui ouvre une page, demande du HTML. Notre client enverra <code>Accept: application/json</code> et recevra du JSON, comme Postman.</p></details>
+  </div>
+  <div class="checkpoint"><p class="cp-t"><svg class="ico" aria-hidden="true"><use href="#i-flag"/></svg>Point de contrôle</p>
+    <p>Le backend tourne (<code>Starting WSGI development server at http://127.0.0.1:8000/</code>), les 6 tests Django passent, <code>/api/docs/</code> s'ouvre, et la collection Postman passe : 16 requêtes, 39 tests au vert. Vous savez dire quelle méthode et quelle URL correspondent à chacune des cinq opérations.</p>
+  </div>
+</section>
+
+<!-- ------------------------------------------------------------------ 32 -->
+<section class="step" data-step="32" data-part="rest" data-title="Créer le projet Solid" data-min="30" hidden>
+  <p class="eyebrow">Étape 32 <span class="pill">30 min</span> <span class="pill yellow">code complet</span> <span class="pill tag-red">TP 5 · REST</span></p>
+  <h2>Créer le projet Solid et faire un premier appel</h2>
+  <p>Dans cette étape : créer le projet, comprendre ce que l'outil a généré, donner au client l'adresse de l'API, puis vérifier qu'un premier <code>fetch</code> traverse CORS. Tout cela <strong>avant</strong> d'écrire le vrai client : si quelque chose casse plus tard, vous saurez que ce n'est pas le branchement.</p>
+
+  <h3>Les décisions, déjà prises</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Question</th><th>Décision</th><th>Pourquoi</th></tr></thead>
+    <tbody>
+      <tr><td>Quel framework ?</td><td><strong>SolidJS 2 + TypeScript</strong>, avec Vite</td><td>React, Vue, Angular et Svelte sont déjà pris. Solid s'écrit en JSX, comme React, mais fonctionne autrement : un composant ne s'exécute <strong>qu'une fois</strong>, et seules les valeurs qui changent sont mises à jour.</td></tr>
+      <tr><td>Une bibliothèque HTTP ?</td><td><strong>Non</strong> : <code>fetch</code></td><td>REST, c'est du HTTP et du JSON : le navigateur sait déjà tout faire. On voit chaque en-tête et chaque statut.</td></tr>
+      <tr><td>CORS ou proxy ?</td><td><strong>appel direct</strong>, sans proxy</td><td>Le backend autorise toutes les origines (<code>CORS_ALLOW_ALL_ORIGINS = True</code>), comme le serveur gRPC. Le contraire du TP SOAP.</td></tr>
+      <tr><td>Où écrire l'adresse de l'API ?</td><td>dans un fichier <code>.env</code> : <code>VITE_API_URL</code></td><td>Pour viser le backend d'un camarade, on change une ligne, sans toucher au code.</td></tr>
+      <tr><td>Port du frontend</td><td><code>5176</code></td><td>5173 = React, 5174 = Vue, 4200 = Angular, 5175 = Svelte : les cinq clients peuvent tourner en même temps</td></tr>
+      <tr><td>Le style ?</td><td>des <strong>fiches bristol</strong>, en CSS simple</td><td>En REST, chaque personne est une ressource à son adresse : chaque fiche porte son URL sur un onglet, comme dans un fichier de bibliothèque. Les verbes HTTP ont une couleur, comme dans Swagger : GET bleu, POST vert, PUT orange, DELETE rouge.</td></tr>
+      <tr><td>La police ?</td><td><strong>Recursive</strong>, installée avec npm</td><td>une seule police « à axes » : l'axe <code>MONO</code> la rend à chasse fixe (pour les URL et le JSON), l'axe <code>CASL</code> lui donne un trait manuscrit (les noms sur les fiches). Installée dans le projet, elle marche sans Internet.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Les fichiers du client, à la fin du TP</h3>
+<!--SNIP lang="text" title="05-rest/frontend/"-->
+05-rest/frontend/
+├── .env                          étape 32 : VITE_API_URL, l'adresse de l'API
+├── index.html                    étape 32 : la page, avec <div id="root">
+├── vite.config.ts                étape 32 : le port 5176 (pas de proxy)
+├── package.json                  (généré) les dépendances et les scripts npm
+└── src/
+    ├── index.tsx                 (généré, + 1 ligne) affiche App, charge la police
+    ├── index.css                 étape 34 : le style de toute l'application
+    ├── App.tsx                   étapes 32, 34, 35, 36 : l'état de la page
+    ├── types.ts                  étape 33 : Personne, DonneesPersonne
+    ├── api/
+    │   ├── http.ts               étape 33 : fetch, JSON, statuts, journal
+    │   └── personneService.ts    étape 33 : une fonction par opération REST
+    └── components/
+        ├── ListePersonnes.tsx    étape 34 : les fiches
+        ├── FormulairePersonne.tsx étape 35 : ajouter et modifier
+        └── JournalHttp.tsx       étape 36 : les échanges HTTP
+<!--/SNIP-->
+  <p>C'est l'organisation des autres clients (étape 4 du cours) : un dossier <code>api/</code> qui parle au backend, et des composants qui ne voient que des objets <code>Personne</code>.</p>
+
+  <h3>1. Créer le projet</h3>
+  <p>Vérifiez d'abord Node.js : Vite 8 demande la version <strong>20.19</strong> ou plus récente. Ouvrez un <strong>nouveau</strong> terminal (le premier fait tourner Django) :</p>
+<!--SNIP lang="powershell" title="Terminal, dans web-services-uasz"-->
+node -v
+cd 05-rest
+npm create vite@latest frontend -- --template solid-ts
+cd frontend
+npm install
+npm install @fontsource-variable/recursive
+<!--/SNIP-->
+  <ul>
+    <li><code>npm create vite@latest frontend -- --template solid-ts</code> : l'outil <strong>create-vite</strong> crée le dossier <code>frontend</code> à partir du modèle <code>solid-ts</code> (Solid + TypeScript). Le <code>--</code> transmet la suite de la ligne à create-vite, et non à npm.</li>
+    <li><code>npm install</code> télécharge les dépendances dans <code>node_modules/</code> : <code>solid-js</code> (les signaux, les composants), <code>@solidjs/web</code> (l'affichage dans la page), le plugin Vite de Solid et TypeScript. Pour parler REST, <strong>rien d'autre</strong> : <code>fetch</code> est fourni par le navigateur.</li>
+    <li>La dernière ligne installe la seule dépendance ajoutée, qui ne concerne que l'apparence : la police <strong>Recursive</strong>. Le paquet contient les fichiers <code>.woff2</code> et un CSS qui les déclare.</li>
+  </ul>
+  <p>create-vite pose deux questions :</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Question</th><th>Réponse</th><th>Pourquoi</th></tr></thead>
+    <tbody>
+      <tr><td><code>Add Vite DevTools?</code></td><td><strong>No</strong></td><td>un outil encore expérimental, qui ajoute des dépendances et modifie <code>vite.config.ts</code>. Le guide est écrit sans lui.</td></tr>
+      <tr><td><code>Install with npm and start now?</code></td><td><strong>No</strong></td><td>vous lancez vous-même <code>npm install</code>, pour voir ce que fait chaque commande.</td></tr>
+    </tbody>
+  </table></div>
+  <div class="callout warn"><svg class="ico" aria-hidden="true"><use href="#i-alert"/></svg><div>
+    <p class="lbl">Solid 2, pas Solid 1</p>
+    <p>Le modèle installe <strong>Solid 2.0</strong> (vérifiez dans <code>package.json</code> : <code>"solid-js": "^2.0…"</code>). Beaucoup de tutoriels sur Internet décrivent Solid 1 : <code>createResource</code>, <code>onMount</code>, <code>solid-js/web</code>, <code>&lt;Suspense&gt;</code>… Ces noms n'existent plus. Le résumé officiel de la version 2 est livré avec le paquet : <code>node_modules/solid-js/CHEATSHEET.md</code>.</p>
+  </div></div>
+
+  <h3>2. Ce que create-vite a généré</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Fichier</th><th>Rôle</th><th>Dans ce TP</th></tr></thead>
+    <tbody>
+      <tr><td><code>index.html</code></td><td>la page : une <code>&lt;div id="root"&gt;</code> vide et le script <code>/src/index.tsx</code></td><td>remplacé (titre, langue)</td></tr>
+      <tr><td><code>src/index.tsx</code></td><td>affiche le composant <code>App</code> dans la div</td><td>gardé, avec une ligne de plus (la police)</td></tr>
+      <tr><td><code>src/App.tsx</code></td><td>le composant racine (un compteur d'exemple)</td><td>remplacé, puis complété aux étapes 34 à 36</td></tr>
+      <tr><td><code>src/App.css</code>, <code>src/assets/</code>, <code>public/icons.svg</code></td><td>le style et les images de l'exemple</td><td>supprimés</td></tr>
+      <tr><td><code>src/index.css</code></td><td>le style global</td><td>vidé maintenant, remplacé à l'étape 34</td></tr>
+      <tr><td><code>vite.config.ts</code></td><td>la configuration du serveur de développement</td><td>remplacé (port)</td></tr>
+      <tr><td><code>tsconfig*.json</code></td><td>la configuration de TypeScript (dont <code>"jsxImportSource": "@solidjs/web"</code>)</td><td>gardés tels quels</td></tr>
+      <tr><td><code>package.json</code></td><td>les dépendances et les scripts : <code>npm run dev</code>, <code>build</code>, <code>preview</code></td><td>complété par <code>npm install</code> (la police)</td></tr>
+    </tbody>
+  </table></div>
+  <p>Le seul fichier généré que l'on garde, et qu'il faut comprendre. Ajoutez-lui la ligne de la police, avant <code>import './index.css'</code> :</p>
+<!--SNIP lang="tsx" title="src/index.tsx"-->
+/* @refresh reload */
+import { render } from '@solidjs/web'
+import '@fontsource-variable/recursive/full.css'
+import './index.css'
+import App from './App.tsx'
+
+render(() => <App />, document.getElementById('root')!)
+<!--/SNIP-->
+  <ul>
+    <li><code>/* @refresh reload */</code> : un commentaire lu par le plugin de Solid. Quand ce fichier change, la page est rechargée entièrement, au lieu d'un remplacement « à chaud ».</li>
+    <li><code>import '@fontsource-variable/recursive/full.css'</code> : on importe un <strong>CSS</strong>, pas du JavaScript. <code>full.css</code> déclare la police avec <strong>tous ses axes</strong> (<code>MONO</code>, <code>CASL</code>…), sous le nom <code>'Recursive Variable'</code>. L'import par défaut n'aurait que la graisse.</li>
+    <li><code>import { render } from '@solidjs/web'</code> : en Solid 2, ce qui touche à la page vient de <code>@solidjs/web</code>.</li>
+    <li><code>render(() =&gt; &lt;App /&gt;, …)</code> : on passe une <strong>fonction</strong> qui crée <code>App</code>, pas <code>App</code> lui-même : Solid l'appelle une fois, au bon moment. Le <code>!</code> dit à TypeScript : « cet élément existe, je le garantis ».</li>
+  </ul>
+  <div class="callout tip"><svg class="ico" aria-hidden="true"><use href="#i-bulb"/></svg><div>
+    <p class="lbl">Idée clé : un composant Solid s'exécute une seule fois</p>
+    <p>En React, un composant est rappelé à chaque changement. En Solid, la fonction du composant ne tourne qu'<strong>une fois</strong> : elle crée les éléments de la page et les branche sur des <strong>signaux</strong>. Quand un signal change, seul le texte ou l'attribut qui le lit est mis à jour. C'est pourquoi on écrit <code>reponse()</code> avec des parenthèses : lire un signal, c'est appeler une fonction, et c'est cet appel qui crée le branchement.</p>
+  </div></div>
+  <p>Tout le Solid 2 dont ce TP a besoin :</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Solid 2</th><th>Rôle</th><th>Où vous le verrez</th></tr></thead>
+    <tbody>
+      <tr><td><code>const [x, setX] = createSignal(v)</code></td><td>une valeur réactive : on la lit avec <code>x()</code>, on l'écrit avec <code>setX(…)</code></td><td>partout</td></tr>
+      <tr><td><code>createMemo(() =&gt; …)</code></td><td>une valeur calculée ; si elle renvoie une <code>Promise</code>, c'est une donnée <strong>asynchrone</strong></td><td>la liste chargée du serveur (étape 34)</td></tr>
+      <tr><td><code>&lt;Loading&gt;</code>, <code>&lt;Errored&gt;</code></td><td>afficher autre chose pendant l'attente, ou en cas d'erreur</td><td>étape 34</td></tr>
+      <tr><td><code>refresh(x)</code>, <code>isPending(() =&gt; x())</code></td><td>redemander une donnée au serveur ; savoir si une nouvelle valeur est en route</td><td>étape 34</td></tr>
+      <tr><td><code>createStore(…)</code></td><td>un objet réactif champ par champ, modifié par <code>setStore(s =&gt; { s.nom = 'x' })</code></td><td>le formulaire (étape 35)</td></tr>
+      <tr><td><code>onSettled(() =&gt; { …; return nettoyage })</code></td><td>du code lancé une fois le composant affiché ; la fonction renvoyée tourne à sa disparition</td><td>ici, et le journal (étape 36)</td></tr>
+      <tr><td><code>props.x</code></td><td>les paramètres reçus par un composant ; on ne les <strong>déstructure jamais</strong></td><td>les composants</td></tr>
+      <tr><td><code>&lt;Show when&gt;</code>, <code>&lt;For each&gt;</code></td><td>afficher selon une condition, répéter</td><td>partout</td></tr>
+      <tr><td><code>onClick</code>, <code>onInput</code>, <code>onSubmit</code>, <code>class={['a', { b: cond }]}</code></td><td>réagir à un événement, poser des classes</td><td>partout</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>3. <code>vite.config.ts</code> : le port, et pas de proxy</h3>
+  <p>Remplacez tout le contenu du fichier :</p>
+<!--SNIP lang="ts" title="vite.config.ts"-->
+import solid from '@solidjs/vite-plugin'
+import { defineConfig } from 'vite'
+
+export default defineConfig({
+  plugins: [solid()],
+  server: { port: 5176, strictPort: true },
+  preview: { port: 5176 },
+})
+<!--/SNIP-->
+  <ul>
+    <li><code>plugins: [solid()]</code> : le plugin qui compile le JSX de Solid en JavaScript. Il était déjà dans le fichier généré.</li>
+    <li><code>port: 5176</code> et <code>strictPort: true</code> : le frontend sera sur <code>http://localhost:5176</code>. Si ce port est pris, Vite s'arrête avec un message au lieu de changer de port en silence.</li>
+    <li><code>preview</code> : le même port pour <code>npm run preview</code>, qui sert la version compilée.</li>
+    <li><strong>Pas de <code>proxy</code></strong> : le navigateur appellera directement <code>127.0.0.1:8000</code>.</li>
+  </ul>
+  <div class="table-wrap"><table>
+    <thead><tr><th></th><th>SOAP (Svelte, étape 24)</th><th>REST (ce client)</th></tr></thead>
+    <tbody>
+      <tr><td>Port du frontend</td><td><code>5175</code></td><td><code>5176</code></td></tr>
+      <tr><td>URL dans <code>fetch</code></td><td><code>'/ws'</code>, relative : même origine</td><td><code>'http://127.0.0.1:8000/api/…'</code>, absolue : autre origine</td></tr>
+      <tr><td>Qui règle CORS ?</td><td>personne : le proxy de Vite l'évite</td><td>le backend : <code>CORS_ALLOW_ALL_ORIGINS = True</code></td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>4. <code>.env</code> : l'adresse de l'API</h3>
+  <p>Créez le fichier <code>.env</code> à la racine du projet, à côté de <code>package.json</code> :</p>
+<!--SNIP lang="env" title=".env"-->
+# Adresse de l'API REST, lue dans le code par import.meta.env.VITE_API_URL
+VITE_API_URL=http://127.0.0.1:8000/api
+<!--/SNIP-->
+  <ul>
+    <li>Vite lit ce fichier au démarrage. Dans le code, <code>import.meta.env.VITE_API_URL</code> vaudra <code>'http://127.0.0.1:8000/api'</code>.</li>
+    <li>Seules les variables qui commencent par <strong><code>VITE_</code></strong> sont données au code du navigateur. C'est une protection : un mot de passe rangé dans <code>.env</code> sous un autre nom ne finira jamais dans la page.</li>
+    <li><code>127.0.0.1</code> et non <code>localhost</code> : c'est l'adresse exacte affichée par <code>runserver</code>. <code>localhost</code> marche aussi, mais il peut d'abord essayer l'adresse IPv6 <code>::1</code>, sur laquelle Django n'écoute pas.</li>
+    <li>Après une modification de <code>.env</code>, <strong>relancez</strong> <code>npm run dev</code> : le fichier n'est lu qu'au démarrage.</li>
+  </ul>
+
+  <h3>5. <code>index.html</code> : la page</h3>
+<!--SNIP lang="html" title="index.html"-->
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Annuaire REST</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/index.tsx"></script>
+  </body>
+</html>
+<!--/SNIP-->
+  <p>Deux changements par rapport au fichier généré : <code>lang="fr"</code> (le navigateur et les lecteurs d'écran savent que la page est en français) et le <code>&lt;title&gt;</code> de l'onglet. La <code>&lt;div id="root"&gt;</code> est l'endroit où <code>index.tsx</code> affiche l'application.</p>
+
+  <h3>6. Faire le ménage, puis un premier <code>App.tsx</code></h3>
+<!--SNIP lang="powershell" title="Terminal, dans 05-rest/frontend"-->
+Remove-Item src\App.css
+Remove-Item -Recurse src\assets
+Remove-Item public\icons.svg
+Clear-Content src\index.css
+<!--/SNIP-->
+  <p><code>Clear-Content</code> vide <code>index.css</code> sans le supprimer : <code>index.tsx</code> l'importe toujours, et le vrai style arrive à l'étape 34. Puis remplacez tout le contenu de <code>src/App.tsx</code> :</p>
+<!--SNIP lang="tsx" title="src/App.tsx (version de l'étape 32)"-->
+import { createSignal, onSettled } from 'solid-js'
+
+// L'adresse de l'API, lue dans le fichier .env
+const API = import.meta.env.VITE_API_URL
+
+export default function App() {
+  const [reponse, setReponse] = createSignal('Appel en cours…')
+
+  // onSettled : une fois le composant affiché, on appelle la racine de l'API
+  onSettled(() => {
+    fetch(`${API}/`)
+      .then((r) => r.json())
+      .then((json) => setReponse(JSON.stringify(json, null, 2)))
+      .catch((err) => setReponse(`Échec : ${err.message}`))
+  })
+
+  return (
+    <main style={{ padding: '2rem', 'font-family': 'system-ui' }}>
+      <h1>Annuaire REST</h1>
+      <p>API : <code>{API}</code></p>
+      <pre>{reponse()}</pre>
+    </main>
+  )
+}
+<!--/SNIP-->
+  <ul>
+    <li><code>import.meta.env.VITE_API_URL</code> : la valeur du fichier <code>.env</code>.</li>
+    <li><code>const [reponse, setReponse] = createSignal('Appel en cours…')</code> : un signal, avec sa valeur de départ. <code>reponse()</code> la lit, <code>setReponse(…)</code> la change.</li>
+    <li><code>onSettled(() =&gt; { fetch(…) })</code> : une fois le composant affiché, on appelle la racine de l'API, <code>http://127.0.0.1:8000/api/</code> (avec la barre oblique : c'est la seule URL du routeur qui en a une). Quand la réponse arrive, <code>setReponse</code> change le signal, et seul le <code>&lt;pre&gt;</code> qui affiche <code>{reponse()}</code> est mis à jour.</li>
+    <li><code>.catch(…)</code> : si <code>fetch</code> échoue (serveur arrêté, CORS refusé), on affiche le message au lieu de laisser la page bloquée sur « Appel en cours… ».</li>
+    <li><code>style={{ padding: '2rem', … }}</code> : un style posé directement, en attendant le vrai CSS. Les noms de propriétés s'écrivent comme en CSS (<code>'font-family'</code>), pas en camelCase comme en React.</li>
+  </ul>
+
+  <h3>7. Lancer et vérifier</h3>
+<!--SNIP lang="powershell" title="Terminal, dans 05-rest/frontend (Django tourne dans l'autre terminal)"-->
+npm run dev
+<!--/SNIP-->
+  <ol class="steps-list">
+    <li>Ouvrez <code>http://localhost:5176</code> : le titre « Annuaire REST », l'adresse de l'API, puis la réponse de la racine : <code>{"personnes": "http://127.0.0.1:8000/api/personnes"}</code>.</li>
+    <li><kbd>F12</kbd> → <strong>Réseau</strong>, rechargez, cliquez sur la requête vers <code>127.0.0.1:8000/api/</code>. Dans <strong>En-têtes de requête</strong> : <code>Origin: http://localhost:5176</code>, ajouté par le navigateur. Dans <strong>En-têtes de réponse</strong> : <code>Access-Control-Allow-Origin: *</code>, ajouté par <code>CorsMiddleware</code>. C'est cet échange qui autorise la page à lire la réponse.</li>
+    <li>Dans le terminal de Django, la ligne <code>"GET /api/ HTTP/1.1" 200</code> est apparue : chaque requête du client y laisse une trace.</li>
+    <li>Ouvrez la console (<kbd>F12</kbd> → <strong>Console</strong>) et collez ce code. La première fois, Chrome refuse le collage : tapez la phrase qu'il demande (<code>allow pasting</code>), puis recollez.</li>
+  </ol>
+<!--SNIP lang="ts" title="Console du navigateur, sur localhost:5176 : un GET à la main"-->
+const r = await fetch('http://127.0.0.1:8000/api/personnes', { headers: { Accept: 'application/json' } })
+r.status                       // 200
+r.headers.get('Content-Type')  // 'application/json'
+await r.json()                 // [{ id: 1, nom: 'Diallo', prenom: 'Aminata', … }, …]
+<!--/SNIP-->
+  <ol class="steps-list" style="counter-reset: s 4">
+    <li>Arrêtez Django (<kbd>Ctrl</kbd> + <kbd>C</kbd>) et rechargez la page : elle affiche <code>Échec : Failed to fetch</code>. Sans réponse, <code>fetch</code> rejette sa promesse. Relancez <code>runserver</code>.</li>
+  </ol>
+
+  <h3>Testez-vous</h3>
+  <div class="quiz">
+    <details><summary>Le client SOAP avait besoin d'un proxy, celui-ci non. Qu'est-ce qui a changé ?</summary><p>Le backend. Spring-WS ne répondait rien à la pré-vérification CORS ; Django, lui, ajoute <code>Access-Control-Allow-Origin: *</code> à ses réponses grâce à <code>django-cors-headers</code>. Le navigateur accepte donc qu'une page de <code>localhost:5176</code> lise une réponse de <code>127.0.0.1:8000</code>.</p></details>
+    <details><summary>Pourquoi la variable s'appelle-t-elle <code>VITE_API_URL</code> et pas <code>API_URL</code> ?</summary><p>Vite ne donne au code du navigateur que les variables préfixées par <code>VITE_</code>. <code>API_URL</code> vaudrait <code>undefined</code> dans <code>import.meta.env</code>.</p></details>
+    <details><summary>Que se passerait-il si l'on écrivait <code>{reponse}</code> au lieu de <code>{reponse()}</code> ?</summary><p>On afficherait la fonction elle-même, pas sa valeur. En Solid, un signal est une fonction : c'est en l'<strong>appelant</strong> dans le JSX qu'on dit « mets à jour ce texte quand la valeur change ».</p></details>
+  </div>
+  <div class="checkpoint"><p class="cp-t"><svg class="ico" aria-hidden="true"><use href="#i-flag"/></svg>Point de contrôle</p>
+    <p><code>http://localhost:5176</code> affiche la réponse de <code>/api/</code>. Dans l'onglet Réseau, vous avez vu <code>Origin</code> dans la requête et <code>Access-Control-Allow-Origin: *</code> dans la réponse. Le <code>fetch</code> de la console renvoie la liste des personnes.</p>
+  </div>
+</section>
+
+<!-- ------------------------------------------------------------------ 33 -->
+<section class="step" data-step="33" data-part="rest" data-title="http.ts et personneService.ts" data-min="40" hidden>
+  <p class="eyebrow">Étape 33 <span class="pill">40 min</span> <span class="pill yellow">code complet</span> <span class="pill tag-red">TP 5 · REST</span></p>
+  <h2><code>http.ts</code> et <code>personneService.ts</code> : parler REST</h2>
+  <p>Trois fichiers sans aucune interface. <code>types.ts</code> décrit la ressource ; <code>http.ts</code> est le <strong>seul</strong> fichier qui appelle <code>fetch</code> : il envoie du JSON, lit le statut et transforme une erreur en exception ; <code>personneService.ts</code> donne une fonction par opération. Aucun des trois n'importe Solid : ils marcheraient tels quels avec React ou Vue.</p>
+<!--SNIP lang="powershell" title="Terminal, dans 05-rest/frontend : créer les dossiers"-->
+mkdir src\api
+mkdir src\components
+<!--/SNIP-->
+
+  <h3>1. <code>src/types.ts</code> : la ressource, en TypeScript</h3>
+<!--SNIP lang="ts" title="src/types.ts"-->
+// Une ressource « personne », telle que l'API la renvoie en JSON
+export interface Personne {
+  id: number
+  nom: string
+  prenom: string
+  dateNaissance: string // AAAA-MM-JJ, par exemple "1999-04-12"
+  adresse: string
+  telephone: string
+}
+
+// Ce que l'on envoie pour créer (POST) ou remplacer (PUT) : tout sauf l'id,
+// car c'est le serveur qui choisit l'id
+export type DonneesPersonne = Omit<Personne, 'id'>
+<!--/SNIP-->
+  <ul>
+    <li><code>Personne</code> reprend exactement le JSON du serveur : mêmes noms (<code>dateNaissance</code>, avec un N majuscule), mêmes types. La date reste une <strong>chaîne</strong> <code>"1999-04-12"</code> : c'est ce que JSON transporte, et ce qu'attend un <code>&lt;input type="date"&gt;</code>.</li>
+    <li><code>DonneesPersonne = Omit&lt;Personne, 'id'&gt;</code> : « une Personne sans son id ». C'est ce qu'on envoie avec <code>POST</code> et <code>PUT</code> : l'id est dans l'URL, ou choisi par le serveur.</li>
+  </ul>
+
+  <h3>2. <code>src/api/http.ts</code> : le seul fichier qui parle HTTP</h3>
+<!--SNIP lang="ts" title="src/api/http.ts"-->
+// Le seul fichier qui parle HTTP : le reste de l'application appelle requete().
+
+// L'adresse de l'API vient du fichier .env (VITE_API_URL)
+export const API: string = import.meta.env.VITE_API_URL ?? 'http://127.0.0.1:8000/api'
+
+// Une erreur qui garde le code HTTP et les messages de Django REST Framework
+export class ErreurApi extends Error {
+  statut: number // 400, 404, 405… ou 0 si le serveur n'a pas répondu
+  champs: Record<string, string[]> // pour un 400 : les messages, champ par champ
+
+  constructor(message: string, statut: number, champs: Record<string, string[]> = {}) {
+    super(message)
+    this.name = 'ErreurApi'
+    this.statut = statut
+    this.champs = champs
+  }
+}
+
+// Un échange requête / réponse, gardé pour le journal HTTP
+export interface Echange {
+  numero: number
+  methode: string
+  url: string
+  statut: number // 0 : pas de réponse
+  texte: string // le libellé du statut : "OK", "Created", "Not Found"…
+  duree: number // en millisecondes
+  envoye: unknown // le corps envoyé (POST, PUT), sinon undefined
+  recu: unknown // le corps reçu, null s'il est vide (204)
+}
+
+type Abonne = (echange: Echange) => void
+const abonnes = new Set<Abonne>()
+let compteur = 0
+
+// S'abonner au journal ; la fonction renvoyée désabonne
+export function surEchange(abonne: Abonne): () => void {
+  abonnes.add(abonne)
+  return () => {
+    abonnes.delete(abonne)
+  }
+}
+
+export async function requete<T>(methode: string, chemin: string, corps?: unknown): Promise<T> {
+  const url = API + chemin
+  const debut = performance.now()
+  const entetes: Record<string, string> = { Accept: 'application/json' }
+  if (corps !== undefined) entetes['Content-Type'] = 'application/json'
+
+  let reponse: Response
+  try {
+    reponse = await fetch(url, {
+      method: methode,
+      headers: entetes,
+      body: corps === undefined ? undefined : JSON.stringify(corps),
+    })
+  } catch {
+    // fetch ne rejette que si aucune réponse n'est arrivée : serveur arrêté, CORS refusé…
+    noter(methode, url, 0, 'pas de réponse', debut, corps, null)
+    throw new ErreurApi(`Pas de réponse de ${API} : backend arrêté, ou appel bloqué par CORS (voir la console)`, 0)
+  }
+
+  // 204 No Content : corps vide. Sinon du JSON, ou une page HTML d'erreur de Django
+  const texte = await reponse.text()
+  const estJson = (reponse.headers.get('Content-Type') ?? '').includes('json')
+  const recu: unknown = texte === '' ? null : estJson ? JSON.parse(texte) : texte
+  noter(methode, url, reponse.status, reponse.statusText, debut, corps, recu)
+
+  if (!reponse.ok) throw versErreur(reponse.status, recu)
+  return recu as T
+}
+
+function noter(methode: string, url: string, statut: number, texte: string,
+               debut: number, envoye: unknown, recu: unknown) {
+  const duree = Math.round(performance.now() - debut)
+  const echange: Echange = { numero: ++compteur, methode, url, statut, texte, duree, envoye, recu }
+  abonnes.forEach((abonne) => abonne(echange))
+}
+
+// Django REST Framework répond par { "detail": "…" } (404, 405, 415…)
+// ou, quand la validation échoue (400), par { "champ": ["message", …], … }
+function versErreur(statut: number, recu: unknown): ErreurApi {
+  if (recu !== null && typeof recu === 'object') {
+    if ('detail' in recu) return new ErreurApi(String(recu.detail), statut)
+    const champs: Record<string, string[]> = {}
+    for (const [champ, messages] of Object.entries(recu)) champs[champ] = [messages].flat().map(String)
+    return new ErreurApi('Le serveur a refusé les données', statut, champs)
+  }
+  return new ErreurApi(`Erreur HTTP ${statut}`, statut)
+}
+<!--/SNIP-->
+  <h3>Le fichier, partie par partie</h3>
+  <ul>
+    <li><strong><code>API</code></strong> : l'adresse lue dans <code>.env</code>. <code>??</code> veut dire « sinon » : si la variable manque (un camarade a oublié le fichier), on prend l'adresse par défaut.</li>
+    <li><strong><code>ErreurApi</code></strong> : une erreur qui garde ce que le serveur a dit. <code>statut</code> est le code HTTP (<code>0</code> si aucune réponse n'est arrivée) ; <code>champs</code> range les messages d'un 400, champ par champ : <code>{ nom: ['Ce champ ne peut être vide.'] }</code>. Les propriétés sont déclarées puis remplies dans le constructeur : la configuration TypeScript du modèle (<code>erasableSyntaxOnly</code>) interdit le raccourci <code>constructor(public statut: number)</code>.</li>
+    <li><strong><code>Echange</code>, <code>surEchange</code></strong> : chaque requête terminée est envoyée aux « abonnés ». Le journal de l'étape 36 s'abonnera ; <code>http.ts</code> ne sait pas qui l'écoute. C'est ici que cela se place, car c'est le seul endroit qui voit passer <strong>tous</strong> les échanges.</li>
+    <li><strong><code>requete&lt;T&gt;(methode, chemin, corps?)</code></strong> : <code>&lt;T&gt;</code> est le type de la réponse attendue, choisi par l'appelant (<code>requete&lt;Personne[]&gt;</code>). <code>Accept: application/json</code> demande du JSON (sinon DRF pourrait répondre en HTML, étape 31). <code>Content-Type: application/json</code> et <code>JSON.stringify</code> ne sont ajoutés que s'il y a un corps : un <code>GET</code> ou un <code>DELETE</code> n'en a pas.</li>
+    <li><strong>Le <code>try / catch</code> autour de <code>fetch</code></strong> : il n'attrape que l'absence de réponse. Voir l'encadré ci-dessous.</li>
+    <li><strong><code>reponse.text()</code>, puis <code>JSON.parse</code></strong> : on ne fait pas <code>reponse.json()</code> directement, pour deux raisons. Un <code>204</code> n'a <strong>pas de corps</strong> : <code>json()</code> échouerait (<code>Unexpected end of JSON input</code>). Et une erreur de Django peut être une page HTML (la barre oblique finale) : on vérifie donc le <code>Content-Type</code> avant d'analyser.</li>
+    <li><strong><code>if (!reponse.ok) throw versErreur(…)</code></strong> : <code>reponse.ok</code> est vrai pour un statut de 200 à 299. On lit le corps <strong>d'abord</strong>, puis on décide : le message utile est dedans.</li>
+    <li><strong><code>versErreur</code></strong> reconnaît les deux formes de DRF vues à l'étape 31 : <code>{"detail": "…"}</code> devient le message ; <code>{"nom": ["…"], …}</code> devient <code>champs</code>. <code>[messages].flat()</code> accepte un message seul ou une liste.</li>
+  </ul>
+  <div class="callout tip"><svg class="ico" aria-hidden="true"><use href="#i-bulb"/></svg><div>
+    <p class="lbl">Idée clé : un 404 n'est pas une erreur pour fetch</p>
+    <p><code>fetch</code> ne rejette sa promesse que si <strong>aucune réponse</strong> n'arrive : serveur arrêté, adresse fausse, ou réponse cachée par le navigateur à cause de CORS. Un <code>400</code>, un <code>404</code> ou un <code>500</code> sont des réponses tout à fait normales : <code>fetch</code> réussit, et c'est à nous de regarder <code>reponse.ok</code> et <code>reponse.status</code>. Oublier ce test, c'est afficher un message d'erreur de Django comme s'il s'agissait de données.</p>
+  </div></div>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Ce qui arrive</th><th>Ce que renvoie <code>requete()</code></th></tr></thead>
+    <tbody>
+      <tr><td><code>200</code> ou <code>201</code> avec du JSON</td><td>l'objet ou le tableau JSON</td></tr>
+      <tr><td><code>204 No Content</code></td><td><code>null</code></td></tr>
+      <tr><td><code>400</code> de validation</td><td>lève <code>ErreurApi</code>, <code>statut</code> 400, <code>champs</code> rempli</td></tr>
+      <tr><td><code>404</code>, <code>405</code>, <code>415</code>, JSON mal formé</td><td>lève <code>ErreurApi</code> avec le <code>detail</code> du serveur comme message</td></tr>
+      <tr><td>aucune réponse (serveur arrêté, CORS)</td><td>lève <code>ErreurApi</code>, <code>statut</code> 0</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>3. <code>src/api/personneService.ts</code> : une fonction par opération</h3>
+<!--SNIP lang="ts" title="src/api/personneService.ts"-->
+// Une fonction par opération REST sur la ressource /personnes
+import { API, requete } from './http.ts'
+import type { DonneesPersonne, Personne } from '../types.ts'
+
+const COLLECTION = '/personnes'
+
+// Le chemin affiché à l'écran : "/api/personnes" ou "/api/personnes/3"
+export function chemin(id?: number): string {
+  return new URL(API).pathname + COLLECTION + (id === undefined ? '' : `/${id}`)
+}
+
+// GET /personnes : toute la collection, ou filtrée par ?search=
+export function lister(recherche = ''): Promise<Personne[]> {
+  const q = recherche.trim()
+  return requete<Personne[]>('GET', q ? `${COLLECTION}?search=${encodeURIComponent(q)}` : COLLECTION)
+}
+
+// GET /personnes/3 : une seule ressource (404 si elle n'existe pas)
+export function lire(id: number): Promise<Personne> {
+  return requete<Personne>('GET', `${COLLECTION}/${id}`)
+}
+
+// POST /personnes : le serveur crée la ressource, choisit l'id, répond 201
+export function ajouter(donnees: DonneesPersonne): Promise<Personne> {
+  return requete<Personne>('POST', COLLECTION, donnees)
+}
+
+// PUT /personnes/3 : remplace toute la ressource (les cinq champs), répond 200
+export function modifier(id: number, donnees: DonneesPersonne): Promise<Personne> {
+  return requete<Personne>('PUT', `${COLLECTION}/${id}`, donnees)
+}
+
+// DELETE /personnes/3 : répond 204, sans corps
+export async function supprimer(id: number): Promise<void> {
+  await requete<null>('DELETE', `${COLLECTION}/${id}`)
+}
+<!--/SNIP-->
+  <ul>
+    <li>Chaque fonction ne fait que choisir <strong>une méthode et une URL</strong> : c'est tout REST. Comparez avec le <code>personneService.ts</code> du TP SOAP, qui fabriquait du XML pour chaque opération.</li>
+    <li><code>encodeURIComponent(q)</code> : le terme de recherche va dans l'URL. Sans cela, « Sarr &amp; Fils » donnerait <code>?search=Sarr &amp; Fils</code>, et le <code>&amp;</code> couperait le paramètre en deux. Encodé : <code>?search=Sarr%20%26%20Fils</code>.</li>
+    <li><code>chemin(3)</code> renvoie <code>"/api/personnes/3"</code>, à partir de <code>API</code> (<code>new URL(API).pathname</code> vaut <code>"/api"</code>). Il ne sert qu'à l'affichage : l'onglet des fiches, le bouton du formulaire.</li>
+    <li><code>supprimer</code> renvoie <code>Promise&lt;void&gt;</code> : après un <code>204</code>, il n'y a rien à rendre.</li>
+  </ul>
+
+  <h3>4. Tester depuis la console, sans interface</h3>
+  <p>Vite sert vos fichiers TypeScript au navigateur : depuis la console de <code>localhost:5176</code>, on peut les importer et appeler leurs fonctions. Collez ces lignes par petits groupes, et comparez avec les commentaires (ce sont les vraies réponses ; vos <code>id</code> seront différents).</p>
+<!--SNIP lang="ts" title="Console du navigateur (F12), sur localhost:5176"-->
+const api = await import('/src/api/personneService.ts')
+
+api.chemin(3)            // '/api/personnes/3'
+await api.lister()       // [{ id: 1, nom: 'Diallo', … }, { id: 2, … }, …]
+await api.lister('zig')  // les personnes dont un champ contient « zig »
+
+const awa = await api.ajouter({ prenom: 'Awa', nom: 'Diatta', dateNaissance: '2002-09-30',
+                                adresse: 'Kolda', telephone: '764445566' })
+awa                      // { id: 9, nom: 'Diatta', prenom: 'Awa', … }   (201)
+
+await api.modifier(awa.id, { prenom: 'Awa', nom: 'Diatta', dateNaissance: '2002-09-30',
+                             adresse: 'Kolda, Saré Moussa', telephone: '764445566' })
+                         // { id: 9, …, adresse: 'Kolda, Saré Moussa', … }  (200)
+
+await api.supprimer(awa.id)   // undefined  (204, pas de corps)
+<!--/SNIP-->
+  <p>Puis les erreurs. <code>.catch((e) =&gt; e)</code> récupère l'erreur dans une variable, pour la regarder :</p>
+<!--SNIP lang="ts" title="Console : les erreurs, transformées en ErreurApi"-->
+const e404 = await api.lire(awa.id).catch((e) => e)
+e404.statut    // 404
+e404.message   // 'Aucun objet Personne ne correspond à cette requête.'
+
+const e400 = await api.ajouter({ prenom: 'Awa', nom: '', dateNaissance: '30/09/2002',
+                                 adresse: 'Kolda', telephone: '' }).catch((e) => e)
+e400.statut    // 400
+e400.champs    // { nom: ['Ce champ ne peut être vide.'],
+               //   dateNaissance: ["La date n'a pas le bon format. Utilisez un des formats suivants : YYYY-MM-DD."],
+               //   telephone: ['Ce champ ne peut être vide.'] }
+
+const http = await import('/src/api/http.ts')
+const e405 = await http.requete('DELETE', '/personnes').catch((e) => e)
+e405.statut    // 405
+e405.message   // 'Méthode « DELETE » non autorisée.'
+<!--/SNIP-->
+
+  <h3>Testez-vous</h3>
+  <div class="quiz">
+    <details><summary>Le serveur répond <code>404</code>. La promesse de <code>fetch</code> est-elle rejetée ?</summary><p>Non : une réponse est arrivée, <code>fetch</code> réussit. C'est <code>requete()</code> qui voit <code>reponse.ok === false</code> et lève une <code>ErreurApi</code> avec le message du serveur.</p></details>
+    <details><summary>Pourquoi ne pas appeler <code>reponse.json()</code> directement ?</summary><p>Parce qu'un <code>204</code> n'a pas de corps (<code>json()</code> échouerait), et qu'une erreur de Django peut être du HTML. On lit le texte, on vérifie le <code>Content-Type</code>, puis on analyse.</p></details>
+    <details><summary>Où l'adresse du backend est-elle écrite dans le client ?</summary><p>Dans <code>.env</code> (<code>VITE_API_URL</code>), avec une valeur de secours dans <code>http.ts</code>. Les chemins <code>/personnes…</code> ne sont que dans <code>personneService.ts</code>. Aucun composant ne connaîtra une URL.</p></details>
+  </div>
+  <div class="checkpoint"><p class="cp-t"><svg class="ico" aria-hidden="true"><use href="#i-flag"/></svg>Point de contrôle</p>
+    <p>Depuis la console, vous avez ajouté, modifié et supprimé une personne, et obtenu une <code>ErreurApi</code> 404, 400 (avec <code>champs</code>) et 405. Le terminal de Django montre chaque requête, avec son statut.</p>
+  </div>
+</section>
+
+<!-- ------------------------------------------------------------------ 34 -->
+<section class="step" data-step="34" data-part="rest" data-title="Afficher, chercher, supprimer" data-min="40" hidden>
+  <p class="eyebrow">Étape 34 <span class="pill">40 min</span> <span class="pill yellow">code complet</span> <span class="pill tag-red">TP 5 · REST</span></p>
+  <h2>Afficher la collection, chercher, supprimer</h2>
+  <p>Première vraie page : le style, le composant qui dessine les fiches, et <code>App.tsx</code> qui charge la collection avec <code>GET /api/personnes</code>. On y ajoute la recherche (<code>?search=</code>) et la suppression (<code>DELETE</code>), qui n'ont besoin que d'un bouton. Le formulaire viendra à l'étape 35.</p>
+<!--SNIP lang="text" title="Qui parle à qui"-->
+App.tsx ──── personnes() ───▶ ListePersonnes.tsx   (affiche les fiches)
+   ▲                                │
+   │  onSupprimer(p), onModifier(id) │  un clic sur un bouton
+   └────────────────────────────────┘
+App.tsx ──── api.lister(), api.supprimer() ───▶ http.ts ───▶ fetch
+<!--/SNIP-->
+  <p>Le composant ne fait qu'<strong>afficher</strong> et <strong>prévenir</strong> : il reçoit la liste, et appelle une fonction de <code>App</code> quand on clique. C'est <code>App</code> qui parle au service.</p>
+
+  <h3>1. <code>src/index.css</code> : le style de toute l'application</h3>
+  <p>Remplacez tout le contenu du fichier (vidé à l'étape 32). C'est du CSS classique. Il contient déjà le style des étapes 35 et 36 : vous le collez une fois, et vous n'y revenez plus.</p>
+<!--SNIP lang="css" title="src/index.css"-->
+/* Annuaire REST : une fiche bristol par ressource, son adresse sur l'onglet */
+:root {
+  --bureau: #dfe4e9;   /* le fond, comme un bureau gris-bleu */
+  --fiche: #fffefa;    /* le carton des fiches */
+  --encre: #1b2130;
+  --encre-2: #555f71;
+  --reglure: #cddcee;  /* les lignes bleues de la fiche */
+  --marge: #d4465b;    /* la ligne rouge du haut */
+  --bord: #bfc7d1;
+  --get: #1b5ebf;      /* un verbe HTTP, une couleur */
+  --post: #1d7743;
+  --put: #a35f00;
+  --delete: #b5303a;
+  font-family: 'Recursive Variable', system-ui, sans-serif;
+  line-height: 1.5;
+  color: var(--encre);
+  background: var(--bureau);
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+h1, h2, h3, p { margin: 0; }
+
+/* Recursive est une seule police à « axes » : MONO 1 la rend à chasse fixe,
+   CASL 1 lui donne un trait manuscrit */
+code, pre, var, .verbe, .statut, .duree { font-variation-settings: 'MONO' 1; font-style: normal; }
+h1, .fiche h3, .formulaire input { font-variation-settings: 'CASL' 1; }
+
+:focus-visible { outline: 3px solid var(--get); outline-offset: 2px; }
+
+.page { max-width: 74rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+
+.entete h1 { font-size: clamp(2.2rem, 6vw, 3.6rem); font-weight: 800; line-height: 1; letter-spacing: -0.02em; }
+.entete p { margin-top: 0.75rem; color: var(--encre-2); max-width: 62ch; }
+.entete code { color: var(--encre); overflow-wrap: anywhere; }
+
+/* --- Les verbes HTTP --- */
+.verbe {
+  display: inline-block; min-width: 3.4rem; padding: 0.05rem 0.35rem; border-radius: 3px;
+  font-size: 0.72rem; font-weight: 700; text-align: center; color: #fff; background: var(--get);
+}
+.verbe.post { background: var(--post); }
+.verbe.put { background: var(--put); }
+.verbe.delete { background: var(--delete); }
+
+.requete { display: flex; align-items: center; gap: 0.5rem; font-size: 0.85rem; overflow-wrap: anywhere; }
+
+/* --- Boutons et champs --- */
+button {
+  display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.4rem 0.8rem;
+  font: inherit; font-size: 0.9rem; color: var(--encre); background: #fff;
+  border: 1px solid var(--bord); border-radius: 4px; cursor: pointer;
+}
+button:hover { border-color: var(--encre); }
+button:disabled { opacity: 0.55; cursor: progress; }
+button.principal { color: #fff; background: var(--encre); border-color: var(--encre); }
+
+input {
+  width: 100%; padding: 0.35rem 0.1rem; font: inherit; color: var(--encre);
+  background: transparent; border: 0; border-bottom: 1.5px solid var(--encre-2); border-radius: 0;
+}
+input:focus-visible { outline: none; border-bottom: 3px solid var(--get); }
+
+.message {
+  margin-top: 1.5rem; padding: 0.6rem 0.9rem; background: var(--fiche);
+  border-left: 5px solid var(--post); font-variation-settings: 'MONO' 1; font-size: 0.9rem;
+}
+.message.erreur { border-left-color: var(--delete); }
+
+/* --- La disposition : le formulaire à gauche, la collection à droite --- */
+.plan { display: grid; grid-template-columns: minmax(17rem, 22rem) 1fr; gap: 2.5rem; align-items: start; margin-top: 2.5rem; }
+
+/* --- Une fiche : carton, ligne rouge, réglure bleue --- */
+.fiche {
+  position: relative; padding: 1rem 1.1rem 1.1rem;
+  border: 1px solid var(--bord); border-radius: 2px;
+  background:
+    linear-gradient(var(--marge), var(--marge)) 0 3.1rem / 100% 2px no-repeat,
+    repeating-linear-gradient(transparent 0 calc(1.5rem - 1px), var(--reglure) calc(1.5rem - 1px) 1.5rem) 0 3.1rem / 100% 100% no-repeat,
+    var(--fiche);
+}
+.fiche.active { outline: 3px solid var(--put); outline-offset: 2px; }
+
+/* Le formulaire garde la ligne rouge mais pas la réglure, pour rester lisible */
+.formulaire {
+  position: sticky; top: 1rem; display: grid; gap: 0.9rem; box-shadow: 4px 4px 0 var(--bord);
+  background: linear-gradient(var(--marge), var(--marge)) 0 3.1rem / 100% 2px no-repeat, var(--fiche);
+}
+.formulaire h2 { font-size: 1.35rem; font-weight: 750; line-height: 1.6rem; }
+.formulaire.edition { border-color: var(--put); box-shadow: 4px 4px 0 var(--put); }
+.formulaire label { display: grid; gap: 0.1rem; font-size: 0.8rem; color: var(--encre-2); }
+.formulaire label input { font-size: 1.05rem; }
+.formulaire label small { color: var(--delete); font-size: 0.8rem; }
+.formulaire .invalide input { border-bottom-color: var(--delete); }
+.refus { color: var(--delete); font-size: 0.85rem; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+/* --- La collection --- */
+.recherche { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: end; }
+.recherche input { flex: 1 1 14rem; font-size: 1.05rem; }
+.collection > .requete { margin-top: 0.6rem; color: var(--encre-2); }
+
+.compte { margin-top: 1.5rem; font-size: 0.85rem; color: var(--encre-2); }
+.en-attente { opacity: 0.55; transition: opacity 0.2s; }
+
+/* Les onglets dépassent au-dessus des fiches : on réserve la place */
+.fiches { display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: 2.6rem 1.25rem; margin: 2.2rem 0 0; padding: 0; list-style: none; }
+.fiches .fiche { padding-top: 0.9rem; }
+.onglet {
+  position: absolute; bottom: 100%; left: 0.6rem; padding: 0.2rem 0.6rem 0.1rem;
+  font-size: 0.78rem; background: var(--fiche);
+  border: 1px solid var(--bord); border-bottom: 0; border-radius: 6px 6px 0 0;
+}
+.fiche.active .onglet { color: #fff; background: var(--put); border-color: var(--put); }
+.fiche h3 { font-size: 1.3rem; font-weight: 650; line-height: 1.5rem; padding-bottom: 0.75rem; overflow-wrap: anywhere; }
+.fiche dl { display: grid; grid-template-columns: auto 1fr; gap: 0 0.8rem; margin: 0.7rem 0 1rem; line-height: 1.5rem; }
+.fiche dt { font-size: 0.78rem; color: var(--encre-2); }
+.fiche dd { margin: 0; overflow-wrap: anywhere; }
+.vide, .chargement { margin-top: 1.5rem; color: var(--encre-2); }
+
+.panne { margin-top: 1.5rem; padding: 1rem; display: grid; gap: 0.75rem; justify-items: start; background: var(--fiche); border: 2px solid var(--delete); }
+
+/* --- Le journal HTTP --- */
+.journal { margin-top: 3.5rem; padding-top: 1rem; border-top: 3px solid var(--encre); }
+.journal-tete { display: flex; justify-content: space-between; align-items: center; }
+.journal h2 { font-size: 1.35rem; font-weight: 750; }
+.journal ol { margin: 0.75rem 0 0; padding: 0; list-style: none; }
+.journal li { border-bottom: 1px solid var(--bord); }
+.journal summary { display: grid; grid-template-columns: auto 1fr auto 4rem; gap: 0.75rem; align-items: center; padding: 0.45rem 0.25rem; cursor: pointer; }
+.journal .url { overflow-wrap: anywhere; }
+.statut { font-size: 0.85rem; font-weight: 700; }
+.statut.succes { color: var(--post); }
+.statut.echec { color: var(--delete); }
+.statut.aucun { color: var(--encre-2); }
+.duree { font-size: 0.8rem; color: var(--encre-2); text-align: right; }
+.journal details p { margin: 0.4rem 0 0.2rem; font-size: 0.8rem; color: var(--encre-2); }
+.journal pre { margin: 0 0 0.75rem; padding: 0.6rem 0.75rem; max-height: 16rem; overflow: auto; font-size: 0.8rem; background: var(--fiche); border: 1px solid var(--bord); }
+
+@media (max-width: 52rem) {
+  .plan { grid-template-columns: 1fr; }
+  .formulaire { position: static; }
+  .journal summary { grid-template-columns: auto 1fr auto; }
+  .duree { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .en-attente { transition: none; }
+}
+<!--/SNIP-->
+  <ul>
+    <li><code>:root { --bureau: …; --fiche: …; --get: …; }</code> : des <strong>variables CSS</strong>, définies une fois et utilisées partout avec <code>var(--get)</code>. Les noms viennent du thème : le <em>bureau</em> gris-bleu, le carton de la <em>fiche</em>, l'<em>encre</em>, la <em>réglure</em> bleue et la <em>marge</em> rouge. Puis une couleur par verbe HTTP.</li>
+    <li><code>font-variation-settings: 'MONO' 1</code> et <code>'CASL' 1</code> : les deux axes de Recursive. Le même fichier de police dessine le code à chasse fixe et les noms d'un trait manuscrit.</li>
+    <li><strong>La fiche</strong> (<code>.fiche</code>) : trois fonds empilés dans <code>background</code>. Une ligne rouge de 2 px (<code>linear-gradient</code> d'une seule couleur), des lignes bleues tous les <code>1.5rem</code> (<code>repeating-linear-gradient</code>), puis le carton. Aucune image.</li>
+    <li><strong>L'onglet</strong> (<code>.onglet</code>) : <code>position: absolute</code> et <code>bottom: 100%</code> le posent juste <strong>au-dessus</strong> de la fiche ; c'est pour lui que la grille <code>.fiches</code> laisse <code>2.6rem</code> entre les lignes.</li>
+    <li><code>.fiche.active</code>, <code>.formulaire.edition</code> : la fiche en cours de modification et le formulaire prennent la couleur de <code>PUT</code>, la requête qui partira.</li>
+    <li><code>.en-attente</code> : la liste pâlit pendant qu'une recherche est en route. <code>prefers-reduced-motion</code> coupe la transition si le système demande moins d'animations.</li>
+    <li><code>:focus-visible</code> : un contour bleu autour de l'élément actif au clavier (<kbd>Tab</kbd>). Ne le supprimez jamais.</li>
+    <li><code>@media (max-width: 52rem)</code> : sur un écran étroit, le formulaire passe au-dessus de la liste.</li>
+  </ul>
+
+  <h3>2. Le composant <code>src/components/ListePersonnes.tsx</code></h3>
+<!--SNIP lang="tsx" title="src/components/ListePersonnes.tsx"-->
+import { For } from 'solid-js'
+import { chemin } from '../api/personneService.ts'
+import type { Personne } from '../types.ts'
+
+interface Props {
+  personnes: Personne[]
+  enAttente: boolean // vrai pendant qu'une nouvelle recherche est en route
+  selection?: number // l'id de la fiche ouverte dans le formulaire
+  onModifier: (id: number) => void
+  onSupprimer: (personne: Personne) => void
+}
+
+// "1999-04-12" -> "12/04/1999"
+const enFrancais = (date: string) => date.split('-').reverse().join('/')
+
+export default function ListePersonnes(props: Props) {
+  return (
+    <div class={['resultats', { 'en-attente': props.enAttente }]} aria-busy={props.enAttente ? 'true' : 'false'}>
+      <p class="compte">
+        {props.personnes.length} ressource{props.personnes.length > 1 ? 's' : ''}
+      </p>
+      <ul class="fiches">
+        {/* keyed : une ligne par id. Après un nouveau GET, la fiche n°3 reste la même ligne */}
+        <For each={props.personnes} keyed={(p) => p.id}
+             fallback={<li class="vide">Aucune personne à afficher.</li>}>
+          {(p) => (
+            <li class={['fiche', { active: props.selection === p().id }]}>
+              <code class="onglet">{chemin(p().id)}</code>
+              <h3>{p().prenom} {p().nom}</h3>
+              <dl>
+                <dt>Naissance</dt>
+                <dd>{enFrancais(p().dateNaissance)}</dd>
+                <dt>Adresse</dt>
+                <dd>{p().adresse}</dd>
+                <dt>Téléphone</dt>
+                <dd>{p().telephone}</dd>
+              </dl>
+              <div class="actions">
+                <button type="button" onClick={() => props.onModifier(p().id)}>
+                  <span class="verbe get">GET</span> Modifier
+                </button>
+                <button type="button" onClick={() => props.onSupprimer(p())}>
+                  <span class="verbe delete">DELETE</span> Supprimer
+                </button>
+              </div>
+            </li>
+          )}
+        </For>
+      </ul>
+    </div>
+  )
+}
+<!--/SNIP-->
+  <ul>
+    <li><code>interface Props</code> : ce que le composant reçoit. Deux valeurs (<code>personnes</code>, <code>enAttente</code>), une facultative (<code>selection</code>, avec <code>?</code>) et deux fonctions à appeler.</li>
+    <li><code>ListePersonnes(props: Props)</code> et <code>props.personnes</code>, jamais <code>({ personnes })</code> : en Solid, <code>props</code> est un objet réactif. Le <strong>déstructurer</strong> copierait la valeur du moment, qui ne serait plus jamais mise à jour.</li>
+    <li><code>class={['resultats', { 'en-attente': props.enAttente }]}</code> : un tableau de classes. Une chaîne est toujours posée ; dans l'objet, chaque classe est posée si sa valeur est vraie.</li>
+    <li><code>&lt;For each={props.personnes} keyed={(p) =&gt; p.id}&gt;</code> : une fiche par personne. <code>keyed</code> dit à Solid comment reconnaître une ligne : par son <strong>id</strong>, c'est-à-dire l'identité de la ressource REST. Après un nouveau <code>GET</code>, le serveur renvoie des objets neufs ; grâce à la clé, la fiche n°3 reste le même élément de la page. Sans <code>keyed</code>, Solid recréerait toutes les fiches, et l'écrirait dans la console (<code>UNSTABLE_LIST_IDENTITY</code>).</li>
+    <li>Avec une clé, <code>p</code> est un <strong>accesseur</strong> : on écrit <code>p().nom</code>. Si le serveur renvoie la fiche 3 avec une nouvelle adresse, seul ce texte change.</li>
+    <li><code>fallback</code> : ce que <code>For</code> affiche quand la liste est vide.</li>
+    <li>Chaque bouton montre le <strong>verbe</strong> qu'il fera partir : « Modifier » commence par un <code>GET</code> (on relit la fiche, étape 35), « Supprimer » envoie un <code>DELETE</code>.</li>
+  </ul>
+
+  <h3>3. <code>src/App.tsx</code> : charger la collection</h3>
+<!--SNIP lang="tsx" title="src/App.tsx (version de l'étape 34)"-->
+import { createMemo, createSignal, Errored, isPending, Loading, refresh, Show } from 'solid-js'
+import { API, ErreurApi } from './api/http.ts'
+import * as api from './api/personneService.ts'
+import ListePersonnes from './components/ListePersonnes.tsx'
+import type { Personne } from './types.ts'
+
+interface Message {
+  ok: boolean
+  texte: string
+}
+
+export default function App() {
+  const [saisie, setSaisie] = createSignal('') // ce qui est tapé dans la recherche
+  const [recherche, setRecherche] = createSignal('') // ce qui a été envoyé
+  const [message, setMessage] = createSignal<Message>()
+
+  // La collection : une mémo asynchrone. Elle renvoie une Promise ;
+  // <Loading> attend la première réponse, et la mémo se relance quand recherche() change.
+  const personnes = createMemo(() => api.lister(recherche()))
+
+  function signaler(err: unknown) {
+    const texte = err instanceof ErreurApi ? `${err.statut || 'Réseau'} : ${err.message}` : String(err)
+    setMessage({ ok: false, texte })
+    // 404 : la fiche a disparu entre-temps, la liste affichée est périmée
+    if (err instanceof ErreurApi && err.statut === 404) refresh(personnes)
+  }
+
+  async function supprimer(p: Personne) {
+    if (!confirm(`Supprimer ${p.prenom} ${p.nom} ?`)) return
+    try {
+      await api.supprimer(p.id)
+      setMessage({ ok: true, texte: `204 No Content : ${api.chemin(p.id)} supprimée` })
+      refresh(personnes)
+    } catch (err) {
+      signaler(err)
+    }
+  }
+
+  function chercher(e: SubmitEvent) {
+    e.preventDefault()
+    setRecherche(saisie())
+  }
+
+  function toutAfficher() {
+    setSaisie('')
+    setRecherche('')
+  }
+
+  return (
+    <div class="page">
+      <header class="entete">
+        <h1>Annuaire REST</h1>
+        <p>
+          Chaque personne est une ressource, rangée à sa propre adresse :{' '}
+          <code>{API}/personnes/<var>id</var></code>
+        </p>
+      </header>
+
+      <Show when={message()}>
+        {(m) => <p class={['message', { erreur: !m().ok }]} role="status">{m().texte}</p>}
+      </Show>
+
+      <main class="plan">
+        <aside class="fiche formulaire">
+          <h2>Nouvelle fiche</h2>
+          <p>Le formulaire arrive à l'étape 35.</p>
+        </aside>
+
+        <section class="collection" aria-label="Personnes">
+          <form class="recherche" role="search" onSubmit={chercher}>
+            <input
+              type="search"
+              value={saisie()}
+              onInput={(e) => setSaisie(e.currentTarget.value)}
+              placeholder="Nom, adresse, téléphone ou id"
+              aria-label="Rechercher une personne"
+            />
+            <button type="submit">Rechercher</button>
+            <Show when={recherche()}>
+              <button type="button" onClick={toutAfficher}>Tout afficher</button>
+            </Show>
+          </form>
+          <p class="requete">
+            <span class="verbe get">GET</span>
+            <code>{api.chemin()}{saisie().trim() ? `?search=${saisie().trim()}` : ''}</code>
+          </p>
+
+          <Errored
+            fallback={(err, reset) => (
+              <div class="panne" role="alert">
+                <p>{err() instanceof Error ? (err() as Error).message : String(err())}</p>
+                <button type="button" onClick={() => { refresh(personnes); reset() }}>Réessayer</button>
+              </div>
+            )}
+          >
+            <Loading fallback={<p class="chargement">Chargement de la collection…</p>}>
+              <ListePersonnes
+                personnes={personnes()}
+                enAttente={isPending(() => personnes())}
+                onModifier={(id) => setMessage({ ok: true, texte: `Modifier ${api.chemin(id)} : ce sera l'étape 35` })}
+                onSupprimer={supprimer}
+              />
+            </Loading>
+          </Errored>
+        </section>
+      </main>
+    </div>
+  )
+}
+<!--/SNIP-->
+  <h3>Le fichier, partie par partie</h3>
+  <ul>
+    <li><strong>Deux signaux pour la recherche</strong> : <code>saisie</code> suit le texte tapé, lettre par lettre ; <code>recherche</code> ne change qu'au clic sur « Rechercher » (<code>chercher</code>). Seul <code>recherche</code> déclenche une requête : pas d'appel au serveur à chaque touche.</li>
+    <li><strong><code>const personnes = createMemo(() =&gt; api.lister(recherche()))</code></strong> : la ligne la plus importante. La mémo lit <code>recherche()</code> et renvoie la <code>Promise</code> de <code>lister</code>. Solid 2 comprend qu'il s'agit d'une donnée <strong>asynchrone</strong> : <code>personnes()</code> n'est pas prête tant que la réponse n'est pas arrivée. Et comme la mémo a lu <code>recherche()</code>, elle se relance seule quand la recherche change : nouveau <code>GET</code>.</li>
+    <li><strong><code>&lt;Loading fallback={…}&gt;</code></strong> : tant que la première réponse n'est pas là, on voit « Chargement de la collection… ». Ensuite, lors d'une nouvelle recherche, l'ancienne liste reste affichée jusqu'à l'arrivée de la nouvelle.</li>
+    <li><strong><code>isPending(() =&gt; personnes())</code></strong> vaut <code>true</code> pendant qu'une nouvelle valeur est en route : la liste pâlit (classe <code>en-attente</code>).</li>
+    <li><strong><code>&lt;Errored fallback={(err, reset) =&gt; …}&gt;</code></strong> : si <code>lister</code> lève une <code>ErreurApi</code> (serveur arrêté…), ce bloc remplace la liste. « Réessayer » appelle <code>refresh(personnes)</code> (redemander au serveur) puis <code>reset()</code> (réafficher la liste).</li>
+    <li><strong><code>supprimer(p)</code></strong> : <code>confirm()</code> demande confirmation, puis <code>DELETE</code>, puis <code>refresh(personnes)</code> : la mémo refait son <code>GET</code>, et la liste est celle du serveur. On ne retire pas la fiche « à la main » : c'est le serveur qui a raison.</li>
+    <li><strong><code>signaler(err)</code></strong> : une erreur devient un message en haut de page. Sur un <code>404</code>, la fiche n'existait déjà plus (supprimée depuis Postman, par exemple) : on rafraîchit la liste, devenue fausse.</li>
+    <li><strong>La ligne <code>GET /api/personnes?search=…</code></strong> sous la recherche : elle montre en direct l'URL qui partira. <code>{saisie().trim() ? … : ''}</code> : le texte n'apparaît que si la saisie n'est pas vide.</li>
+    <li><code>&lt;Show when={message()}&gt;{(m) =&gt; …}&lt;/Show&gt;</code> : le message n'est affiché que s'il existe ; la fonction reçoit un accesseur <code>m</code>, d'où <code>m().texte</code>.</li>
+    <li>Le bouton « Modifier » écrit seulement un message pour l'instant : c'est l'étape 35. L'<code>&lt;aside&gt;</code> garde la place du formulaire.</li>
+  </ul>
+  <div class="callout tip"><svg class="ico" aria-hidden="true"><use href="#i-bulb"/></svg><div>
+    <p class="lbl">Idée clé : en Solid 2, une donnée du serveur est une mémo</p>
+    <p>Pas de « charger dans <code>onMount</code>, puis copier dans une variable ». On décrit d'où vient la donnée (<code>createMemo(() =&gt; api.lister(recherche()))</code>), et Solid gère l'attente (<code>&lt;Loading&gt;</code>), l'erreur (<code>&lt;Errored&gt;</code>) et le rechargement (<code>refresh</code>). Une page qui charge des données a quatre états, et chacun a ici son affichage : chargement, erreur, liste vide (<code>fallback</code> de <code>For</code>), liste remplie.</p>
+  </div></div>
+
+  <h3>Vérifier</h3>
+  <ol class="steps-list">
+    <li>La page affiche les fiches, chacune avec son onglet <code>/api/personnes/1</code>, <code>/api/personnes/2</code>…, et leur nombre (« 3 ressources » avec la base fournie).</li>
+    <li>Tapez <code>zig</code> : la ligne grise devient <code>GET /api/personnes?search=zig</code>, mais rien ne part. Cliquez sur <strong>Rechercher</strong> : une seule requête (onglet Réseau), et seules les fiches qui contiennent « zig » restent. <strong>Tout afficher</strong> revient à la collection entière.</li>
+    <li>Ajoutez une personne de test avec Postman (« Ajouter une personne »), puis rechargez la page : sa fiche est là. Supprimez-la avec le bouton <strong>DELETE</strong> : le message <code>204 No Content : /api/personnes/… supprimée</code> s'affiche, et la liste est relue (deux requêtes dans l'onglet Réseau : le <code>DELETE</code>, puis le <code>GET</code>).</li>
+    <li>Arrêtez Django et rechargez : le bloc rouge « Pas de réponse de http://127.0.0.1:8000/api… » remplace la liste. Relancez Django, cliquez sur <strong>Réessayer</strong> : la liste revient, sans recharger la page.</li>
+  </ol>
+  <div class="callout warn"><svg class="ico" aria-hidden="true"><use href="#i-alert"/></svg><div>
+    <p class="lbl">« Rechercher » deux fois de suite ne fait rien</p>
+    <p>C'est voulu : <code>setRecherche</code> reçoit la même valeur, le signal ne change pas, la mémo ne se relance pas. Pour relire la collection, cliquez sur « Tout afficher » ou rechargez la page.</p>
+  </div></div>
+
+  <h3>Testez-vous</h3>
+  <div class="quiz">
+    <details><summary>Qu'est-ce qui déclenche un nouveau <code>GET</code> quand on clique sur « Rechercher » ? Aucune ligne n'appelle <code>lister</code> dans <code>chercher</code>.</summary><p><code>chercher</code> change le signal <code>recherche</code>. La mémo <code>personnes</code> l'avait lu : elle se relance, et appelle <code>api.lister(recherche())</code>. On ne dit pas « recharge » : on dit de quoi dépend la donnée.</p></details>
+    <details><summary>Après un <code>DELETE</code>, pourquoi relire toute la collection au lieu de retirer la fiche de la liste ?</summary><p>Parce que le serveur est la source de vérité : quelqu'un d'autre a peut-être ajouté ou supprimé une personne entre-temps. <code>refresh(personnes)</code> redemande la liste ; grâce à <code>keyed</code>, les fiches qui n'ont pas changé ne sont pas recréées.</p></details>
+    <details><summary>Que se passe-t-il si l'on écrit <code>function ListePersonnes({ personnes })</code> ?</summary><p>La liste est lue une seule fois, à la création du composant. Après une recherche, <code>App</code> transmet une nouvelle liste, mais le composant ne la voit jamais : il garde l'ancienne.</p></details>
+  </div>
+  <div class="checkpoint"><p class="cp-t"><svg class="ico" aria-hidden="true"><use href="#i-flag"/></svg>Point de contrôle</p>
+    <p>Les fiches s'affichent avec leur URL, la recherche envoie un seul <code>GET …?search=</code>, la suppression envoie un <code>DELETE</code> puis relit la liste, et le bloc « Réessayer » apparaît quand Django est arrêté. La console ne montre aucun avertissement de Solid.</p>
+  </div>
+</section>
+
+<!-- ------------------------------------------------------------------ 35 -->
+<section class="step" data-step="35" data-part="rest" data-title="Ajouter et modifier" data-min="40" hidden>
+  <p class="eyebrow">Étape 35 <span class="pill">40 min</span> <span class="pill yellow">code complet</span> <span class="pill tag-red">TP 5 · REST</span></p>
+  <h2>Le formulaire : ajouter (POST) et modifier (GET puis PUT)</h2>
+  <p>Un seul formulaire sert aux deux : c'est la personne qu'on lui donne, ou non, qui fait la différence. Sans personne, il envoie <code>POST /api/personnes</code> ; avec la personne 3, il envoie <code>PUT /api/personnes/3</code>. Et quand le serveur refuse les données (400), il affiche chaque message sous son champ.</p>
+<!--SNIP lang="text" title="Modifier une fiche, requête par requête"-->
+clic « Modifier » sur la fiche 3
+   └─▶ GET /api/personnes/3          200 : la fiche, telle que le serveur l'a maintenant
+        └─▶ le formulaire se remplit, la fiche 3 passe en orange
+clic « Enregistrer »
+   └─▶ PUT /api/personnes/3 {5 champs}   200 : la fiche modifiée
+        └─▶ le formulaire se vide, puis GET /api/personnes (la liste est relue)
+<!--/SNIP-->
+
+  <h3>1. Le composant <code>src/components/FormulairePersonne.tsx</code></h3>
+<!--SNIP lang="tsx" title="src/components/FormulairePersonne.tsx"-->
+import { createSignal, createStore, For, Show, snapshot } from 'solid-js'
+import { ErreurApi } from '../api/http.ts'
+import { chemin } from '../api/personneService.ts'
+import type { DonneesPersonne, Personne } from '../types.ts'
+
+interface Props {
+  personne?: Personne // absente : nouvelle fiche (POST) ; présente : modification (PUT)
+  onEnregistrer: (donnees: DonneesPersonne) => Promise<void>
+  onAnnuler: () => void
+}
+
+const VIDE: DonneesPersonne = { prenom: '', nom: '', dateNaissance: '', adresse: '', telephone: '' }
+
+// Les cinq champs, dans l'ordre d'affichage
+const CHAMPS = [
+  { cle: 'prenom', libelle: 'Prénom', type: 'text' },
+  { cle: 'nom', libelle: 'Nom', type: 'text' },
+  { cle: 'dateNaissance', libelle: 'Date de naissance', type: 'date' },
+  { cle: 'adresse', libelle: 'Adresse', type: 'text' },
+  { cle: 'telephone', libelle: 'Téléphone', type: 'tel' },
+] as const
+
+export default function FormulairePersonne(props: Props) {
+  // Store dérivé : recalculé quand props.personne change, puis modifié par la saisie
+  const [fiche, setFiche] = createStore<DonneesPersonne>((brouillon) => {
+    const p = props.personne
+    Object.assign(brouillon, p ? { prenom: p.prenom, nom: p.nom, dateNaissance: p.dateNaissance,
+                                   adresse: p.adresse, telephone: p.telephone } : VIDE)
+  }, { ...VIDE })
+  // Signal dérivé lui aussi : il revient à undefined quand on ouvre une autre fiche
+  const [erreur, setErreur] = createSignal<ErreurApi | undefined>(() => {
+    void props.personne // la dépendance : seule sa lecture compte
+    return undefined
+  })
+  const [envoi, setEnvoi] = createSignal(false)
+
+  async function soumettre(e: SubmitEvent) {
+    e.preventDefault()
+    setErreur(undefined)
+    setEnvoi(true)
+    try {
+      await props.onEnregistrer(snapshot(fiche)) // snapshot : une copie simple du store
+      setFiche((s) => {
+        Object.assign(s, VIDE)
+      })
+    } catch (err) {
+      setErreur(err instanceof ErreurApi ? err : new ErreurApi(String(err), 0))
+    } finally {
+      setEnvoi(false)
+    }
+  }
+
+  function annuler() {
+    setErreur(undefined)
+    props.onAnnuler()
+  }
+
+  return (
+    <form class={['fiche', 'formulaire', { edition: props.personne !== undefined }]} onSubmit={soumettre} novalidate>
+      <h2>{props.personne ? 'Modifier la fiche' : 'Nouvelle fiche'}</h2>
+      <p class="requete">
+        <span class={['verbe', props.personne ? 'put' : 'post']}>{props.personne ? 'PUT' : 'POST'}</span>
+        <code>{chemin(props.personne?.id)}</code>
+      </p>
+
+      <For each={CHAMPS}>
+        {(c) => (
+          <label class={{ invalide: erreur()?.champs[c.cle] !== undefined }}>
+            <span>{c.libelle}</span>
+            <input
+              type={c.type}
+              name={c.cle}
+              value={fiche[c.cle]}
+              onInput={(e) => setFiche((s) => {
+                s[c.cle] = e.currentTarget.value
+              })}
+            />
+            <Show when={erreur()?.champs[c.cle]}>
+              {(messages) => <small>{messages().join(' ')}</small>}
+            </Show>
+          </label>
+        )}
+      </For>
+
+      <Show when={erreur()}>
+        {(err) => <p class="refus" role="alert">{err().statut || 'Réseau'} : {err().message}</p>}
+      </Show>
+
+      <div class="actions">
+        <button type="submit" class="principal" disabled={envoi()}>
+          {props.personne ? 'Enregistrer' : 'Ajouter'}
+        </button>
+        <Show when={props.personne}>
+          <button type="button" onClick={annuler}>Annuler</button>
+        </Show>
+      </div>
+    </form>
+  )
+}
+<!--/SNIP-->
+  <h3>Le fichier, partie par partie</h3>
+  <ul>
+    <li><strong><code>Props</code></strong> : <code>personne</code> est facultative. <code>onEnregistrer</code> renvoie une <code>Promise</code> : le formulaire attend la réponse du serveur pour savoir s'il doit se vider ou afficher une erreur.</li>
+    <li><strong><code>CHAMPS</code></strong> : les cinq champs décrits une fois, puis dessinés par un <code>&lt;For&gt;</code>. <code>as const</code> dit à TypeScript que <code>cle</code> vaut exactement <code>'prenom'</code>, <code>'nom'</code>… : <code>fiche[c.cle]</code> est alors vérifié.</li>
+    <li><strong><code>createStore((brouillon) =&gt; { … }, { ...VIDE })</code></strong> : un <strong>store dérivé</strong>. La fonction lit <code>props.personne</code> et remplit le brouillon avec ses champs, ou avec <code>VIDE</code>. Comme elle a lu <code>props.personne</code>, Solid la relance quand on ouvre une autre fiche. Entre-temps, la saisie modifie le store (<code>setFiche</code>). Le second argument est la valeur de départ.</li>
+    <li><strong><code>setFiche((s) =&gt; { s[c.cle] = e.currentTarget.value })</code></strong> : en Solid 2, on modifie un store à travers un <strong>brouillon</strong> : on écrit dedans comme dans un objet ordinaire, et Solid applique la modification. Seul le champ touché est mis à jour dans la page.</li>
+    <li><strong><code>value={fiche[c.cle]}</code> et <code>onInput</code></strong> : le champ affiche la valeur du store, et chaque frappe la met à jour. Quand le store est recalculé (autre fiche), les cinq champs se remplissent.</li>
+    <li><strong>Le signal <code>erreur</code></strong> est dérivé lui aussi : <code>createSignal(() =&gt; { void props.personne; return undefined })</code>. Il lit <code>props.personne</code> (le <code>void</code> dit « seule la lecture compte ») et revient à <code>undefined</code> quand on ouvre une autre fiche. Sinon, l'erreur d'une fiche resterait affichée sur la suivante.</li>
+    <li><strong><code>soumettre</code></strong> : <code>e.preventDefault()</code> empêche le navigateur de recharger la page. <code>snapshot(fiche)</code> fait une <strong>copie simple</strong> du store, un objet ordinaire que <code>JSON.stringify</code> enverra. Si tout va bien, le formulaire se vide ; si <code>onEnregistrer</code> lève une <code>ErreurApi</code>, on la garde dans <code>erreur</code>. <code>finally</code> réactive le bouton dans les deux cas.</li>
+    <li><strong><code>novalidate</code></strong> : le navigateur ne vérifie rien, pour que vous voyiez la validation <strong>du serveur</strong> (le 400 et ses messages). Dans un vrai projet, on ajoute aussi <code>required</code> pour le confort ; mais le serveur valide toujours, car une requête peut venir de Postman (étape 9 du cours).</li>
+    <li><strong><code>erreur()?.champs[c.cle]</code></strong> : le message du serveur pour ce champ, s'il y en a un. Le champ prend la classe <code>invalide</code> (trait rouge) et le message s'affiche dessous.</li>
+    <li><strong>L'en-tête du formulaire</strong> affiche la requête qui partira : <code>POST /api/personnes</code>, ou <code>PUT /api/personnes/3</code>.</li>
+  </ul>
+
+  <h3>2. <code>src/App.tsx</code> : les deux nouvelles actions</h3>
+  <p>Remplacez tout le contenu du fichier. Par rapport à l'étape 34 : le signal <code>enEdition</code>, les fonctions <code>ouvrir</code> et <code>enregistrer</code>, le formulaire à la place de l'<code>&lt;aside&gt;</code>, et la fiche ouverte signalée à la liste (<code>selection</code>).</p>
+<!--SNIP lang="tsx" title="src/App.tsx (version de l'étape 35)"-->
+import { createMemo, createSignal, Errored, isPending, Loading, refresh, Show } from 'solid-js'
+import { API, ErreurApi } from './api/http.ts'
+import * as api from './api/personneService.ts'
+import FormulairePersonne from './components/FormulairePersonne.tsx'
+import ListePersonnes from './components/ListePersonnes.tsx'
+import type { DonneesPersonne, Personne } from './types.ts'
+
+interface Message {
+  ok: boolean
+  texte: string
+}
+
+export default function App() {
+  const [saisie, setSaisie] = createSignal('') // ce qui est tapé dans la recherche
+  const [recherche, setRecherche] = createSignal('') // ce qui a été envoyé
+  const [enEdition, setEnEdition] = createSignal<Personne>()
+  const [message, setMessage] = createSignal<Message>()
+
+  // La collection : une mémo asynchrone. Elle renvoie une Promise ;
+  // <Loading> attend la première réponse, et la mémo se relance quand recherche() change.
+  const personnes = createMemo(() => api.lister(recherche()))
+
+  function signaler(err: unknown) {
+    const texte = err instanceof ErreurApi ? `${err.statut || 'Réseau'} : ${err.message}` : String(err)
+    setMessage({ ok: false, texte })
+    // 404 : la fiche a disparu entre-temps, la liste affichée est périmée
+    if (err instanceof ErreurApi && err.statut === 404) refresh(personnes)
+  }
+
+  // Bouton « Modifier » : GET /personnes/3, puis la fiche va dans le formulaire
+  async function ouvrir(id: number) {
+    try {
+      setEnEdition(await api.lire(id))
+      setMessage(undefined)
+    } catch (err) {
+      signaler(err)
+    }
+  }
+
+  // Formulaire : POST pour une nouvelle fiche, PUT pour une fiche ouverte.
+  // Une erreur (400…) n'est pas attrapée ici : le formulaire l'affiche.
+  async function enregistrer(donnees: DonneesPersonne) {
+    const cible = enEdition()
+    const p = cible ? await api.modifier(cible.id, donnees) : await api.ajouter(donnees)
+    setMessage({ ok: true, texte: `${cible ? '200 OK' : '201 Created'} : ${p.prenom} ${p.nom}, ${api.chemin(p.id)}` })
+    setEnEdition(undefined)
+    refresh(personnes) // redemander la collection au serveur
+  }
+
+  async function supprimer(p: Personne) {
+    if (!confirm(`Supprimer ${p.prenom} ${p.nom} ?`)) return
+    try {
+      await api.supprimer(p.id)
+      if (enEdition()?.id === p.id) setEnEdition(undefined)
+      setMessage({ ok: true, texte: `204 No Content : ${api.chemin(p.id)} supprimée` })
+      refresh(personnes)
+    } catch (err) {
+      signaler(err)
+    }
+  }
+
+  function chercher(e: SubmitEvent) {
+    e.preventDefault()
+    setRecherche(saisie())
+  }
+
+  function toutAfficher() {
+    setSaisie('')
+    setRecherche('')
+  }
+
+  return (
+    <div class="page">
+      <header class="entete">
+        <h1>Annuaire REST</h1>
+        <p>
+          Chaque personne est une ressource, rangée à sa propre adresse :{' '}
+          <code>{API}/personnes/<var>id</var></code>
+        </p>
+      </header>
+
+      <Show when={message()}>
+        {(m) => <p class={['message', { erreur: !m().ok }]} role="status">{m().texte}</p>}
+      </Show>
+
+      <main class="plan">
+        <FormulairePersonne
+          personne={enEdition()}
+          onEnregistrer={enregistrer}
+          onAnnuler={() => setEnEdition(undefined)}
+        />
+
+        <section class="collection" aria-label="Personnes">
+          <form class="recherche" role="search" onSubmit={chercher}>
+            <input
+              type="search"
+              value={saisie()}
+              onInput={(e) => setSaisie(e.currentTarget.value)}
+              placeholder="Nom, adresse, téléphone ou id"
+              aria-label="Rechercher une personne"
+            />
+            <button type="submit">Rechercher</button>
+            <Show when={recherche()}>
+              <button type="button" onClick={toutAfficher}>Tout afficher</button>
+            </Show>
+          </form>
+          <p class="requete">
+            <span class="verbe get">GET</span>
+            <code>{api.chemin()}{saisie().trim() ? `?search=${saisie().trim()}` : ''}</code>
+          </p>
+
+          <Errored
+            fallback={(err, reset) => (
+              <div class="panne" role="alert">
+                <p>{err() instanceof Error ? (err() as Error).message : String(err())}</p>
+                <button type="button" onClick={() => { refresh(personnes); reset() }}>Réessayer</button>
+              </div>
+            )}
+          >
+            <Loading fallback={<p class="chargement">Chargement de la collection…</p>}>
+              <ListePersonnes
+                personnes={personnes()}
+                enAttente={isPending(() => personnes())}
+                selection={enEdition()?.id}
+                onModifier={ouvrir}
+                onSupprimer={supprimer}
+              />
+            </Loading>
+          </Errored>
+        </section>
+      </main>
+
+    </div>
+  )
+}
+<!--/SNIP-->
+  <ul>
+    <li><strong><code>enEdition</code></strong> : la personne ouverte dans le formulaire, ou <code>undefined</code>. <code>FormulairePersonne</code> la reçoit (<code>personne={enEdition()}</code>) ; la liste reçoit son id (<code>selection={enEdition()?.id}</code>) pour colorer la fiche.</li>
+    <li><strong><code>ouvrir(id)</code></strong> : on <strong>relit</strong> la fiche avec <code>GET /api/personnes/{id}</code> au lieu de prendre celle de la liste. La liste a peut-être quelques secondes de retard : le formulaire part de ce que le serveur a <em>maintenant</em>. Si la fiche a disparu, le 404 passe par <code>signaler</code>, qui rafraîchit la liste.</li>
+    <li><strong><code>enregistrer(donnees)</code></strong> : <code>POST</code> s'il n'y a pas de fiche ouverte, <code>PUT</code> sinon. Le serveur renvoie la ressource enregistrée (<code>p</code>) : son <code>id</code> sert au message. Puis on ferme l'édition et on relit la liste.</li>
+    <li><strong>Pas de <code>try / catch</code> dans <code>enregistrer</code></strong> : une <code>ErreurApi</code> remonte jusqu'à <code>soumettre</code>, dans le formulaire, qui l'affiche à côté des champs. Chaque erreur est montrée là où l'utilisateur peut la corriger.</li>
+    <li><code>onAnnuler={() =&gt; setEnEdition(undefined)}</code> : le formulaire redevient « Nouvelle fiche », et le store dérivé se vide de lui-même.</li>
+  </ul>
+
+  <h3>Vérifier, et provoquer les erreurs depuis l'interface</h3>
+  <ol class="steps-list">
+    <li>Remplissez le formulaire et cliquez sur <strong>Ajouter</strong> : <code>201 Created : Prénom Nom, /api/personnes/…</code>, une nouvelle fiche apparaît, le formulaire se vide.</li>
+    <li>Cliquez sur <strong>Ajouter</strong> avec le formulaire vide : cinq messages rouges, un sous chaque champ (<code>Ce champ ne peut être vide.</code>, et pour la date le message sur le format <code>YYYY-MM-DD</code>), et <code>400 : Le serveur a refusé les données</code>.</li>
+    <li>Cliquez sur <strong>Modifier</strong> sur une fiche : un <code>GET /api/personnes/…</code> part, le formulaire se remplit, la fiche et le formulaire passent en orange, le bouton annonce <code>PUT</code>. Changez l'adresse, <strong>Enregistrer</strong> : <code>200 OK</code>, et la fiche montre la nouvelle adresse.</li>
+    <li>Ouvrez une fiche, videz le nom, <strong>Enregistrer</strong> : le 400 s'affiche sous « Nom ». Ouvrez une autre fiche : le message disparaît (le signal dérivé). <strong>Annuler</strong> ramène « Nouvelle fiche ».</li>
+    <li>Ouvrez une fiche, supprimez-la avec Postman, puis cliquez sur <strong>Enregistrer</strong> : le formulaire affiche <code>404 : Aucun objet Personne ne correspond à cette requête.</code></li>
+  </ol>
+
+  <h3>Testez-vous</h3>
+  <div class="quiz">
+    <details><summary>Pourquoi « Modifier » commence-t-il par un <code>GET</code>, alors que la fiche est déjà dans la liste ?</summary><p>Pour partir de l'état actuel du serveur : la liste a pu être chargée avant une modification faite ailleurs. En REST, la ressource a une adresse : la relire coûte une requête, et évite d'écraser une modification récente avec des données périmées.</p></details>
+    <details><summary>Que fait <code>snapshot(fiche)</code>, et pourquoi ne pas envoyer <code>fiche</code> directement ?</summary><p>Un store est un objet « surveillé » par Solid. <code>snapshot</code> en fait une copie ordinaire, figée au moment de l'envoi : c'est elle qui est transformée en JSON, sans rien de réactif.</p></details>
+    <details><summary>Le serveur refuse la date. Par où passe le message « La date n'a pas le bon format » avant d'arriver sous le champ ?</summary><p>DRF le renvoie dans <code>{"dateNaissance": ["…"]}</code> avec un 400 ; <code>versErreur</code> (dans <code>http.ts</code>) le range dans <code>err.champs.dateNaissance</code> ; <code>enregistrer</code> laisse passer l'erreur ; <code>soumettre</code> la garde dans le signal <code>erreur</code> ; le <code>&lt;Show&gt;</code> du champ l'affiche.</p></details>
+  </div>
+  <div class="checkpoint"><p class="cp-t"><svg class="ico" aria-hidden="true"><use href="#i-flag"/></svg>Point de contrôle</p>
+    <p>Les cinq opérations marchent depuis l'interface : lister, rechercher, ajouter (201), modifier (GET puis PUT, 200), supprimer (204). Les erreurs 400 s'affichent sous les champs, et un 404 est expliqué.</p>
+  </div>
+</section>
+
+<!-- ------------------------------------------------------------------ 36 -->
+<section class="step" data-step="36" data-part="rest" data-title="Le journal HTTP" data-min="20" hidden>
+  <p class="eyebrow">Étape 36 <span class="pill">20 min</span> <span class="pill yellow">code complet</span> <span class="pill tag-red">TP 5 · REST</span></p>
+  <h2>Le journal HTTP : voir chaque échange</h2>
+  <p>Le client fonctionne. Pour la présentation, on ajoute sous la page un <strong>journal</strong> des derniers échanges : méthode, URL, statut, durée, et les corps JSON. C'est l'onglet Réseau, réduit à l'essentiel et visible par toute la salle.</p>
+
+  <h3>1. Dans <code>http.ts</code> : rien à ajouter</h3>
+  <p>Tout est déjà prêt depuis l'étape 33 : <code>requete()</code> appelle <code>noter()</code> après chaque échange, et <code>surEchange()</code> permet de s'abonner. Il ne manque qu'un composant qui écoute.</p>
+
+  <h3>2. Le composant <code>src/components/JournalHttp.tsx</code></h3>
+<!--SNIP lang="tsx" title="src/components/JournalHttp.tsx"-->
+import { createSignal, For, onSettled, Show } from 'solid-js'
+import { surEchange, type Echange } from '../api/http.ts'
+
+// Un corps JSON, lisible ; un texte (page HTML d'erreur), coupé
+function afficher(corps: unknown): string {
+  if (corps === null) return '(corps vide)'
+  if (typeof corps === 'string') return corps.length > 300 ? corps.slice(0, 300) + '…' : corps
+  return JSON.stringify(corps, null, 2)
+}
+
+// "http://127.0.0.1:8000/api/personnes?search=zig" -> "/api/personnes?search=zig"
+function cheminDe(url: string): string {
+  const u = new URL(url)
+  return decodeURIComponent(u.pathname + u.search)
+}
+
+// 2xx : succès, 4xx : erreur du client, 0 : pas de réponse
+const famille = (statut: number) => (statut === 0 ? 'aucun' : statut < 300 ? 'succes' : 'echec')
+
+export default function JournalHttp() {
+  const [echanges, setEchanges] = createSignal<Echange[]>([])
+
+  // Abonnement au montage ; la fonction renvoyée (désabonnement) sert au démontage
+  onSettled(() => surEchange((e) => setEchanges((liste) => [e, ...liste].slice(0, 30))))
+
+  return (
+    <section class="journal" aria-labelledby="titre-journal">
+      <div class="journal-tete">
+        <h2 id="titre-journal">Journal HTTP</h2>
+        <button type="button" onClick={() => setEchanges([])}>Vider</button>
+      </div>
+      <ol>
+        <For each={echanges()} fallback={<li class="vide">Aucun échange pour l'instant.</li>}>
+          {(e) => (
+            <li>
+              <details>
+                <summary>
+                  <span class={['verbe', e.methode.toLowerCase()]}>{e.methode}</span>
+                  <code class="url">{cheminDe(e.url)}</code>
+                  <span class={['statut', famille(e.statut)]}>{e.statut || '—'} {e.texte}</span>
+                  <span class="duree">{e.duree} ms</span>
+                </summary>
+                <Show when={e.envoye !== undefined}>
+                  <p>Corps envoyé (Content-Type: application/json)</p>
+                  <pre>{afficher(e.envoye)}</pre>
+                </Show>
+                <p>Corps reçu</p>
+                <pre>{afficher(e.recu)}</pre>
+              </details>
+            </li>
+          )}
+        </For>
+      </ol>
+    </section>
+  )
+}
+<!--/SNIP-->
+  <ul>
+    <li><strong><code>onSettled(() =&gt; surEchange(…))</code></strong> : une fois le composant affiché, il s'abonne. <code>surEchange</code> renvoie la fonction de désabonnement, et <code>onSettled</code> la reçoit en retour : Solid l'appellera quand le composant disparaîtra. Sans cela, chaque rechargement à chaud de Vite ajouterait un abonné, et chaque échange s'afficherait deux, trois, quatre fois.</li>
+    <li><strong><code>setEchanges((liste) =&gt; [e, ...liste].slice(0, 30))</code></strong> : on ne modifie pas le tableau, on en fabrique un nouveau, avec l'échange en tête, limité à 30. Le signal change, le <code>&lt;For&gt;</code> ajoute une ligne en haut. Ici pas besoin de <code>keyed</code> : les anciens échanges sont <strong>les mêmes objets</strong>, Solid les reconnaît tels quels.</li>
+    <li><strong><code>&lt;details&gt;</code> et <code>&lt;summary&gt;</code></strong> : des balises HTML qui s'ouvrent et se ferment au clic, sans une ligne de JavaScript. La ligne résume l'échange ; ouverte, elle montre les corps.</li>
+    <li><strong><code>famille(statut)</code></strong> : vert pour 2xx, rouge pour 4xx, gris pour « pas de réponse » (statut 0).</li>
+    <li><strong><code>afficher(corps)</code></strong> : le JSON est remis en forme (<code>JSON.stringify(corps, null, 2)</code>) ; un corps vide (204) devient « (corps vide) » ; une page HTML de Django est coupée à 300 caractères.</li>
+  </ul>
+
+  <h3>3. <code>src/App.tsx</code> : la version finale</h3>
+  <p>Deux lignes de plus que la version de l'étape 35 : l'<code>import</code> du journal, et <code>&lt;JournalHttp /&gt;</code> en bas de la page.</p>
+<!--SNIP lang="tsx" title="src/App.tsx (version finale)"-->
+import { createMemo, createSignal, Errored, isPending, Loading, refresh, Show } from 'solid-js'
+import { API, ErreurApi } from './api/http.ts'
+import * as api from './api/personneService.ts'
+import FormulairePersonne from './components/FormulairePersonne.tsx'
+import JournalHttp from './components/JournalHttp.tsx'
+import ListePersonnes from './components/ListePersonnes.tsx'
+import type { DonneesPersonne, Personne } from './types.ts'
+
+interface Message {
+  ok: boolean
+  texte: string
+}
+
+export default function App() {
+  const [saisie, setSaisie] = createSignal('') // ce qui est tapé dans la recherche
+  const [recherche, setRecherche] = createSignal('') // ce qui a été envoyé
+  const [enEdition, setEnEdition] = createSignal<Personne>()
+  const [message, setMessage] = createSignal<Message>()
+
+  // La collection : une mémo asynchrone. Elle renvoie une Promise ;
+  // <Loading> attend la première réponse, et la mémo se relance quand recherche() change.
+  const personnes = createMemo(() => api.lister(recherche()))
+
+  function signaler(err: unknown) {
+    const texte = err instanceof ErreurApi ? `${err.statut || 'Réseau'} : ${err.message}` : String(err)
+    setMessage({ ok: false, texte })
+    // 404 : la fiche a disparu entre-temps, la liste affichée est périmée
+    if (err instanceof ErreurApi && err.statut === 404) refresh(personnes)
+  }
+
+  // Bouton « Modifier » : GET /personnes/3, puis la fiche va dans le formulaire
+  async function ouvrir(id: number) {
+    try {
+      setEnEdition(await api.lire(id))
+      setMessage(undefined)
+    } catch (err) {
+      signaler(err)
+    }
+  }
+
+  // Formulaire : POST pour une nouvelle fiche, PUT pour une fiche ouverte.
+  // Une erreur (400…) n'est pas attrapée ici : le formulaire l'affiche.
+  async function enregistrer(donnees: DonneesPersonne) {
+    const cible = enEdition()
+    const p = cible ? await api.modifier(cible.id, donnees) : await api.ajouter(donnees)
+    setMessage({ ok: true, texte: `${cible ? '200 OK' : '201 Created'} : ${p.prenom} ${p.nom}, ${api.chemin(p.id)}` })
+    setEnEdition(undefined)
+    refresh(personnes) // redemander la collection au serveur
+  }
+
+  async function supprimer(p: Personne) {
+    if (!confirm(`Supprimer ${p.prenom} ${p.nom} ?`)) return
+    try {
+      await api.supprimer(p.id)
+      if (enEdition()?.id === p.id) setEnEdition(undefined)
+      setMessage({ ok: true, texte: `204 No Content : ${api.chemin(p.id)} supprimée` })
+      refresh(personnes)
+    } catch (err) {
+      signaler(err)
+    }
+  }
+
+  function chercher(e: SubmitEvent) {
+    e.preventDefault()
+    setRecherche(saisie())
+  }
+
+  function toutAfficher() {
+    setSaisie('')
+    setRecherche('')
+  }
+
+  return (
+    <div class="page">
+      <header class="entete">
+        <h1>Annuaire REST</h1>
+        <p>
+          Chaque personne est une ressource, rangée à sa propre adresse :{' '}
+          <code>{API}/personnes/<var>id</var></code>
+        </p>
+      </header>
+
+      <Show when={message()}>
+        {(m) => <p class={['message', { erreur: !m().ok }]} role="status">{m().texte}</p>}
+      </Show>
+
+      <main class="plan">
+        <FormulairePersonne
+          personne={enEdition()}
+          onEnregistrer={enregistrer}
+          onAnnuler={() => setEnEdition(undefined)}
+        />
+
+        <section class="collection" aria-label="Personnes">
+          <form class="recherche" role="search" onSubmit={chercher}>
+            <input
+              type="search"
+              value={saisie()}
+              onInput={(e) => setSaisie(e.currentTarget.value)}
+              placeholder="Nom, adresse, téléphone ou id"
+              aria-label="Rechercher une personne"
+            />
+            <button type="submit">Rechercher</button>
+            <Show when={recherche()}>
+              <button type="button" onClick={toutAfficher}>Tout afficher</button>
+            </Show>
+          </form>
+          <p class="requete">
+            <span class="verbe get">GET</span>
+            <code>{api.chemin()}{saisie().trim() ? `?search=${saisie().trim()}` : ''}</code>
+          </p>
+
+          <Errored
+            fallback={(err, reset) => (
+              <div class="panne" role="alert">
+                <p>{err() instanceof Error ? (err() as Error).message : String(err())}</p>
+                <button type="button" onClick={() => { refresh(personnes); reset() }}>Réessayer</button>
+              </div>
+            )}
+          >
+            <Loading fallback={<p class="chargement">Chargement de la collection…</p>}>
+              <ListePersonnes
+                personnes={personnes()}
+                enAttente={isPending(() => personnes())}
+                selection={enEdition()?.id}
+                onModifier={ouvrir}
+                onSupprimer={supprimer}
+              />
+            </Loading>
+          </Errored>
+        </section>
+      </main>
+
+      <JournalHttp />
+    </div>
+  )
+}
+<!--/SNIP-->
+
+  <h3>Vérifier</h3>
+  <ol class="steps-list">
+    <li>Rechargez la page : le journal montre déjà <code>GET /api/personnes 200 OK</code>, avec sa durée.</li>
+    <li>Faites une modification complète : trois lignes s'ajoutent, la plus récente en haut. Dans l'ordre où elles sont parties : <code>GET /api/personnes/3</code>, <code>PUT /api/personnes/3</code>, puis <code>GET /api/personnes</code>. Ouvrez la ligne du <code>PUT</code> : le corps envoyé (les cinq champs) et le corps reçu (la fiche, avec son <code>id</code>).</li>
+    <li>Supprimez une fiche : <code>DELETE … 204 No Content</code>, et son corps reçu : « (corps vide) ».</li>
+    <li>Envoyez le formulaire vide : la ligne <code>POST /api/personnes 400 Bad Request</code> est rouge ; ouverte, elle montre le JSON des messages par champ.</li>
+  </ol>
+
+  <h3>Testez-vous</h3>
+  <div class="quiz">
+    <details><summary>Pourquoi l'abonnement est-il dans <code>http.ts</code> et pas dans <code>personneService.ts</code> ?</summary><p>Parce que <code>http.ts</code> est le seul endroit par lequel passe chaque requête de l'application. Une nouvelle fonction ajoutée demain à <code>personneService.ts</code> sera journalisée sans rien changer.</p></details>
+    <details><summary>Que se passerait-il si <code>onSettled</code> ne renvoyait pas la fonction de désabonnement ?</summary><p>L'ancien abonné resterait dans le <code>Set</code> de <code>http.ts</code> après chaque rechargement à chaud : les échanges apparaîtraient en double, puis en triple.</p></details>
+  </div>
+  <div class="checkpoint"><p class="cp-t"><svg class="ico" aria-hidden="true"><use href="#i-flag"/></svg>Point de contrôle</p>
+    <p>Chaque action de l'interface ajoute sa ligne au journal, avec la bonne méthode, la bonne URL et le bon statut, et vous savez ouvrir une ligne pour montrer les corps JSON.</p>
+  </div>
+</section>
+
+<!-- ------------------------------------------------------------------ 37 -->
+<section class="step" data-step="37" data-part="rest" data-title="Les erreurs et CORS, à la main" data-min="25" hidden>
+  <p class="eyebrow">Étape 37 <span class="pill">25 min</span> <span class="pill tag-red">TP 5 · REST</span></p>
+  <h2>Les erreurs et CORS, provoqués à la main</h2>
+  <p>Pas de nouveau code : on provoque chaque erreur de l'étape 31, et on regarde comment le client la montre. C'est aussi la meilleure préparation aux questions de la présentation (« et si le serveur est arrêté ? », « et sans CORS ? »).</p>
+
+  <h3>1. Les erreurs du serveur, une par une</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>À faire</th><th>Ce qui part</th><th>Ce que montre le client</th></tr></thead>
+    <tbody>
+      <tr><td>Ajouter avec des champs vides</td><td><code>POST</code> → <code>400</code></td><td>un message sous chaque champ, ligne rouge dans le journal</td></tr>
+      <tr><td>Ouvrir une fiche supprimée entre-temps (avec Postman)</td><td><code>GET /api/personnes/…</code> → <code>404</code></td><td>bandeau rouge <code>404 : Aucun objet Personne…</code>, puis la liste est relue</td></tr>
+      <tr><td>Arrêter Django, puis cliquer sur « Rechercher » avec un nouveau terme</td><td>rien n'arrive</td><td>bloc « Pas de réponse… » et bouton Réessayer ; dans le journal, statut <code>—</code> et « pas de réponse »</td></tr>
+    </tbody>
+  </table></div>
+  <p>Deux erreurs ne peuvent pas venir de l'interface, car <code>personneService.ts</code> n'écrit jamais ces URL. On les provoque depuis la console, avec <code>http.requete</code> :</p>
+<!--SNIP lang="ts" title="Console, sur localhost:5176 : la barre oblique finale, et une méthode interdite"-->
+const http = await import('/src/api/http.ts')
+
+const e1 = await http.requete('GET', '/personnes/').catch((e) => e)
+e1.statut    // 404
+e1.message   // 'Erreur HTTP 404' : le corps était une page HTML, sans "detail" à lire
+
+const e2 = await http.requete('DELETE', '/personnes').catch((e) => e)
+e2.statut    // 405
+e2.message   // 'Méthode « DELETE » non autorisée.'
+<!--/SNIP-->
+  <p>Le <code>415</code> ne peut pas venir de notre client, qui envoie toujours du JSON. Pour le voir, il faut écrire la requête à la main :</p>
+<!--SNIP lang="ts" title="Console, sur localhost:5176 : un corps qui n'est pas du JSON"-->
+const r = await fetch('http://127.0.0.1:8000/api/personnes', {
+  method: 'POST',
+  headers: { 'Content-Type': 'text/plain' },
+  body: 'nom=Diop',
+})
+r.status        // 415
+await r.json()  // { detail: 'Type de média « text/plain » non supporté.' }
+<!--/SNIP-->
+  <div class="callout info"><svg class="ico" aria-hidden="true"><use href="#i-info"/></svg><div>
+    <p class="lbl">Et le journal ?</p>
+    <p>Ces appels de la console n'y apparaissent pas toujours. Après une modification d'un fichier, Vite sert les modules de l'application avec un suffixe (<code>http.ts?t=…</code>) : la console obtient alors un <strong>autre exemplaire</strong> de <code>http.ts</code>, avec sa propre liste d'abonnés, vide. Pour voir une erreur dans le journal, provoquez-la depuis l'interface. Les appels de la console, eux, sont dans l'onglet Réseau.</p>
+  </div></div>
+
+  <h3>2. La pré-vérification CORS, dans l'onglet Réseau</h3>
+  <p>Ouvrez <kbd>F12</kbd> → <strong>Réseau</strong>, filtre <strong>Tout</strong>, puis modifiez une fiche. Avant le <code>PUT</code>, une requête <code>OPTIONS /api/personnes/3</code> est partie : c'est la <strong>pré-vérification</strong> (étape 5 du cours). Le navigateur l'envoie parce que la requête vient d'une autre origine et qu'elle n'est pas « simple » : méthode <code>PUT</code>, corps <code>application/json</code>. Le <code>GET</code> de la liste, lui, n'en a pas besoin.</p>
+<!--SNIP lang="http" title="La pré-vérification et la réponse de CorsMiddleware"-->
+OPTIONS /api/personnes/3 HTTP/1.1
+Origin: http://localhost:5176
+Access-Control-Request-Method: PUT
+Access-Control-Request-Headers: content-type
+
+HTTP/1.1 200 OK
+access-control-allow-origin: *
+access-control-allow-headers: accept, authorization, content-type, user-agent, x-csrftoken, x-requested-with
+access-control-allow-methods: DELETE, GET, OPTIONS, PATCH, POST, PUT
+access-control-max-age: 86400
+<!--/SNIP-->
+  <p><code>access-control-max-age: 86400</code> : le navigateur peut garder cette autorisation en mémoire (24 heures demandées ; Chrome s'arrête à 2 heures). Au deuxième <code>PUT</code> ou au <code>DELETE</code> sur la même URL, il ne redemande plus. Dans le terminal de Django, la ligne <code>"OPTIONS /api/personnes/3 HTTP/1.1" 200 0</code> précède celle du <code>PUT</code>.</p>
+
+  <h3>3. Casser CORS exprès, puis le régler correctement</h3>
+  <p>Dans <code>05-rest/backend/config/settings.py</code>, remplacez la ligne 126 :</p>
+<!--SNIP lang="python" title="config/settings.py : l'essai, à annuler ensuite"-->
+CORS_ALLOW_ALL_ORIGINS = False
+<!--/SNIP-->
+  <p>Enregistrez : Django redémarre seul (<code>StatReloader</code>). Rechargez <code>localhost:5176</code> : le bloc « Pas de réponse… » s'affiche, et la console explique pourquoi :</p>
+<!--SNIP lang="log" title="Console du navigateur"-->
+Access to fetch at 'http://127.0.0.1:8000/api/personnes' from origin 'http://localhost:5176' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.
+<!--/SNIP-->
+  <p>Regardez le terminal de Django : <code>"GET /api/personnes HTTP/1.1" 200</code>. <strong>Le serveur a bien répondu</strong> ; c'est le navigateur qui a refusé de donner la réponse à la page, faute d'en-tête <code>Access-Control-Allow-Origin</code>. Pour JavaScript, c'est exactement comme un serveur arrêté : <code>fetch</code> rejette, d'où le statut 0 et le message de <code>http.ts</code>, qui cite les deux causes. Postman, lui, continue de marcher : il n'est pas un navigateur.</p>
+  <p>Maintenant, la bonne réponse pour un vrai projet : n'autoriser que l'origine du frontend. Remplacez la ligne par :</p>
+<!--SNIP lang="python" title="config/settings.py : une seule origine autorisée"-->
+CORS_ALLOWED_ORIGINS = ['http://localhost:5176']
+<!--/SNIP-->
+  <p>Rechargez : la liste revient, et la réponse porte maintenant <code>Access-Control-Allow-Origin: http://localhost:5176</code> au lieu de <code>*</code>. Une page servie depuis un autre port (le client Svelte sur <code>5175</code>, par exemple) serait refusée. En production, on y met l'adresse du site déployé.</p>
+  <div class="callout warn"><svg class="ico" aria-hidden="true"><use href="#i-alert"/></svg><div>
+    <p class="lbl">Remettez la ligne d'origine</p>
+    <p>Terminez en remettant <code>CORS_ALLOW_ALL_ORIGINS = True</code> à la ligne 126 : c'est le backend fourni, et c'est sa version qui sera livrée. L'essai sert à comprendre, pas à changer le TP.</p>
+  </div></div>
+
+  <h3>Testez-vous</h3>
+  <div class="quiz">
+    <details><summary>CORS désactivé : le serveur a répondu 200, et pourtant le client affiche « Pas de réponse ». Contradiction ?</summary><p>Non. La réponse est arrivée au navigateur, mais il ne l'a pas transmise à la page, car elle ne contenait pas <code>Access-Control-Allow-Origin</code>. Pour le code JavaScript, aucune réponse n'existe : <code>fetch</code> rejette. Le serveur, lui, ne sait même pas que la page a été privée de sa réponse.</p></details>
+    <details><summary>Pourquoi un <code>OPTIONS</code> avant le <code>PUT</code>, et pas avant le <code>GET</code> de la liste ?</summary><p>Un <code>GET</code> sans en-tête particulier est une requête « simple » : le navigateur l'envoie, puis vérifie la réponse. Un <code>PUT</code>, ou un corps <code>application/json</code>, pourrait modifier des données : le navigateur demande d'abord la permission.</p></details>
+    <details><summary><code>CORS_ALLOW_ALL_ORIGINS = True</code> ou <code>CORS_ALLOWED_ORIGINS = [...]</code> : lequel pour la production ?</summary><p>La liste. <code>True</code> laisse n'importe quel site lire les réponses de l'API depuis le navigateur de ses visiteurs. C'est pratique en développement, et à éviter dès que l'API contient des données réelles.</p></details>
+  </div>
+  <div class="checkpoint"><p class="cp-t"><svg class="ico" aria-hidden="true"><use href="#i-flag"/></svg>Point de contrôle</p>
+    <p>Vous avez vu chaque statut d'erreur dans le journal, la requête <code>OPTIONS</code> dans l'onglet Réseau, et le blocage CORS dans la console, alors que Django répondait 200. <code>settings.py</code> est revenu à <code>CORS_ALLOW_ALL_ORIGINS = True</code>.</p>
+  </div>
+</section>
+
+<!-- ------------------------------------------------------------------ 38 -->
+<section class="step" data-step="38" data-part="rest" data-title="Postman, README et livraison" data-min="30" hidden>
+  <p class="eyebrow">Étape 38 <span class="pill">30 min</span> <span class="pill yellow">code complet</span> <span class="pill tag-red">TP 5 · REST</span></p>
+  <h2>Postman, README et livraison</h2>
+  <p>Le client marche. Il reste à le rendre comme les autres TP : vérifier et compiler, ranger la collection Postman, dire à git quoi ignorer, écrire le README, puis tout envoyer sur GitHub.</p>
+
+  <h3>1. Vérifier les types, puis compiler</h3>
+<!--SNIP lang="powershell" title="Terminal, dans 05-rest/frontend"-->
+npx tsc -b
+npm run build
+<!--/SNIP-->
+  <ul>
+    <li><code>npx tsc -b</code> vérifie les types de tous les fichiers <code>.ts</code> et <code>.tsx</code>, sans rien produire. Résultat attendu : <strong>aucune ligne</strong>. Le modèle Solid n'a pas de script <code>check</code> : c'est cette commande qui le remplace.</li>
+    <li><code>npm run build</code> refait cette vérification (<code>tsc -b</code>), puis produit la version de production dans <code>dist/</code> (ignoré par git) : <code>✓ built in …</code>. <code>npm run preview</code> la sert sur <code>http://localhost:5176</code>.</li>
+  </ul>
+
+  <h3>2. La collection Postman, dans le dépôt</h3>
+  <p>Rangez le fichier téléchargé à l'étape 31 dans <code>05-rest/postman/REST_Gestion_Personnes.postman_collection.json</code>, comme pour les autres TP. Si vous l'avez modifiée dans Postman : clic droit sur la collection → <strong>Export</strong> → format <strong>v2.1</strong>.</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Dossier</th><th>Requête</th><th>Ce que vérifient les tests</th></tr></thead>
+    <tbody>
+      <tr><td rowspan="10">1. Scénario CRUD</td><td>Racine de l'API</td><td>200, la racine annonce <code>/api/personnes</code></td></tr>
+      <tr><td>Lister les personnes</td><td>200, un tableau JSON, <code>Content-Type</code> JSON</td></tr>
+      <tr><td>Ajouter une personne</td><td>201, un id numérique, gardé dans <code>personneId</code></td></tr>
+      <tr><td>Lire la personne ajoutée</td><td>200, le bon id, la date <code>2000-05-15</code></td></tr>
+      <tr><td>Rechercher (?search=)</td><td>200, la personne ajoutée est trouvée</td></tr>
+      <tr><td>Remplacer (PUT)</td><td>200, prénom et adresse changés</td></tr>
+      <tr><td>PUT incomplet (400)</td><td>400, <code>nom</code> et <code>dateNaissance</code> « obligatoires »</td></tr>
+      <tr><td>Modifier partiellement (PATCH)</td><td>200, le téléphone change, le reste est intact</td></tr>
+      <tr><td>Supprimer</td><td>204, corps vide</td></tr>
+      <tr><td>Lire après suppression (404)</td><td>404, le message dans <code>detail</code></td></tr>
+      <tr><td rowspan="6">2. Erreurs</td><td>Données invalides (400)</td><td>les messages de <code>nom</code>, <code>dateNaissance</code>, <code>telephone</code></td></tr>
+      <tr><td>JSON mal formé (400)</td><td><code>JSON parse error</code></td></tr>
+      <tr><td>Mauvais Content-Type (415)</td><td>415, <code>text/plain</code> cité</td></tr>
+      <tr><td>Méthode non autorisée (405)</td><td>405, l'en-tête <code>Allow</code> contient <code>POST</code></td></tr>
+      <tr><td>Barre oblique finale (404)</td><td>404, une page <code>text/html</code></td></tr>
+      <tr><td>Pré-vérification CORS (OPTIONS)</td><td>200, <code>Access-Control-Allow-Origin: *</code>, <code>PUT</code> et <code>DELETE</code> permis</td></tr>
+    </tbody>
+  </table></div>
+  <p>Les tests sont dans l'onglet <strong>Scripts → Post-response</strong> de chaque requête. Celui de l'ajout :</p>
+<!--SNIP lang="ts" title="Postman : les tests de « Ajouter une personne »"-->
+pm.test('HTTP 201 Created', () => pm.response.to.have.status(201));
+const json = pm.response.json();
+pm.test('un id est attribué par le serveur', () => pm.expect(json.id).to.be.a('number'));
+pm.test('la ressource créée est renvoyée', () => pm.expect(json.nom).to.eql('Diop'));
+pm.collectionVariables.set('personneId', json.id); // pour les requêtes suivantes
+console.log('personneId =', json.id);
+<!--/SNIP-->
+  <ul>
+    <li><code>pm.response.json()</code> : la réponse, déjà analysée. En REST, pas besoin d'expression régulière comme en SOAP : le corps est un objet.</li>
+    <li><code>pm.collectionVariables.set('personneId', json.id)</code> : l'id est gardé dans la collection. Les requêtes suivantes l'utilisent <strong>dans leur URL</strong>, <code>{{baseUrl}}/api/personnes/{{personneId}}</code> : en REST, c'est l'adresse qui désigne la ressource.</li>
+    <li><code>baseUrl</code> vaut <code>http://127.0.0.1:8000</code> (onglet <strong>Variables</strong> de la collection) : changez-le pour tester le backend d'un camarade.</li>
+  </ul>
+  <p>Lancez la collection (<strong>Run collection</strong>) : <strong>16 requêtes, 39 tests, tous réussis</strong>.</p>
+
+  <h3>3. Ce que git doit ignorer</h3>
+  <p>Le <code>.gitignore</code> de la racine du dépôt ne connaît que Java et Node. Créez <code>05-rest/backend/.gitignore</code> :</p>
+<!--SNIP lang="text" title="05-rest/backend/.gitignore"-->
+# Python : l'environnement virtuel et le code compilé
+.venv/
+__pycache__/
+*.pyc
+
+# La base SQLite : chacun crée la sienne avec « python manage.py migrate »
+db.sqlite3
+<!--/SNIP-->
+  <ul>
+    <li><code>.venv/</code> : des centaines de fichiers, propres à votre machine. Un camarade le recrée avec <code>python -m venv .venv</code> et <code>requirements.txt</code>, comme <code>node_modules/</code> avec <code>npm install</code>.</li>
+    <li><code>__pycache__/</code> et <code>*.pyc</code> : le code Python compilé, refait à chaque lancement.</li>
+    <li><code>db.sqlite3</code> : vos données de test. Chacun crée sa base vide avec <code>manage.py migrate</code>. (Si vous tenez à livrer des personnes d'exemple, retirez cette ligne : le fichier sera versionné.)</li>
+  </ul>
+  <p>Côté frontend, le <code>.gitignore</code> de la racine exclut déjà <code>.env</code> (c'est là qu'on range d'habitude les secrets) et laisse passer <code>.env.example</code>. On livre donc un modèle, avec le même contenu :</p>
+<!--SNIP lang="powershell" title="Terminal, dans 05-rest/frontend"-->
+Copy-Item .env .env.example
+<!--/SNIP-->
+  <p>Un camarade qui clone le dépôt n'aura pas de <code>.env</code> : le client marchera quand même grâce à la valeur de secours de <code>http.ts</code>, et il pourra copier <code>.env.example</code> en <code>.env</code> pour viser un autre backend.</p>
+
+  <h3>4. Le README du TP</h3>
+  <p>Le <code>backend/README.md</code> fourni décrit un autre montage (un client Angular et un fichier Postman qui ne sont pas dans ce dépôt). Supprimez-le, et créez à sa place <code>05-rest/README.md</code>, sur le modèle des autres TP :</p>
+<!--SNIP lang="powershell" title="Terminal, dans 05-rest"-->
+Remove-Item backend\README.md
+<!--/SNIP-->
+<!--SNIP lang="md" title="05-rest/README.md"-->
+# 05 · REST
+
+Service web **REST** de gestion des personnes, avec un client **SolidJS 2** et une collection **Postman**.
+
+```
+Navigateur (Solid, :5176) ── GET/POST/PUT/DELETE /api/personnes ──▶ Django (:8000) CorsMiddleware
+                                                                          │
+                                              DefaultRouter ─▶ PersonneViewSet ─▶ PersonneSerializer ─▶ SQLite
+```
+
+| Dossier                  | Contenu                                                                     |
+| ------------------------ | --------------------------------------------------------------------------- |
+| [`backend/`](backend/)   | Python 3.12, Django 6.1, Django REST Framework, django-cors-headers, drf-spectacular, SQLite |
+| [`frontend/`](frontend/) | SolidJS 2, TypeScript, Vite                                                 |
+| [`postman/`](postman/)   | Collection : scénario CRUD + les erreurs, tests automatiques                |
+
+## Lancer
+
+```powershell
+cd backend
+python -m venv .venv                                   # une seule fois
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe manage.py migrate           # crée db.sqlite3
+.\.venv\Scripts\python.exe manage.py runserver         # http://127.0.0.1:8000/api/
+
+cd ..\frontend
+npm install
+npm run dev                                            # http://localhost:5176
+```
+
+Documentation interactive (OpenAPI, Swagger UI) : <http://127.0.0.1:8000/api/docs/>.
+
+## Les routes
+
+Chaque personne est une ressource, à sa propre adresse. C'est la **méthode HTTP** qui choisit l'opération.
+
+| Opération              | Requête                          | Corps envoyé          | Réponse                        |
+| ---------------------- | -------------------------------- | --------------------- | ------------------------------ |
+| Lister                 | `GET /api/personnes`             |                       | `200`, tableau JSON            |
+| Rechercher (texte)     | `GET /api/personnes?search=zig`  |                       | `200`, tableau filtré          |
+| Rechercher (id)        | `GET /api/personnes/3`           |                       | `200`, un objet                |
+| Ajouter                | `POST /api/personnes`            | les cinq champs       | `201 Created`, l'objet avec id |
+| Modifier (tout)        | `PUT /api/personnes/3`           | les cinq champs       | `200`, l'objet                 |
+| Modifier (une partie)  | `PATCH /api/personnes/3`         | les champs à changer  | `200`, l'objet                 |
+| Supprimer              | `DELETE /api/personnes/3`        |                       | `204 No Content`, corps vide   |
+
+## Erreurs
+
+| Cause                                    | Statut | Corps                                              |
+| ---------------------------------------- | ------ | -------------------------------------------------- |
+| id inconnu                               | 404    | `{"detail": "Aucun objet Personne ne correspond…"}` |
+| champ vide ou absent, date `15/05/2000`  | 400    | `{"nom": ["Ce champ ne peut être vide."], …}`      |
+| JSON mal formé                           | 400    | `{"detail": "JSON parse error - …"}`               |
+| `Content-Type: text/plain`               | 415    | `{"detail": "Type de média « text/plain » non supporté."}` |
+| `DELETE /api/personnes` (la collection)  | 405    | `{"detail": "Méthode « DELETE » non autorisée."}`  |
+| `/api/personnes/` (barre oblique finale) | 404    | page HTML de Django                                |
+
+## Le client Solid
+
+- `src/api/http.ts` : le seul fichier qui appelle `fetch`. Il envoie et lit du JSON, transforme
+  un statut 4xx en `ErreurApi` (statut + messages par champ) et note chaque échange pour le journal.
+- `src/api/personneService.ts` : une fonction par opération REST ; les composants ne voient jamais d'URL.
+- Le backend autorise toutes les origines (`CORS_ALLOW_ALL_ORIGINS = True`) : pas de proxy, le client
+  appelle directement `http://127.0.0.1:8000/api` (variable `VITE_API_URL` du fichier `.env`).
+- La collection est une mémo asynchrone (`createMemo` + `<Loading>` + `<Errored>`), rafraîchie avec
+  `refresh()` après chaque écriture. Le **journal HTTP** affiche méthode, URL, statut, durée et corps.
+
+## Tests Postman
+
+1. Lancer le backend, puis importer [`postman/REST_Gestion_Personnes.postman_collection.json`](postman/REST_Gestion_Personnes.postman_collection.json).
+2. Clic droit sur la collection → **Run collection** : 16 requêtes, 39 tests.
+
+Les tests Django du backend : `.\.venv\Scripts\python.exe manage.py test` (6 tests).
+<!--/SNIP-->
+  <p>Puis, dans le <code>README.md</code> à la racine du dépôt, ajoutez la ligne du TP 5 au premier tableau, sous celle de SOAP (ou de gRPC, si SOAP n'y est pas encore) :</p>
+<!--SNIP lang="md" title="README.md (racine) : la ligne à ajouter au tableau"-->
+| 05  | [REST](05-rest/)             | Django 6.1 + Django REST Framework (port 8000)   | SolidJS 2 + TypeScript  | ✅      | ✅ Terminé             |
+<!--/SNIP-->
+
+  <h3>5. Envoyer sur GitHub</h3>
+<!--SNIP lang="powershell" title="Terminal, dans web-services-uasz"-->
+git status
+git add 05-rest README.md
+git status
+git commit -m "Ajout du TP REST : backend Django, client Solid 2, collection Postman, README"
+git push
+<!--/SNIP-->
+  <p>Lisez la <strong>deuxième</strong> sortie de <code>git status</code> avant le <code>commit</code> : <code>.venv/</code>, <code>__pycache__/</code>, <code>db.sqlite3</code>, <code>node_modules/</code>, <code>dist/</code> et <code>.env</code> ne doivent <strong>pas</strong> apparaître dans « Changes to be committed ». S'il y en a un, vérifiez le <code>.gitignore</code>, puis <code>git restore --staged chemin</code> pour le retirer.</p>
+<!--SNIP lang="text" title="05-rest/, une fois livré"-->
+05-rest/
+├── README.md
+├── backend/               le backend Django (manage.py, config/, personnes/, requirements.txt, .gitignore)
+├── frontend/              le client Solid (étapes 32 à 36), avec .env.example
+└── postman/
+    └── REST_Gestion_Personnes.postman_collection.json
+<!--/SNIP-->
+
+  <h3>Testez-vous : le TP REST en cinq questions</h3>
+  <div class="quiz">
+    <details><summary>En une phrase, qu'est-ce qui distingue REST des quatre autres services du semestre ?</summary><p>Chaque ressource a sa propre URL, et c'est la méthode HTTP (GET, POST, PUT, PATCH, DELETE) qui dit quoi en faire, au lieu d'un nom d'opération écrit dans le corps d'une requête envoyée toujours à la même adresse.</p></details>
+    <details><summary>Comment le client distingue-t-il un succès d'une erreur ?</summary><p>Par le statut HTTP : <code>reponse.ok</code> (200 à 299). En cas d'erreur, il lit quand même le corps, <code>detail</code> ou les messages par champ, pour afficher la vraie raison.</p></details>
+    <details><summary>Pourquoi ce client n'a-t-il pas de proxy, contrairement au client SOAP ?</summary><p>Parce que le backend ajoute <code>Access-Control-Allow-Origin</code> à ses réponses (<code>django-cors-headers</code>). Le navigateur laisse donc la page de <code>localhost:5176</code> lire les réponses de <code>127.0.0.1:8000</code>.</p></details>
+    <details><summary>Comment la liste est-elle tenue à jour après un ajout ou une suppression ?</summary><p>Elle est une mémo asynchrone (<code>createMemo(() =&gt; api.lister(recherche()))</code>). Après chaque écriture, <code>refresh(personnes)</code> la fait relire au serveur, et <code>keyed</code> garde les fiches qui n'ont pas changé.</p></details>
+    <details><summary>Où l'adresse du backend est-elle écrite dans votre client ?</summary><p>Dans <code>.env</code> (<code>VITE_API_URL</code>), avec la même valeur en secours dans <code>http.ts</code>. Les chemins <code>/personnes</code> ne sont que dans <code>personneService.ts</code>.</p></details>
+  </div>
+  <div class="checkpoint"><p class="cp-t"><svg class="ico" aria-hidden="true"><use href="#i-flag"/></svg>Point de contrôle final</p>
+    <p>La consigne du TP est remplie : le serveur expose la ressource <code>Personne</code> en REST, la collection Postman passe ses 39 tests, et un client écrit dans une autre technologie que le serveur (Solid et TypeScript, pas Python) fait les cinq opérations. Vous savez réexpliquer chaque partie de <code>http.ts</code>, et pourquoi le navigateur accepte ses réponses.</p>
   </div>
 </section>
 
